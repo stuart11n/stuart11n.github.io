@@ -128,12 +128,13 @@ Notch is not on W&amp;F.
 
 #### Persist
 
-**Off** / **Lo** / **Hi**. Hi is the phosphor trail — useful for a drifting Lissajous or a rare glitch. The **CD RF eye** demo is the clear case: without persist the diamond lattice is hard to see; **Persist** Hi burns the eye in as traces overlay. Persist is on Y-T, X-Y, and FFT. Spectrograph and W&amp;F do not have it.
+Accordion on Y-T, X-Y, and FFT — **closed by default**. Header shows the active level (**Off** / **Lo** / **Hi** / custom 1…5). Open it for the chips and, on a custom slot, the CRT tune knobs. Hi is the phosphor trail — useful for a drifting Lissajous or a rare glitch. The **CD RF eye** demo is the clear case: without persist the diamond lattice is hard to see; **Persist** Hi burns the eye in as traces overlay. Spectrograph and W&amp;F do not have it.
 
 #### Magnitude, X axis, Average, Color grade
 
 FFT-only, above Coupling:
 
+- **Interpolation** — **Off**, **Sin(x)/x**, or **Oversample** (same control as Y-T / X-Y; densifies the spectrum stroke).
 - **Magnitude** — **Linear**, **dB**, or **Pink EQ** (+3 dB/oct so ideal pink reads flat).
 - **X axis** — **Log** (20 Hz–max) or **Linear** (0–max).
 - **Average** — **Off** (instant), **Low**, or **High** (steady pink curve).
@@ -142,7 +143,7 @@ FFT-only, above Coupling:
 
 ![Audio Lab FFT with Magnitude dB, Log X, Average Off, Max freq and dB range](/assets/images/turntable-audio/howto-controls-fft.png){: .center-image }
 
-Y-T also has **Display interpolation** (Off, **Sin(x)/x**, Oversample) and **Math** (A+B, A−B, A×B, A÷B). Those sit under Persist.
+Y-T and X-Y also have **Display interpolation** (Off, **Sin(x)/x**, Oversample). Y-T adds **Math** (A+B, A−B, A×B, A÷B).
 
 #### Spectrograph
 

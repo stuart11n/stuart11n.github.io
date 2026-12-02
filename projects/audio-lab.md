@@ -120,7 +120,7 @@ Drive Audio Lab from Cursor, Claude Desktop, Claude Code, or any localhost HTTP 
 - **Trigger**: rising / falling / either; source A or B; level; visual markers
 - **Math** on screen: Off · A+B · A−B · A×B · A÷B
 - Interpolation (including a sinc-style path)
-- **Persist** Off / Lo / Hi — CRT-style trails that keep glowing across time/div changes
+- **Persist** (accordion, closed by default) Off / Lo / Hi / custom CRT slots
 - Auto scale or manual volts/div
 
 ![Audio Lab Y-T with Time / div, A/B Y, Auto scale, and the Control panel](/assets/images/turntable-audio/howto-controls-yt.png){: .center-image }
@@ -138,6 +138,7 @@ Drive Audio Lab from Cursor, Claude Desktop, Claude Code, or any localhost HTTP 
 - Magnitudes: **Linear** · **dB** · **Pink** (+3 dB/oct so ideal pink reads flat)
 - X-axis: **Linear** · **Log**
 - Averaging: Off / Low / High
+- Interpolation (Off / Sin(x)/x / Oversample) — densifies the spectrum stroke
 - **Color grade** — DPX-style density fill under the spectrum (live stroke off while on; Persist is separate)
 - Peak labels on/off
 - Analysis lengths shared with Spectrograph: **2k · 8k · 16k · 32k** (default **2k**)
