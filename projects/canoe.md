@@ -1,0 +1,130 @@
+---
+layout: post
+title: Canoe
+description: >-
+  Desktop tool that compares MP3 copies of the same recording, works out which is the earliest generation and which codec the audio passed through before it became an MP3, then renders the best copy to 16-bit WAV at 32 kHz (DAT long-play), 44.1 kHz and 48 kHz — Windows and macOS.
+image: /assets/images/canoe/screenshot.png
+permalink: /projects/canoe/
+homepage: true
+homepage_order: 27
+tags:
+  - project
+  - audio
+  - software
+keywords:
+  - canoe
+  - MP3
+  - MP3 generations
+  - generation loss
+  - transcode detection
+  - codec fingerprint
+  - ATRAC
+  - MiniDisc
+  - HE-AAC
+  - spectrogram
+  - DAT
+  - 32 kHz
+  - true peak
+  - LUFS
+  - declip
+  - radio show
+  - mix archive
+  - desktop
+  - windows
+  - macos
+card_desc: "Compare MP3 copies, find the best generation, and render DAT-ready WAVs."
+card_wide: true
+---
+
+![Canoe comparing an MP3 against a test tone, with the Steps and Create panels on the right](/assets/images/canoe/screenshot.png){: .center-image }
+
+Canoe takes several copies of the same recording — typically MP3 "drops" of a radio show or mix that have passed through different hands — and works out which copies are the same recording, which generation each one is, and what the audio was before it became an MP3. It then renders the best copy to **16-bit WAV** at **32 kHz** (DAT long-play), **44.1 kHz**, and/or **48 kHz**, with optional repair steps.
+
+Local app, nothing uploaded. Windows and macOS (Apple Silicon).
+
+<div class="cta-row">
+  <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/canoe-latest/canoe.exe">Download for Windows</a>
+  <a class="btn btn--ghost" href="#macos">macOS ARM</a>
+</div>
+
+### How it works
+
+1. **Drop in files.** MP3, AAC/M4A, ALAC, WAV, FLAC, Vorbis, and MKV are decoded to floating-point samples. Each file is analysed in one streaming pass and shown as a card with its spectrogram, average spectrum, and ceiling.
+2. **Match.** Every pair is aligned in time and compared spectrally. Files whose audio lines up form a cluster; tags never join files whose audio doesn't match. Within a cluster, copies are ranked and given a generation number.
+3. **Fingerprint.** The audio is checked for traces of earlier codecs — frame rhythm, filter-bank seams, and band gating — so a card can read, for example, *HE-AAC — 21.5 Hz frame rhythm, 2048-sample SBR frames* instead of just "MP3 container".
+4. **Render.** Pick the candidate, set a target length and fade, choose the repair steps, and create the WAVs.
+
+### Analysis
+
+- Streaming decode with **true peak** (4× oversampled), clip-run, and level-gap detection
+- **Spectrogram** and average spectrum per file, with the encoder **ceiling** marked (and a hard lowpass "wall" detected)
+- **19 kHz FM pilot** detection, spectral-hole counts, and bitrate from file size over duration
+- ID3v2 and LAME/Xing header parsing for encoder, lowpass, and source sample rate
+- Transcode detection from encoder strings, source-rate mismatches, and lowpass walls
+
+### Same-recording matching
+
+- Envelope cross-correlation for the rough offset, then raw-audio correlation for the exact one
+- Spectral similarity from 200 Hz to 12 kHz, so a different lowpass doesn't count against a match
+- Clusters, parent/child generations, and a rank within each cluster
+- Cards show **different recording** when nothing lines up
+
+### Codec fingerprint
+
+Looks for what the audio was *before* the final MP3:
+
+- **MP3** granule rhythm, including an earlier MP3 at another sample rate
+- **AAC** and **HE-AAC** frame rhythm
+- **ATRAC1** (MiniDisc SP) and **ATRAC3** (MDLP LP2 / LP4) frame rhythm, QMF seams, and band gating
+- **FM → codec** when the 19 kHz pilot is also present, and **DAT** from 32 / 48 kHz sources
+
+The thresholds are first guesses tuned on synthetic signals, so treat the result as evidence rather than proof.
+
+### Steps
+
+Each step is only offered when it applies, with a default chosen from the report. FM-only steps appear when the file looks like an FM recording.
+
+| Step | What it does |
+|---|---|
+| HPF 5 Hz | Removes DC and subsonic energy so the peak gain isn't wasted |
+| Declip | Rounds off flat-topped clip runs |
+| Repair gaps | Fills dropouts from a sibling copy, or interpolates short ones |
+| Stitch best segments | Picks the least-damaged second from each copy in a cluster |
+| Fill spectral holes | Hides low-bitrate "birdie" holes |
+| Notch 19 kHz | Removes the FM stereo pilot |
+| FM de-emphasis | 50 µs (Europe) or 75 µs (Americas) |
+| Extend highs | A quiet octave copy above a low ceiling |
+| True peak −0.5 dBTP | One gain, no limiter |
+| Common LUFS | Optional loudness target that can only lower the gain |
+
+### Output
+
+- Render rates: **32 kHz**, **44.1 kHz**, **48 kHz** (32 and 44.1 are on by default), each on its own thread
+- The **32 kHz** render always applies a DAT long-play mask: passband 14.5 kHz, stopband 16 kHz
+- Linear-phase windowed-sinc resampler designed for about 130 dB
+- Target length (for example 2:00:00) with a linear fade over the last 1–30 seconds
+- TPDF dither to 16-bit PCM WAV
+- Output files are named after the source, for example `Essential Mix - 1993-12-04 - Future Sound of London.32k.wav`
+
+### Monitor
+
+- Pick an **output** device, with **Exclusive** mode on Windows for bit-perfect playback
+- Audition the source (**A**) and its renders (**32**, **44.1**, **48**), with **Match** to bring the source to the same peak level as the render so the comparison is fair
+- Elapsed time and the latest status message are shown beside the transport
+
+### Windows
+
+`canoe.exe` is Authenticode-signed.
+
+### macOS
+
+Apple Silicon (arm64) **.dmg**. The build is ad-hoc signed and not notarized, so Gatekeeper will block the first launch.
+
+1. Open the disk image and drag **Canoe** to Applications.
+2. Right-click (or Control-click) the app and choose **Open**, then confirm.
+
+If macOS still refuses, open **System Settings → Privacy &amp; Security** and click **Open Anyway** for Canoe.
+
+<div class="cta-row">
+  <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/canoe-latest/canoe-macos-arm.dmg">Download for macOS ARM</a>
+</div>
