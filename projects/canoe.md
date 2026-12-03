@@ -4,7 +4,6 @@ title: Canoe
 description: >-
   Desktop tool that compares MP3 copies of the same recording, works out which is the earliest generation and which codec the audio passed through before it became an MP3, then renders the best copy to 16-bit WAV at 32 kHz (DAT long-play), 44.1 kHz and 48 kHz — Windows and macOS.
 image: /assets/images/canoe/screenshot.png
-card_image: /assets/images/canoe/hero.jpg
 permalink: /projects/canoe/
 homepage: true
 homepage_order: 27
@@ -37,7 +36,7 @@ card_desc: "Compare MP3 copies, find the best generation, and render DAT-ready W
 card_wide: true
 ---
 
-![Canoe comparing two copies of the same mix — a Gen 0 re-encode against the Gen 1 candidate](/assets/images/canoe/screenshot.png){: .center-image }
+![Canoe comparing two copies of the same mix — a Gen 1 re-encode against the Gen 0 earliest copy, marked Candidate](/assets/images/canoe/screenshot.png){: .center-image }
 
 Canoe takes several copies of the same recording — typically MP3 "drops" of a radio show or mix that have passed through different hands — and works out which copies are the same recording, which generation each one is, and what the audio was before it became an MP3. It then renders the best copy to **16-bit WAV** at **32 kHz** (DAT long-play), **44.1 kHz**, and/or **48 kHz**, with optional repair steps.
 
@@ -137,9 +136,12 @@ Declip rounds off flat-topped runs, Repair gaps fills dropouts from a sibling co
 
 ### Monitor
 
-- Pick an **output** device, with **Exclusive** mode on Windows for bit-perfect playback
-- Audition the source (**A**) and its renders (**32**, **44.1**, **48**), with **Match** to bring the source to the same peak level as the render so the comparison is fair
-- Elapsed time and the latest status message are shown beside the transport
+![Monitor bar: Output device picker, Exclusive, A / 32 / 44.1 / 48, Stop, Match, elapsed time and status](/assets/images/canoe/monitor.png){: .center-image }
+
+- **Output** — pick the output device. **Exclusive** is on for Windows WASAPI bit-perfect playback, otherwise **Shared**
+- **A** plays the source candidate; **32**, **44.1**, **48** play the rendered WAVs, so you can A/B the original against each rate
+- **Match** — brings the source to the same peak level as the render, so the comparison is fair instead of louder-quiet ambiguity
+- **Stop** ends playback; the elapsed time and status (*stopped*, *playing*) are shown beside the transport
 
 ### Windows
 
