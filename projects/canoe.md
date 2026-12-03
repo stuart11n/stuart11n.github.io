@@ -58,7 +58,7 @@ Local app, nothing uploaded. Windows and macOS (Apple Silicon).
 
 - Streaming decode with **true peak** (4× oversampled), clip-run, and level-gap detection
 - **Spectrogram** and average spectrum per file, with the encoder **ceiling** marked (and a hard lowpass "wall" detected)
-- **19 kHz FM pilot** detection, spectral-hole counts, and bitrate from file size over duration
+- **19 kHz FM pilot** detection (any pilot switches the app to **FM mode**), spectral-hole counts, and bitrate from file size over duration
 - ID3v2 and LAME/Xing header parsing for encoder, lowpass, and source sample rate
 - Transcode detection from encoder strings, source-rate mismatches, and lowpass walls
 
@@ -88,7 +88,8 @@ Warnings are shown in red (*re-encode*, clip runs, true peak above 0 dBTP).
 
 - Envelope cross-correlation for the rough offset, then raw-audio correlation for the exact one
 - Spectral similarity from 200 Hz to 12 kHz, so a different lowpass doesn't count against a match
-- Clusters, parent/child generations, and a rank within each cluster
+- Clusters, parent/child generations, and a rank within each cluster (non-transcodes first, then no clipping, higher ceiling, lower flicker)
+- A copy that ranks worse than another can never be its parent, however high its ceiling — a Lavf re-encode that kept bandwidth still cannot be Gen 0 next to a cleaner FM-limited original
 - Cards show **different recording** when nothing lines up
 
 ### Codec fingerprint
@@ -115,17 +116,26 @@ The **Steps** chips are pre-selected from the analysis; the caption next to each
 | Fill spectral holes | On if more than 1 hole per frame | If any holes were found | *N* holes |
 | Notch 19 kHz | On if the pilot was detected, or FM mode with a ceiling above 19 kHz | Pilot present, or FM mode | Pilot detected / FM mode, ceiling still open / no pilot |
 | FM de-emphasis | Off | FM mode only | Off unless the tuner left pre-emphasis on |
+| FM tidy | On in FM mode | FM mode only | Mono below 120 Hz, stereo side LP at 6 kHz |
 | Extend highs | Off | Ceiling below 14.5 kHz | 44.1/48 outputs only, quiet octave copy |
 | True peak −0.5 dBTP | **Always on, locked** | Always on | One gain after resample, no limiter |
 | Common LUFS | Off | Always | Only if it stays under the true-peak ceiling |
 
 Declip rounds off flat-topped runs, Repair gaps fills dropouts from a sibling copy where possible, and Fill spectral holes hides low-bitrate "birdie" holes. FM de-emphasis is 50 µs (Europe) or 75 µs (Americas), and Notch 19 kHz removes the FM stereo pilot.
 
+### FM
+
+FM mode is automatic — it turns on when any file in the set has a **19 kHz pilot** detected. In FM mode the tuner-oriented steps unlock (**Notch 19 kHz**, **FM de-emphasis**, **FM tidy**), and a single wall at 14–16.5 kHz counts as the broadcast limit rather than a transcode.
+
+- **FM tidy** — mono below **120 Hz** and the stereo side channel low-passed at **6 kHz**, cleaning up tuner stereo noise while keeping the mid intact
+- **Manual FM chip** — the small **FM** chip next to **Steps** forces FM mode on for a capture whose pilot is already gone (for example after a previous render). It persists between sessions, and tapping it again turns the override off
+- **Source** — with the pilot, the card reads `FM`, or `FM → <codec>` when the codec fingerprint also lands on an earlier codec
+
 ### Length, fade, and Create
 
 ![Steps panel: Length 2:00:00, Fade 10 s, Create 32 kHz and 44.1 kHz selected and Process](/assets/images/canoe/steps.png){: .center-image }
 
-- **Length** — target length in `H:MM:SS` (for example **2:00:00**), with a quick-set button for the current file length
+- **Length** — target length in `H:MM:SS`, defaulting to **2:00:00**, with **2:00**, **90**, and **60** minute presets
 - **Fade** — linear fade over the last 1–30 seconds, **10 s** by default, applied only if the render reaches the target length
 - **Create** — toggle **32 kHz**, **44.1 kHz**, **48 kHz** (32 and 44.1 are on by default)
 - **Process** — renders each selected rate on its own thread
