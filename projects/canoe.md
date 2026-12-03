@@ -2,7 +2,7 @@
 layout: post
 title: Canoe
 description: >-
-  Desktop tool that compares MP3 copies of the same recording, works out which is the earliest generation and which codec the audio passed through before it became an MP3, then renders the best copy to 16-bit WAV at 32 kHz (DAT long-play), 44.1 kHz and 48 kHz — Windows and macOS.
+  Desktop tool that compares MP3 copies of the same recording, works out which is the earliest generation and which codec the audio passed through before it became an MP3, then renders FLAC at 32, 44.1, and 48 kHz. Program packs those files to a DAT length and can mark tracks on a deck over IR — Windows and macOS.
 image: /assets/images/canoe/screenshot.png
 permalink: /projects/canoe/
 homepage: true
@@ -22,25 +22,28 @@ keywords:
   - MiniDisc
   - HE-AAC
   - spectrogram
-  - DAT
   - 32 kHz
   - true peak
   - LUFS
   - declip
+  - FLAC
+  - DAT
+  - track marks
+  - IR
   - radio show
   - mix archive
   - desktop
   - windows
   - macos
-card_desc: "Compare MP3 copies, find the best generation, and render DAT-ready WAVs."
+card_desc: "Compare MP3 copies, render FLAC, and pack a DAT-length program."
 card_wide: true
 ---
 
 ![Canoe comparing two copies of the same mix — a Gen 1 re-encode against the Gen 0 earliest copy, marked Candidate](/assets/images/canoe/screenshot.png){: .center-image }
 
-Canoe takes several copies of the same recording — typically MP3 "drops" of a radio show or mix that have passed through different hands — and works out which copies are the same recording, which generation each one is, and what the audio was before it became an MP3. It then renders the best copy to **16-bit WAV** at **32 kHz** (DAT long-play), **44.1 kHz**, and/or **48 kHz**, with optional repair steps.
+Canoe takes several copies of the same recording — typically MP3 "drops" of a radio show or mix that have passed through different hands — and works out which copies are the same recording, which generation each one is, and what the audio was before it became an MP3. **Process** renders the best copy to FLAC at **32 kHz** (DAT long-play), **44.1 kHz**, and/or **48 kHz**, with optional repair steps. **Program** packs those files into parts that fit a tape length, with track marks and an IR remote for a deck.
 
-Local app, nothing uploaded. Windows and macOS (Apple Silicon).
+Local app, nothing uploaded. Windows and macOS (Apple Silicon). Canoe is free to use. A **$25 / year** license unlocks the rest (enter the email you paid with and the license key). See [License](#license).
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/canoe-latest/canoe.exe">Download for Windows</a>
@@ -52,7 +55,7 @@ Local app, nothing uploaded. Windows and macOS (Apple Silicon).
 1. **Drop in files.** MP3, AAC/M4A, ALAC, WAV, FLAC, Vorbis, and MKV are decoded to floating-point samples. Each file is analysed in one streaming pass and shown as a card with its spectrogram, average spectrum, and ceiling.
 2. **Match.** Every pair is aligned in time and compared spectrally. Files whose audio lines up form a cluster; tags never join files whose audio doesn't match. Within a cluster, copies are ranked and given a generation number.
 3. **Fingerprint.** The audio is checked for traces of earlier codecs — frame rhythm, filter-bank seams, and band gating — so a card can read, for example, *HE-AAC — 21.5 Hz frame rhythm, 2048-sample SBR frames* instead of just "MP3 container".
-4. **Render.** Pick the candidate, set a target length and fade, choose the repair steps, and create the WAVs.
+4. **Render.** Pick the candidate, set a target length and fade, choose the repair steps, and write FLAC. Analysis is cached in a `.canoe` sidecar next to the source, so the next open skips the pass.
 
 ### Analysis
 
@@ -117,6 +120,7 @@ The **Steps** chips are pre-selected from the analysis; the caption next to each
 | Notch 19 kHz | On if the pilot was detected, or FM mode with a ceiling above 19 kHz | Pilot present, or FM mode | Pilot detected / FM mode, ceiling still open / no pilot |
 | FM de-emphasis | Off | FM mode only | Off unless the tuner left pre-emphasis on |
 | FM tidy | On in FM mode | FM mode only | Mono below 120 Hz, stereo side LP at 6 kHz |
+| Rebalance | Off | Stereo, and the channels differ by 0.5 dB or more | Attenuate the louder channel |
 | Extend highs | Off | Ceiling below 14.5 kHz | 44.1/48 outputs only, quiet octave copy |
 | True peak −0.5 dBTP | **Always on, locked** | Always on | One gain after resample, no limiter |
 | Common LUFS | Off | Always | Only if it stays under the true-peak ceiling |
@@ -128,31 +132,65 @@ Declip rounds off flat-topped runs, Repair gaps fills dropouts from a sibling co
 FM mode is automatic — it turns on when any file in the set has a **19 kHz pilot** detected. In FM mode the tuner-oriented steps unlock (**Notch 19 kHz**, **FM de-emphasis**, **FM tidy**), and a single wall at 14–16.5 kHz counts as the broadcast limit rather than a transcode.
 
 - **FM tidy** — mono below **120 Hz** and the stereo side channel low-passed at **6 kHz**, cleaning up tuner stereo noise while keeping the mid intact
-- **Manual FM chip** — the small **FM** chip next to **Steps** forces FM mode on for a capture whose pilot is already gone (for example after a previous render). It persists between sessions, and tapping it again turns the override off
+- **Manual FM chip** (license) — the small **FM** chip next to **Steps** forces FM mode on for a capture whose pilot is already gone (for example after a previous render). It persists between sessions, and tapping it again turns the override off
 - **Source** — with the pilot, the card reads `FM`, or `FM → <codec>` when the codec fingerprint also lands on an earlier codec
 
 ### Length, fade, and Create
 
 ![Steps panel: Length 2:00:00, Fade 10 s, Create 32 kHz and 44.1 kHz selected and Process](/assets/images/canoe/steps.png){: .center-image }
 
-- **Length** — target length in `H:MM:SS`, defaulting to **2:00:00**, with **2:00**, **90**, and **60** minute presets
-- **Fade** — linear fade over the last 1–30 seconds, **10 s** by default, applied only if the render reaches the target length
-- **Create** — toggle **32 kHz**, **44.1 kHz**, **48 kHz** (32 and 44.1 are on by default)
+- **Length** — target length in `H:MM:SS`, with **120**, **90**, and **60** minute presets. **Clear** keeps the whole file and skips the fade
+- **Fade** — linear fade over the last 1–30 seconds, **10 s** by default, applied only if a length is set and the render reaches it
+- **Create** — toggle **32 kHz**, **44.1 kHz**, **48 kHz**. With a license, 32 and 44.1 start on. Without one, only **44.1 kHz** is available
 - **Process** — renders each selected rate on its own thread
 - The **32 kHz** render always applies a DAT long-play mask: passband 14.5 kHz, stopband 16 kHz
 - Linear-phase windowed-sinc resampler designed for about 130 dB
-- TPDF dither to 16-bit PCM WAV
-- Output files are named after the source, for example `Essential Mix - 1993-12-04 - Future Sound of London.32k.wav`
+- Encoded as FLAC, with the chain written into Vorbis comments (encoder, steps, rates)
+- Output files are named after the source, for example `Essential Mix - 1993-12-04 - Future Sound of London.44k.flac`
 
 ### Monitor
 
 ![Monitor bar with the spectrogram jog strip: Output, Exclusive, A / 32 / 44.1 / 48, Stop, Match, and a playhead at 00:13:00](/assets/images/canoe/monitor.png){: .center-image }
 
-- **Output** — pick the output device. **Exclusive** is on for Windows WASAPI bit-perfect playback, otherwise **Shared**
-- **A** plays the source candidate; **32**, **44.1**, **48** play the rendered WAVs, so you can A/B the original against each rate. A rate lights up once its WAV exists
+- **Output** — pick the output device. **Exclusive** is Windows WASAPI bit-perfect playback (a license feature); otherwise **Shared**. **Awake** holds the machine awake while the monitor plays (license)
+- **A** plays the source candidate; **32**, **44.1**, **48** play the rendered FLACs, so you can A/B the original against each rate. A rate lights up once its file exists
 - **Match** — brings the source to the same peak level as the render, so the comparison is fair instead of louder-quiet ambiguity
 - **Jog strip** — the file's spectrogram across time, with a phosphor playhead. Click or drag it to seek
 - **Stop** ends playback; the elapsed time and status (*stopped*, *playing*) are shown beside the transport
+- Saving the spectrogram as a PNG is a license feature
+
+### Program
+
+**Program** packs WAV or FLAC files, in list order, into parts that fit a target length. A file is split only when it crosses the target.
+
+![Canoe Program: a 01:58:40 FLAC split at 74 minutes into two parts, with Fixed cuts, a 5 s fade, and the DTC-A7 remote](/assets/images/canoe/program.png){: .center-image }
+
+- **Add file** / **Clear**, then **List**, **Up**, **Down**, and **X** per row. **List** imports a cue sheet or a `H:MM:SS title` timestamp list. Marks are saved next to the file
+- **Target** presets: **60**, **74**, **80**, **120**, **180**, **240** minutes. The hint is the part size at the source rate (for example ≈ 783 MB at 74 minutes)
+- **Fixed** cuts on the target and fades across the join. **Adaptive** (license) searches a window before the cut for a quiet or mix point
+- **Fade** 1–30 seconds, **5 s** in the screenshot
+- **Parts** lists each piece: duration, size, how it was cut (*cut at the target*, *end*, *quiet, Ns early*), and how many marks it carries
+- **Write** encodes each part as FLAC (`name-01.flac`, `name-02.flac`, …) plus a `.tracks` sidecar of the marks that land in that part
+- **Remote** — Canoe sends a device profile's IR commands to a Pico on a COM port (9600 or 115200). **Ping** checks the link. **Rec**, **Play**, **Pause**, **Stop**, **Mark ID**, and **End ID** blast the deck; they do not start or stop Canoe's monitor. **Play** on the monitor sends the selected file's track marks as those IR codes while it plays
+- **Mark** (license) drops a track mark at the jog on the selected file
+
+### MCP
+
+A local MCP server starts with the app at `http://127.0.0.1:47831/mcp`. It can load files, select a well, monitor, seek, toggle exclusive mode, and render — the same actions as the buttons. A second Canoe on the same machine runs without the server if the port is already taken.
+
+### License
+
+Canoe is free to use. **$25 / year** via PayPal (the email you paid with, plus the license key, in the license window). One online activation, then the signed license is checked locally until it expires. No account.
+
+A license unlocks:
+
+- **FM override** — force FM mode when the 19 kHz pilot is already gone
+- **32 kHz and 48 kHz** output (44.1 kHz stays free)
+- **Exclusive** mode
+- **PNG** export of a spectrogram
+- **Adaptive** program cuts
+- **Manual marks** on the jog
+- **Awake** while monitoring
 
 ### Windows
 
