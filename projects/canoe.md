@@ -2,7 +2,7 @@
 layout: post
 title: Canoe
 description: >-
-  Desktop tool that compares MP3 copies of the same recording, works out which is the earliest generation and which codec the audio passed through before it became an MP3, then renders FLAC at 32, 44.1, and 48 kHz. Program packs those files to a DAT length and can mark tracks on a deck over IR — Windows and macOS.
+  Desktop tool that compares copies of the same recording — MP3, AAC, ALAC, WAV, FLAC, Vorbis, or MKV — works out which is the earliest generation and which codec the audio passed through, then renders FLAC at 32, 44.1, and 48 kHz. Program packs those files to a DAT length and can mark tracks on a deck over IR — Windows and macOS.
 image: /assets/images/canoe/screenshot.png
 permalink: /projects/canoe/
 homepage: true
@@ -35,13 +35,15 @@ keywords:
   - desktop
   - windows
   - macos
-card_desc: "Compare MP3 copies, render FLAC, and pack a DAT-length program."
+card_desc: "Compare copies of a recording, render FLAC, and pack a DAT-length program."
 card_wide: true
 ---
 
 ![Canoe comparing two copies of the same mix — a Gen 1 re-encode against the Gen 0 earliest copy, marked Candidate](/assets/images/canoe/screenshot.png){: .center-image }
 
-Canoe takes several copies of the same recording — typically MP3 "drops" of a radio show or mix that have passed through different hands — and works out which copies are the same recording, which generation each one is, and what the audio was before it became an MP3. **Process** renders the best copy to FLAC at **32 kHz** (DAT long-play), **44.1 kHz**, and/or **48 kHz**, with optional repair steps. **Program** packs those files into parts that fit a tape length, with track marks and an IR remote for a deck.
+Canoe takes several copies of the same recording — typically "drops" of a radio show or mix that have passed through different hands, as MP3, AAC, ALAC, WAV, FLAC, Vorbis, or MKV — and works out which copies are the same recording, which generation each one is, and which codec the audio passed through. **Process** renders the best copy to FLAC at **32 kHz** (DAT long-play), **44.1 kHz**, and/or **48 kHz**, with optional repair steps. **Program** packs those files into parts that fit a tape length, with track marks and an IR remote for a deck.
+
+It is also useful as a general-purpose analysis, resampler, and playback application for rendering any digital audio file.
 
 Local app, nothing uploaded. Windows and macOS (Apple Silicon). Canoe is free to use. A **$25 / year** license unlocks the rest (enter the email you paid with and the license key). See [License](#license).
 
@@ -97,7 +99,7 @@ Warnings are shown in red (*re-encode*, clip runs, true peak above 0 dBTP).
 
 ### Codec fingerprint
 
-Looks for what the audio was *before* the final MP3:
+Looks for which codec the audio passed through before the file you have:
 
 - **MP3** granule rhythm, including an earlier MP3 at another sample rate
 - **AAC** and **HE-AAC** frame rhythm
