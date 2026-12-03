@@ -4,6 +4,7 @@ title: Canoe
 description: >-
   Desktop tool that compares MP3 copies of the same recording, works out which is the earliest generation and which codec the audio passed through before it became an MP3, then renders the best copy to 16-bit WAV at 32 kHz (DAT long-play), 44.1 kHz and 48 kHz — Windows and macOS.
 image: /assets/images/canoe/screenshot.png
+card_image: /assets/images/canoe/hero.jpg
 permalink: /projects/canoe/
 homepage: true
 homepage_order: 27
@@ -36,7 +37,7 @@ card_desc: "Compare MP3 copies, find the best generation, and render DAT-ready W
 card_wide: true
 ---
 
-![Canoe comparing an MP3 against a test tone, with the Steps and Create panels on the right](/assets/images/canoe/screenshot.png){: .center-image }
+![Canoe comparing two copies of the same mix — a Gen 0 re-encode against the Gen 1 candidate](/assets/images/canoe/screenshot.png){: .center-image }
 
 Canoe takes several copies of the same recording — typically MP3 "drops" of a radio show or mix that have passed through different hands — and works out which copies are the same recording, which generation each one is, and what the audio was before it became an MP3. It then renders the best copy to **16-bit WAV** at **32 kHz** (DAT long-play), **44.1 kHz**, and/or **48 kHz**, with optional repair steps.
 
@@ -62,6 +63,28 @@ Local app, nothing uploaded. Windows and macOS (Apple Silicon).
 - ID3v2 and LAME/Xing header parsing for encoder, lowpass, and source sample rate
 - Transcode detection from encoder strings, source-rate mismatches, and lowpass walls
 
+### Reading a card
+
+Expand a card to see the full report behind the spectrogram.
+
+![Expanded card for 1998-03-08-air-1.mp3 with Gen, Src, Rate, Ceil, Wall, Flick, Holes, Clip, TP, Drop, Pilot, Enc, and tag rows](/assets/images/canoe/stats.png){: .center-image }
+
+- **Header** — file name, rank and generation (`#2 Gen 0`), cluster score, and the codec fingerprint line (`Lavf` here). The spectrogram shows the encoder ceiling, and the average spectrum below it is marked at **19 kHz** for the FM pilot.
+- **GEN** — generation in the cluster, or *re-encode* / *different recording*
+- **SRC** — inferred source: `MP3`, `FM`, `DAT`, `FM → AAC`, and so on, with the evidence (`LAME tag`, `MP3 container`)
+- **RATE** — codec, sample rate, average bitrate over duration, and duration
+- **CEIL / WALL** — spectrum ceiling and its edge height in dB; a hard lowpass wall when the spectrum falls steeply
+- **FLICK** — spread of the 15–16 kHz band power between frames
+- **HOLES** — spectral holes per file
+- **CLIP** — flat-top clip runs and samples
+- **TP** — true peak in dBTP
+- **DROP** — dropout events and level gaps
+- **PILOT** — 19 kHz FM pilot detection
+- **ENC / LAME LP / SRC RATE** — encoder strings, declared LAME lowpass, and source sample rate from the header
+- **TITLE / TRK / ENCODED** — ID3 tags, plus MusicBrainz recording ID, AcoustID, and cover art (**REC / ACOUST / ART**)
+
+Warnings are shown in red (*re-encode*, clip runs, true peak above 0 dBTP).
+
 ### Same-recording matching
 
 - Envelope cross-correlation for the rough offset, then raw-audio correlation for the exact one
@@ -82,27 +105,33 @@ The thresholds are first guesses tuned on synthetic signals, so treat the result
 
 ### Steps
 
-Each step is only offered when it applies, with a default chosen from the report. FM-only steps appear when the file looks like an FM recording.
+The **Steps** chips are pre-selected from the analysis; the caption next to each chip is the report value in words (*no flat-top runs*, *1 holes*, *20 ms fades at quiet points across the cluster*). Chips that cannot apply to this file are greyed out.
 
-| Step | What it does |
-|---|---|
-| HPF 5 Hz | Removes DC and subsonic energy so the peak gain isn't wasted |
-| Declip | Rounds off flat-topped clip runs |
-| Repair gaps | Fills dropouts from a sibling copy, or interpolates short ones |
-| Stitch best segments | Picks the least-damaged second from each copy in a cluster |
-| Fill spectral holes | Hides low-bitrate "birdie" holes |
-| Notch 19 kHz | Removes the FM stereo pilot |
-| FM de-emphasis | 50 µs (Europe) or 75 µs (Americas) |
-| Extend highs | A quiet octave copy above a low ceiling |
-| True peak −0.5 dBTP | One gain, no limiter |
-| Common LUFS | Optional loudness target that can only lower the gain |
+| Step | Default | Can be enabled | Caption |
+|---|---|---|---|
+| HPF 5 Hz | On | Always | DC and subsonic, cheap headroom |
+| Declip | On if clip runs were found | Always | *N* flat-top runs / no flat-top runs |
+| Repair gaps | On if gaps were found | Always | *N* gaps / no gaps |
+| Stitch best segments | Off | Only if another copy is in the same cluster | 20 ms fades at quiet points across the cluster |
+| Fill spectral holes | On if more than 1 hole per frame | If any holes were found | *N* holes |
+| Notch 19 kHz | On if the pilot was detected, or FM mode with a ceiling above 19 kHz | Pilot present, or FM mode | Pilot detected / FM mode, ceiling still open / no pilot |
+| FM de-emphasis | Off | FM mode only | Off unless the tuner left pre-emphasis on |
+| Extend highs | Off | Ceiling below 14.5 kHz | 44.1/48 outputs only, quiet octave copy |
+| True peak −0.5 dBTP | **Always on, locked** | Always on | One gain after resample, no limiter |
+| Common LUFS | Off | Always | Only if it stays under the true-peak ceiling |
 
-### Output
+Declip rounds off flat-topped runs, Repair gaps fills dropouts from a sibling copy where possible, and Fill spectral holes hides low-bitrate "birdie" holes. FM de-emphasis is 50 µs (Europe) or 75 µs (Americas), and Notch 19 kHz removes the FM stereo pilot.
 
-- Render rates: **32 kHz**, **44.1 kHz**, **48 kHz** (32 and 44.1 are on by default), each on its own thread
+### Length, fade, and Create
+
+![Steps panel: Length 2:00:00, Fade 10 s, Create 32 kHz and 44.1 kHz selected and Process](/assets/images/canoe/steps.png){: .center-image }
+
+- **Length** — target length in `H:MM:SS` (for example **2:00:00**), with a quick-set button for the current file length
+- **Fade** — linear fade over the last 1–30 seconds, **10 s** by default, applied only if the render reaches the target length
+- **Create** — toggle **32 kHz**, **44.1 kHz**, **48 kHz** (32 and 44.1 are on by default)
+- **Process** — renders each selected rate on its own thread
 - The **32 kHz** render always applies a DAT long-play mask: passband 14.5 kHz, stopband 16 kHz
 - Linear-phase windowed-sinc resampler designed for about 130 dB
-- Target length (for example 2:00:00) with a linear fade over the last 1–30 seconds
 - TPDF dither to 16-bit PCM WAV
 - Output files are named after the source, for example `Essential Mix - 1993-12-04 - Future Sound of London.32k.wav`
 
