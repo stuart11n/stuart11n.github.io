@@ -146,11 +146,12 @@ FM mode is automatic — it turns on when any file in the set has a **19 kHz pil
 
 ### Monitor
 
-![Monitor bar: Output device picker, Exclusive, A / 32 / 44.1 / 48, Stop, Match, elapsed time and status](/assets/images/canoe/monitor.png){: .center-image }
+![Monitor bar with the spectrogram jog strip: Output, Exclusive, A / 32 / 44.1 / 48, Stop, Match, and a playhead at 00:13:00](/assets/images/canoe/monitor.png){: .center-image }
 
 - **Output** — pick the output device. **Exclusive** is on for Windows WASAPI bit-perfect playback, otherwise **Shared**
-- **A** plays the source candidate; **32**, **44.1**, **48** play the rendered WAVs, so you can A/B the original against each rate
+- **A** plays the source candidate; **32**, **44.1**, **48** play the rendered WAVs, so you can A/B the original against each rate. A rate lights up once its WAV exists
 - **Match** — brings the source to the same peak level as the render, so the comparison is fair instead of louder-quiet ambiguity
+- **Jog strip** — the file's spectrogram across time, with a phosphor playhead. Click or drag it to seek
 - **Stop** ends playback; the elapsed time and status (*stopped*, *playing*) are shown beside the transport
 
 ### Windows
