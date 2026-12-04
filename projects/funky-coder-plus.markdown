@@ -3,7 +3,7 @@ layout: post
 categories: flightsim knobster encoder
 title: Funky-coder Plus
 description: >-
-  Funky-coder with four modes on the box. Twin dual encoders and a funky switch, for VR flight and racing.
+  Funky-coder with three layers on the box. Twin dual encoders and a funky switch, for VR flight and racing.
 image: /assets/images/fc/fc-plus-front.jpg
 typora-root-url: ./../assets/images
 homepage: true
@@ -11,15 +11,15 @@ homepage_order: 20
 tags:
   - product
   - aviasim
-card_desc: "Four modes on the box, for VR flight and racing."
+card_desc: "Three layers on the box, for VR flight and racing."
 ---
 
 
 <a class="btn btn--buy" href="{{ site.shop_url }}" target="_blank" rel="noopener noreferrer">Buy</a>
 
-I fly and drive in VR, same as the [single Funky-coder]({{ '/projects/funky-coder/' | relative_url }}), and I need one thing I can find with my hand. This one has the mode switch on the box. Four positions, and the same knobs are a different layer.
+I fly and drive in VR, same as the [single Funky-coder]({{ '/projects/funky-coder/' | relative_url }}), and I need one thing I can find with my hand. This one has the mode switch on the box. Three layers, and the same knobs change with the layer.
 
-Twin dual encoders, a funky switch, four positions. About 70 × 60 × 32 mm.
+Twin dual encoders, a funky switch, three layers. About 70 × 60 × 32 mm.
 
 It's a normal HID device. The sim sees the buttons, and so do SPAD.neXt and AxisAndOhs.
 
@@ -31,7 +31,7 @@ For the overlay that writes the current bind on the knobs, see [s16n HUD]({{ '/p
 
 - 2 x dual encoders with push button
 - 1 x funkyswitch with encoder, push button and 4-way joystick with push
-- 4-way mode switch remaps the above, so you get 8 dual encoders and 4 funky switches in one unit
+- Mode switch with 3 layers. That remaps the encoders and the funky switch, so you get 6 dual encoders and 3 funky switches in one unit
 - Dimensions: about 70 mm × 60 mm × 32 mm
 
 #### Example config
