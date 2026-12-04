@@ -72,7 +72,7 @@ Nothing is uploaded. Windows, and macOS on Apple Silicon. The 44.1 kHz render an
 
 ### Reading a card
 
-Open a card for the rest of the report. The spectrogram is the picture. The rows underneath are the numbers I actually use.
+Open a card for the rest of the report. The spectrogram is the picture. The rows underneath are the measurements.
 
 ![Expanded card for 1998-03-08-air-1.mp3 with Gen, Src, Rate, Ceil, Wall, Flick, Holes, Clip, TP, Drop, Pilot, Enc, and tag rows](/assets/images/canoe/stats.png){: .center-image }
 
@@ -90,7 +90,7 @@ Open a card for the rest of the report. The spectrogram is the picture. The rows
 - **ENC / LAME LP / SRC RATE.** Encoder strings, the lowpass LAME claimed, and the source rate in the header
 - **TITLE / TRK / ENCODED.** Tags. **REC / ACOUST / ART** are the MusicBrainz id, AcoustID, and whether there's cover art
 
-Red means I don't like it. Re-encode, clipped runs, true peak over 0 dBTP.
+Red marks a re-encode, clipped runs, or a true peak over 0 dBTP.
 
 ### Same-recording matching
 
