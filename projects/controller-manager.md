@@ -16,7 +16,7 @@ card_wide: true
 ---
 
 
-Press a button and see which input moved. One tab per joystick, gamepad, or multi-axis controller, with the s16n boxes first. Encoders fall out of the button pulses, with the average time between them. Free.
+Press a button and see which input moved. One tab per joystick, gamepad, or multi-axis controller, with the s16n boxes first. Encoders are derived out of the button pulses, with the average time between them. Free.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/controller-manager-latest/s16n-controller-manager.exe">Download for Windows</a>
