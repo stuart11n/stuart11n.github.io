@@ -176,7 +176,7 @@ WAV or FLAC, in the order you put them. A file only gets cut when it runs past t
 - **Fixed** cuts on the clock and fades across the join. **Adaptive** (license) looks back through a search window for a quiet bit, or a mix point, and cuts there instead. Fade is 1–30 seconds
 - **Parts** shows length, size, why it cut (*cut at the target*, *end*, *quiet, 12s early*), and how many marks landed in it. The numbered chips on the monitor play that part live
 - Closing a well on the Process side asks too. Cancel or Escape and nothing happens. None of this deletes the file on disk
-- **Remote** is a WeMos S2 Mini on the network. Host is an address or a name (`canoe-ir.local`), port **9750**. **Open**, then **Ping**. **Rec**, **Play**, **Pause**, **Stop**, **Mark ID**, **End ID** send that deck's IR codes. They don't start or stop Canoe's own playback. Play on the monitor does send the track marks while the audio runs. Until Open is on, the status says *link closed*
+- **REMOTE** talks to a WeMos S2 Mini. **Host** is an IP address or a name (`canoe-ir.local`). **Port** is **9750**. **OPEN** connects. **PING** checks the link. **Deck** picks the profile. **REC**, **PLAY**, **PAUSE**, **STOP**, **MARK ID**, **END ID** send that profile's codes and leave Canoe's monitor alone. The monitor **PLAY** sends the track marks, and only while the link is open. Shut, the status reads *link closed*
 - **Mark** (license) drops a mark at the jog
 - If you do want the parts as files, the MCP tool `canoe_program_write` writes `name-01.flac` and a `.tracks` list beside the first source
 
