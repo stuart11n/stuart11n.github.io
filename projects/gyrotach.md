@@ -2,7 +2,7 @@
 layout: post
 title: GyroTach
 description: >-
-  MEMS tachometer for turntables — measure RPM and wow & flutter with DIN, JIS, NAB, and 2σ standards.
+  Put the phone face-up on the platter. RPM and wow and flutter from the phone gyro, DIN, JIS, NAB, and 2σ. Read the limits before you trust a small number.
 image: /assets/images/turntable-audio/rpm-card.jpg
 permalink: /projects/gyrotach/
 homepage: true
@@ -11,10 +11,12 @@ tags:
   - project
   - audio
   - software
-card_desc: "RPM and wow & flutter meter for turntables."
+card_desc: "Phone on the platter. RPM, and a wow and flutter number to be careful with."
 ---
 
-A MEMS tachometer for turntables: place the phone face-up on the platter to measure RPM and wow &amp; flutter. Supports common speeds (16⅔, 33⅓, 45, 78) and DIN / JIS / NAB / 2σ standards.
+Put the phone face-up on the platter. The gyro reads RPM, and a wow and flutter figure, at 16⅔, 33⅓, 45, and 78. The standards on the flutter number are DIN, JIS, NAB, and 2σ.
+
+The flutter number is the one to be careful with. Read the limitations before you trust a small one.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://rpm.s16n.com/" target="_blank" rel="noopener noreferrer">Open GyroTach</a>

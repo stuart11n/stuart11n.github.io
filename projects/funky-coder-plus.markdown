@@ -3,7 +3,7 @@ layout: post
 categories: flightsim knobster encoder
 title: Funky-coder Plus
 description: >-
-  Funky-coder with twin dual encoders, a funky switch, and a 4-way mode switch for flight sim and sim racing.
+  Funky-coder with four modes on the box. Twin dual encoders and a funky switch, for VR flight and racing.
 image: /assets/images/fc/fc-plus-front.jpg
 typora-root-url: ./../assets/images
 homepage: true
@@ -11,32 +11,32 @@ homepage_order: 20
 tags:
   - product
   - aviasim
-card_desc: "Funky-coder with a mode switch."
+card_desc: "Four modes on the box, for VR flight and racing."
 ---
 
 
 <a class="btn btn--buy" href="{{ site.shop_url }}" target="_blank" rel="noopener noreferrer">Buy</a>
 
-Twin dual encoders and a funky switch with 4 modes (layers). For use with aviation sim and simracing. Great for VR!
+I fly and drive in VR, same as the [single Funky-coder]({{ '/projects/funky-coder/' | relative_url }}), and I need one thing I can find with my hand. This one has the mode switch on the box. Four positions, and the same knobs are a different layer.
+
+Twin dual encoders, a funky switch, four positions. About 70 × 60 × 32 mm.
+
+It's a normal HID device. The sim sees the buttons, and so do SPAD.neXt and AxisAndOhs.
+
+For the overlay that writes the current bind on the knobs, see [s16n HUD]({{ '/projects/hud/' | relative_url }}).
+
+![Funky-coder Plus, front view](/assets/images/fc/fc-plus-front.jpg){: .center-image }
 
 ### Features
 
 - 2 x dual encoders with push button
 - 1 x funkyswitch with encoder, push button and 4-way joystick with push
-- 4-way mode switch remaps the above providing 8 dual encoders and 4 funky switches in one unit
-- Dimensions: Approx. 70mm x 60mm x 32mm
+- 4-way mode switch remaps the above, so you get 8 dual encoders and 4 funky switches in one unit
+- Dimensions: about 70 mm × 60 mm × 32 mm
 
-Inputs can be mapped in game as a normal HID device so it's compatible with all games, and tools such as SPAD.next and Axis And Ohs.
+#### Example config
 
-For an in-sim HUD with automatic bind labels (X-Plane 12, MSFS 2024, SPAD.neXt, experimental OpenXR), see [s16n HUD]({{ '/projects/hud/' | relative_url }}).
-
-![Funky-coder Plus, front view](/assets/images/fc/fc-plus-front.jpg){: .center-image }
-
-#### Example config 
-
-This shows how you can map NAV1/2, COM1/2 and the joystick (with range zoom) of a G1000, plus volume, trim and view functions. With room to spare for more! 
-
-This is possible with e.g. SPAD.next or MobiFlight.
+One way to cover a G1000. NAV and COM on the encoders, the funky as the range joystick, and another mode for volume, trim, and view. SPAD.neXt or MobiFlight can do this.
 
 ##### Encoder 1
 
@@ -61,7 +61,7 @@ This is possible with e.g. SPAD.next or MobiFlight.
 |   3   | view up/down            | view forward/back/left/right      |      |
 
 
-Here's what I settled on:
+What I actually fly.
 
 ##### Encoder 1
 

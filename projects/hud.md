@@ -2,7 +2,7 @@
 layout: post
 title: s16n HUD
 description: >-
-  HUD overlay for s16n Funky Coder and Funky Coder Plus — automatic bind labels in X-Plane 12 and MSFS 2024, SPAD.neXt support, and an experimental OpenXR HUD.
+  Draws the Funky Coder or Plus with the bind that's actually loaded. Floating window in X-Plane 12 and MSFS 2024, and an experimental quad in the headset.
 image: /assets/images/controller-panel/hero.jpg
 card_image: /assets/images/controller-panel/card.jpg
 permalink: /projects/hud/
@@ -24,13 +24,13 @@ keywords:
   - SPAD.neXt
   - OpenXR
   - flight sim
-card_desc: "Automatic bind labels for Funky Coder / Plus — XP12, MSFS 2024, SPAD, OpenXR."
+card_desc: "Bind labels on the Funky Coder, in the sim and in the headset."
 card_wide: true
 ---
 
 {% include hud-widgets.html %}
 
-Windows app that draws a live **HUD** for your **Funky Coder** or **Funky Coder Plus**, with **automatic labels** from the active sim / SPAD.neXt binds. Float it in **X-Plane 12** or **MSFS 2024**, or push an experimental **OpenXR** HUD in VR.
+I fly in VR, so once the headset is on I can't read the Funky Coder. This draws the box (the single or the Plus) and writes the current bind on each knob, from whatever X-Plane, MSFS, or SPAD.neXt has loaded. Same picture as a floating window in the sim, and as an experimental quad in the headset.
 
 ![s16n HUD in X-Plane 12](/assets/images/controller-panel/hero.jpg){: .center-image }
 
@@ -43,20 +43,20 @@ Windows app that draws a live **HUD** for your **Funky Coder** or **Funky Coder 
 ### Controllers
 
 - **Funky Coder** and **Funky Coder Plus**
-- Device pictogram of the physical hardware layout
-- Live button / encoder activity on the HUD reflecting the mode (if applicable)
-- Mode chrome when the device has mode pins (**MODE 1**, **MODE 2**, …)
-- Selection remembered across launches; hot plug refresh
+- A pictogram of the hardware, the real layout
+- Live button and encoder activity, following the mode when the device has one
+- Mode chrome when the device has mode pins (**MODE 1**, **MODE 2**, and so on)
+- The device you picked is remembered. Hot plug refreshes the list
 
 ### Automatic labels
 
-Labels are pulled from the **active bind files** for the sim or middleware in focus — not hand configured.
+Labels come from the bind file for the sim or SPAD that's in focus. Change a bind and the overlay follows.
 
-- Reads MSFS, X-Plane 12, and **SPAD.neXt** bind / profile data
-- In **SPAD.neXt**, use the **button label** to specify the overlay text; SPAD labels win when present
-- Leader lines point from each control to its bound action (NAV outer/inner, ALT, G1000, transponder, pan, …)
-- Host tag on the HUD footer (e.g. **XP+SPAD**, **MSFS**, **SPAD**)
-- HUD color: **green · white · red** (cycle in the app)
+- MSFS, X-Plane 12, and **SPAD.neXt**
+- In SPAD.neXt the **button label** is the overlay text. A SPAD label wins when one is set
+- Leader lines from each control to the action (NAV outer/inner, ALT, G1000, transponder, pan)
+- The footer says where the labels came from (**XP+SPAD**, **MSFS**, **SPAD**)
+- Green, white, or red. Cycle it in the app
 
 **Funky Coder Plus**
 
@@ -68,13 +68,13 @@ Labels are pulled from the **active bind files** for the sim or middleware in fo
   </div>
   <div class="hud-tabs__panels">
     <div class="hud-tabs__panel">
-      <img src="/assets/images/controller-panel/hud-green.png" alt="Funky Coder Plus — green HUD" width="512" height="256">
+      <img src="/assets/images/controller-panel/hud-green.png" alt="Funky Coder Plus, green HUD" width="512" height="256">
     </div>
     <div class="hud-tabs__panel">
-      <img src="/assets/images/controller-panel/hud-white.png" alt="Funky Coder Plus — white HUD" width="512" height="256" loading="lazy">
+      <img src="/assets/images/controller-panel/hud-white.png" alt="Funky Coder Plus, white HUD" width="512" height="256" loading="lazy">
     </div>
     <div class="hud-tabs__panel">
-      <img src="/assets/images/controller-panel/hud-red.png" alt="Funky Coder Plus — red HUD" width="512" height="256" loading="lazy">
+      <img src="/assets/images/controller-panel/hud-red.png" alt="Funky Coder Plus, red HUD" width="512" height="256" loading="lazy">
     </div>
   </div>
 </div>
@@ -89,82 +89,85 @@ Labels are pulled from the **active bind files** for the sim or middleware in fo
   </div>
   <div class="hud-tabs__panels">
     <div class="hud-tabs__panel">
-      <img src="/assets/images/controller-panel/hud-fc-green.png" alt="Funky Coder — green HUD" width="512" height="256">
+      <img src="/assets/images/controller-panel/hud-fc-green.png" alt="Funky Coder, green HUD" width="512" height="256">
     </div>
     <div class="hud-tabs__panel">
-      <img src="/assets/images/controller-panel/hud-fc-white.png" alt="Funky Coder — white HUD" width="512" height="256" loading="lazy">
+      <img src="/assets/images/controller-panel/hud-fc-white.png" alt="Funky Coder, white HUD" width="512" height="256" loading="lazy">
     </div>
     <div class="hud-tabs__panel">
-      <img src="/assets/images/controller-panel/hud-fc-red.png" alt="Funky Coder — red HUD" width="512" height="256" loading="lazy">
+      <img src="/assets/images/controller-panel/hud-fc-red.png" alt="Funky Coder, red HUD" width="512" height="256" loading="lazy">
     </div>
   </div>
 </div>
 
 ### X-Plane 12
 
-- Floating **S16N HUD** plugin window inside the sim
-- Install from the app’s **Install** tab (or the bundled plugin payload)
+A floating **S16N HUD** plugin window inside the sim.
+
+- Install from the app's **Install** tab, or from the plugin that ships in the installer
 - Menu: **Plugins → S16N Overlay → Show Overlay Panel**
-- Same shared-memory image the desktop app and OpenXR path use
+- Same shared-memory image the desktop app and the OpenXR path use
 
 ### MSFS 2024
 
-- In-game toolbar panel (**S16N HUD**) via the Community package
-- Install / remove from the **Install** tab pointing at your Community folder
-- Fully restart MSFS after install
+An in-game toolbar panel (**S16N HUD**), from the Community package.
+
+- Install or remove it from the **Install** tab. Point that at your Community folder
+- Restart MSFS all the way after you install it
 
 ### SPAD.neXt
 
-- Watches SPAD bind / profile files for the selected s16n device
-- Set each control’s **button label** in SPAD.neXt to the text you want on the HUD
-- Labels update when you change binds or labels in SPAD
-- Works alongside XP12 or MSFS (footer shows **XP+SPAD** / **MSFS+SPAD** when both are live)
+- Watches the SPAD profile for the s16n device you picked
+- Set each control's **button label** in SPAD.neXt to the text you want on the HUD
+- Labels update when you change a bind or a label in SPAD
+- Next to XP12 or MSFS, the footer reads **XP+SPAD** or **MSFS+SPAD**
 
 #### SPAD.neXt actions
 
-A bundled SPAD.neXt script adds **S16N_*** actions you can bind to any button or encoder in SPAD. They drive the app over the [Local HTTP API](#local-http-api), so the app must be running.
+A script that ships with the app adds **S16N_*** actions. Bind them to a button or an encoder in SPAD. They call the [Local HTTP API](#local-http-api), so the app has to be running.
 
-- Install with the installer's **Install SPAD.neXt actions** option (offered when SPAD.neXt is present), or from the **Install** tab's SPAD.neXt card, which also shows when the installed script is out of date. Restart SPAD.neXt afterwards
+- The installer offers **Install SPAD.neXt actions** when SPAD.neXt is installed. The **Install** tab has the same card, and it says when the script on disk is old. Restart SPAD.neXt after
 - **Looks:** `S16N_Look_Neutral`, `S16N_Look_Light`, `S16N_Look_Dark`, `S16N_Look_Nocturnal`, and `S16N_Look_Cycle` (button = next; encoder = next / previous)
 - **VR HUD:** `S16N_Hud_On`, `S16N_Hud_Off`, `S16N_Hud_Toggle`, `S16N_Hud_Recenter`, `S16N_Hud_NudgeLeft`, `S16N_Hud_NudgeRight`, `S16N_Hud_NudgeUp`, `S16N_Hud_NudgeDown`, `S16N_Hud_NudgeNear`, `S16N_Hud_NudgeFar`, `S16N_Hud_Bigger`, `S16N_Hud_Smaller`, `S16N_Hud_ColorNext`
 - **Encoder versions** (clockwise = right / up / far / bigger): `S16N_Hud_NudgeHorizontal`, `S16N_Hud_NudgeVertical`, `S16N_Hud_NudgeDepth`, `S16N_Hud_Size`
-- Publishes `LOCAL:S16N_ONLINE`, `LOCAL:S16N_VISIBLE` and `LOCAL:S16N_LOOK` (0 Neutral … 3 Nocturnal) for LEDs and displays
+- Publishes `LOCAL:S16N_ONLINE`, `LOCAL:S16N_VISIBLE` and `LOCAL:S16N_LOOK` (0 Neutral through 3 Nocturnal) for LEDs and displays
 
 ### OpenXR (experimental)
 
-- Implicit OpenXR API layer composites the same HUD as a transparent quad in the headset
-- Optional system-wide (HKLM) registration from the installer or **Install** tab
-- Nudge position / size, show / hide, alpha
-- **HUD placement** — press **V** to toggle:
-  - **View** — the HUD stays in front of you and moves with your head (OpenXR VIEW space)
-  - **World** — the HUD is fixed in the cockpit / scene relative to a saved anchor (OpenXR LOCAL space). The first time you show it in World mode, the layer stores where you're looking (level — yaw only). That anchor is reused when you hide / show the HUD and across VR sessions. Press **W** (or HTTP / SPAD recenter) to park it again where you're looking now
+An implicit OpenXR API layer draws the same HUD as a transparent quad in the headset.
+
+- Optional system-wide (HKLM) registration, from the installer or the **Install** tab
+- Nudge position and size, show or hide, alpha
+- **HUD placement.** Press **V** to toggle
+  - **View.** The HUD stays in front of you and moves with your head (OpenXR VIEW space)
+  - **World.** The HUD stays put in the cockpit, on a saved anchor (OpenXR LOCAL space). The first time you show it in World, the layer stores where you're looking, level, yaw only. That anchor is reused when you hide and show the HUD, and across VR sessions. **W** (or HTTP / SPAD recenter) parks it again on wherever you're looking now
 - One-eye capture for debugging (F8)
-- Only tested with **Pimax** headsets (Pimax OpenXR runtime), in **MSFS 2024** and **X-Plane 12** only; treat as experimental
+- Tested on **Pimax** headsets (Pimax OpenXR runtime), in **MSFS 2024** and **X-Plane 12**. Treat it as experimental
 
 ### Per-eye gamma / RGB in VR (experimental)
 
-Balance a headset whose two panels don't quite match — one eye a little darker, warmer, or greener than the other. This is separate from HUD placement above: the layer color-grades the **sim scene** in each eye (not the HUD quad), before the runtime shows it. **DirectX 12 (MSFS 2024) only** — not supported on DirectX 11, including X-Plane 12.
+Some headsets don't match left to right. One panel a little darker than the other, or a different color. This grades the sim scene in each eye, before the runtime shows it. The HUD quad is left alone. **DirectX 12, MSFS 2024.** X-Plane 12 is DirectX 11, so the sliders do nothing there.
 
-- **OpenXR** tab → **OpenXR per-eye world color (VR view)**: a **Left eye** and **Right eye** column, each with **Gamma**, **R**, **G**, **B** sliders
-- **Gamma** 0.2–3.0 (default 1.0): above 1 lifts the midtones, below 1 darkens them; blacks and whites stay put
-- **R / G / B** 0–2 (default 1.0): per-channel gain for that eye
-- **Reset left** · **Reset right** · **Reset both** restore the active look's defaults
-- Changes apply live in the headset; settings are saved and restored on the next launch
-- Also scriptable from the [Local HTTP API](#local-http-api) (`/overlay/gamma`, `/overlay/rgb`, `/overlay/color-preset`) and from [SPAD.neXt actions](#spadnext-actions)
+- **OpenXR** tab, **OpenXR per-eye world color (VR view)**. A **Left eye** column and a **Right eye** column, each with **Gamma**, **R**, **G**, **B**
+- **Gamma** 0.2–3.0, default 1.0. Above 1 lifts the midtones. Below 1 darkens them. Blacks and whites stay put
+- **R / G / B** 0–2, default 1.0. Per-channel gain for that eye
+- **Reset left**, **Reset right**, **Reset both** put the active look back to its defaults
+- Changes apply live in the headset. Settings are saved and come back next launch
+- The [Local HTTP API](#local-http-api) can do the same (`/overlay/gamma`, `/overlay/rgb`, `/overlay/color-preset`), and so can the [SPAD.neXt actions](#spadnext-actions)
 
-**Looks** — **Look (both eyes)** picks one of four; press **P** in the app to cycle them:
+**Looks.** **Look (both eyes)** picks one of four. Press **P** in the app to cycle them.
 
-- **Neutral** — no look, just your per-eye gamma / RGB
-- **Light** · **Dark** — progressively darker tone curves for bright daytime scenes
-- **Nocturnal** — brightens night scenes while holding back bright lights, so dark terrain and cockpits are easier to read. Especially useful on **LCD** HMDs that can't reach the deep blacks of OLED
-- Your per-eye gamma / RGB are applied on top of the look
+- **Neutral.** Your per-eye gamma and RGB, and nothing else
+- **Light** and **Dark.** Darker curves for a bright daytime scene. Dark is the stronger of the two
+- **Nocturnal.** Lifts a night scene and holds the bright lights down, so dark terrain and the cockpit stay readable. LCD panels don't go as black as OLED, which is why this one is here
+- Your per-eye gamma and RGB sit on top of the look
 
-Simulated with the layer's look math. Drag the handle (or click anywhere on the image) to compare.
+Simulated with the layer's look math. Drag the handle, or click the picture, to compare.
 
 **Light**
 
 <div class="img-compare" style="--pos: 50%">
-  <img class="img-compare__after" src="/assets/images/controller-panel/look-day-light.jpg" alt="Daytime scene — Light look" width="1280" height="720" loading="lazy">
+  <img class="img-compare__after" src="/assets/images/controller-panel/look-day-light.jpg" alt="Daytime scene, Light look" width="1280" height="720" loading="lazy">
   <div class="img-compare__before">
     <img src="/assets/images/controller-panel/look-day-neutral.jpg" alt="" width="1280" height="720" loading="lazy">
   </div>
@@ -178,7 +181,7 @@ Simulated with the layer's look math. Drag the handle (or click anywhere on the 
 **Dark**
 
 <div class="img-compare" style="--pos: 50%">
-  <img class="img-compare__after" src="/assets/images/controller-panel/look-day-dark.jpg" alt="Daytime scene — Dark look" width="1280" height="720" loading="lazy">
+  <img class="img-compare__after" src="/assets/images/controller-panel/look-day-dark.jpg" alt="Daytime scene, Dark look" width="1280" height="720" loading="lazy">
   <div class="img-compare__before">
     <img src="/assets/images/controller-panel/look-day-neutral.jpg" alt="" width="1280" height="720" loading="lazy">
   </div>
@@ -192,7 +195,7 @@ Simulated with the layer's look math. Drag the handle (or click anywhere on the 
 **Nocturnal**
 
 <div class="img-compare" style="--pos: 50%">
-  <img class="img-compare__after" src="/assets/images/controller-panel/look-night-nocturnal.jpg" alt="Night scene — Nocturnal look" width="1280" height="720" loading="lazy">
+  <img class="img-compare__after" src="/assets/images/controller-panel/look-night-nocturnal.jpg" alt="Night scene, Nocturnal look" width="1280" height="720" loading="lazy">
   <div class="img-compare__before">
     <img src="/assets/images/controller-panel/look-night-neutral.jpg" alt="" width="1280" height="720" loading="lazy">
   </div>
@@ -203,45 +206,43 @@ Simulated with the layer's look math. Drag the handle (or click anywhere on the 
   <span class="img-compare__label img-compare__label--after">Nocturnal</span>
 </div>
 
-Each look keeps its own left / right values. The sliders, Reset and the HTTP gamma / RGB calls edit only the active look, and switching never overwrites the others — so you can tune, say, a day and a night setup and flip between them.
+Each look stores its own left and right. The sliders, Reset, and the HTTP gamma and RGB calls edit the look that's active. Switching looks leaves the others alone, so a day setup and a night setup can both stay.
 
-Good to know:
-
-- **DirectX 12 only (MSFS 2024).** Grading is not supported on DirectX 11 — that includes **X-Plane 12**. The sliders and looks have no effect there; the HUD itself still works
-- Only tested with **Pimax** headsets (Pimax OpenXR runtime) in MSFS 2024
-- Only the world is graded — the HUD and the 2D in-sim panels are unchanged
-- An eye left at default costs nothing. Where the sim's eye images allow it, each adjusted eye is graded in place with a single GPU compute pass; otherwise the layer falls back to a separate copy, which costs a little more
-- Fully restart MSFS after installing or updating the layer
-- **Frame generation:** if you use an OpenXR frame-generation layer, the s16n layer (`XR_APILAYER_S16N_HUD`) must sit **before** it (closer to the sim), so the frames it generates are built from the graded image. Check or change the order with a layer manager such as [OpenXR API Layers GUI](https://github.com/fredemmott/OpenXR-API-Layers-GUI)
+- **DirectX 12, MSFS 2024.** On DirectX 11, which is X-Plane 12, the sliders and looks do nothing. The HUD still draws
+- Tested on **Pimax** (Pimax OpenXR runtime) in MSFS 2024
+- The world is what gets graded. The HUD and the 2D in-sim panels stay as they are
+- An eye left at the defaults costs nothing. Where the sim's eye images allow it, each adjusted eye is graded in place with one GPU compute pass. Otherwise the layer copies the image first, which costs a bit more
+- Restart MSFS fully after you install or update the layer
+- **Frame generation.** If you use an OpenXR frame-generation layer, the s16n layer (`XR_APILAYER_S16N_HUD`) has to sit **before** it (closer to the sim), so the frames it generates are built from the graded image. [OpenXR API Layers GUI](https://github.com/fredemmott/OpenXR-API-Layers-GUI) can show and change that order
 
 ### FOV crop (experimental)
 
-Trim the edges of the VR view beyond peripheral vision, so the GPU renders fewer pixels. **DirectX 12 (MSFS 2024) only.**
+Crop the edges of the VR view, past where you're going to look, so the GPU draws fewer pixels. **DirectX 12, MSFS 2024.**
 
-![FOV crop — left and right eye with Top, Bottom, outer, and inner edges labelled](/assets/images/controller-panel/fov-crop.jpg){: .center-image }
+![FOV crop, left and right eye, with Top, Bottom, outer, and inner edges labelled](/assets/images/controller-panel/fov-crop.jpg){: .center-image }
 
-- **OpenXR** tab → **FOV crop**: six sliders — **Top**, **Bottom**, **Left outer**, **Right outer**, **Left inner**, **Right inner** — each the percentage of that edge kept, 50–100%
-- Pixel density stays the same; the headset shows black outside the cropped area
-- The crop follows the sliders live, but the lower render resolution only kicks in when you **restart VR** in the sim
-- The panel shows the resulting per-eye render size (after one VR session; before that it's an estimate)
-- **Reset FOV** returns all edges to 100%; settings are saved with the app's options
-- Only tested with **Pimax** headsets in MSFS 2024
+- **OpenXR** tab, **FOV crop**. Six sliders: **Top**, **Bottom**, **Left outer**, **Right outer**, **Left inner**, **Right inner**. Each one is how much of that edge you keep, 50–100%
+- Pixel density stays the same. Outside the crop the headset is black
+- The crop follows the sliders live. The lower render resolution starts the next time you restart VR in the sim
+- The panel shows the per-eye render size after one VR session. Before that it's an estimate
+- **Reset FOV** puts every edge back to 100%. Saved with the app's options
+- Tested on **Pimax** in MSFS 2024
 
 ### Also in the app
 
-- **Devices** — pick the Funky Coder / Plus, refresh HID list
-- **Binds** — active bind files for MSFS / XP12 / SPAD.neXt
-- **OpenXR** — per-eye gamma / RGB, looks, FOV crop
-- **Install** — OpenXR layer, MSFS Community panel, X-Plane 12 plugin, SPAD.neXt actions
-- Status bar shows the active bind sources and the app version
-- Optional start with Windows (system tray)
+- **Devices.** Pick the Funky Coder or Plus, refresh the HID list
+- **Binds.** The bind files in use for MSFS, XP12, and SPAD.neXt
+- **OpenXR.** Per-eye gamma and RGB, looks, FOV crop
+- **Install.** OpenXR layer, MSFS Community panel, X-Plane 12 plugin, SPAD.neXt actions
+- The status bar shows the bind sources and the app version
+- Optional start with Windows, from the system tray
 - Windows 10/11 x64 installer (`s16n-hud-setup.exe`)
 
 ### Local HTTP API
 
-While the app is running it listens on **`http://127.0.0.1:18765`** (localhost only). CORS allows GET / POST / OPTIONS. Query values are URL-decoded; surrounding quotes are stripped. Control calls that succeed return JSON including color, visibility, position, and size.
+While the app is running it listens on **`http://127.0.0.1:18765`** (localhost only). CORS allows GET, POST, and OPTIONS. Query values are URL-decoded, and quotes around them are stripped. A control call that works returns JSON with color, visibility, position, and size.
 
-Can be driven from **SPAD.neXt** (or any localhost HTTP client) — more reliable than sending keystrokes into the app.
+SPAD.neXt drives the app through these. Anything else on the machine can call the same URLs.
 
 #### Status
 
@@ -264,15 +265,15 @@ GET http://127.0.0.1:18765/status/text?value=GEAR%20DOWN
 | Method | Path | Query `value` | Purpose |
 |--------|------|---------------|---------|
 | GET | `/color` | `next` (or empty), `green`, `white`, `red` | Cycle or set HUD tint |
-| GET | `/overlay/size` | `up`, `down` | Scale the OpenXR quad (~1.1× / ÷1.1) |
-| GET | `/overlay/nudge` | `left`, `right`, `up`, `down`, `near`, `far` | Nudge OpenXR pose (~2 cm) |
-| GET | `/overlay/visible` | `0`, `1`, `toggle` (or empty) | Hide / show / toggle the overlay |
-| GET | `/overlay/recenter` | — | Re-park the World-placement HUD at the current head pose (saved) |
+| GET | `/overlay/size` | `up`, `down` | Scale the OpenXR quad (about 1.1× / ÷1.1) |
+| GET | `/overlay/nudge` | `left`, `right`, `up`, `down`, `near`, `far` | Nudge OpenXR pose (about 2 cm) |
+| GET | `/overlay/visible` | `0`, `1`, `toggle` (or empty) | Hide, show, or toggle the overlay |
+| GET | `/overlay/recenter` | none | Re-park the World-placement HUD on the current head pose (saved) |
 | GET | `/overlay/gamma` | `eye=left\|right\|both`, `value=<float>` | Per-eye VR world gamma (0.2–3.0; default 1.0) |
 | GET | `/overlay/rgb` | `eye=left\|right\|both`, optional `r` / `g` / `b` floats | Per-eye VR world RGB gains (0–2; default 1.0; omit a channel to leave it unchanged) |
 | GET | `/overlay/color-preset` | `neutral`, `light`, `dark`, `nocturnal` or `1`–`4` (or empty to read) | Select the active look |
 
-Successful control calls return JSON including tint, visibility, pose/size, plus `eyeColorPreset` and per-eye `gamma` and `rgb`. Gamma / RGB edit the active look, like the OpenXR tab sliders, and only take effect in DirectX 12 sims (MSFS 2024) — see [Per-eye gamma / RGB in VR](#per-eye-gamma--rgb-in-vr-experimental).
+A control call that works returns JSON with tint, visibility, pose and size, plus `eyeColorPreset` and per-eye `gamma` and `rgb`. Gamma and RGB edit the active look, same as the OpenXR tab sliders, and they only take effect in DirectX 12 (MSFS 2024). See [Per-eye gamma / RGB in VR](#per-eye-gamma--rgb-in-vr-experimental).
 
 Examples:
 
@@ -305,5 +306,5 @@ GET http://127.0.0.1:18765/overlay/color-preset?value=dark
 
 - Windows 10/11 x64
 - An s16n **Funky Coder** or **Funky Coder Plus** revision 2 with PID **FFC1**, **FFC2**
-- X-Plane 12 and/or MSFS 2024 for the in-sim panels; SPAD.neXt optional for bind labels
+- X-Plane 12 and/or MSFS 2024 for the in-sim panels. SPAD.neXt is optional, for bind labels
 - An OpenXR runtime if you use the experimental VR HUD
