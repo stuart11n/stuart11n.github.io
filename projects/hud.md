@@ -2,7 +2,7 @@
 layout: post
 title: s16n HUD
 description: >-
-  Draws the Funky Coder or Plus with the bind that's actually loaded. Floating window in X-Plane 12 and MSFS 2024, and an experimental quad in the headset.
+  Draws the Funky Coder or Plus with the bind that's actually loaded. Shown in a regular sim window in X-Plane 12 and MSFS 2024, and as an experimental quad in the headset.
 image: /assets/images/controller-panel/hero.jpg
 card_image: /assets/images/controller-panel/card.jpg
 permalink: /projects/hud/
@@ -30,7 +30,7 @@ card_wide: true
 
 {% include hud-widgets.html %}
 
-I fly in VR, so once the headset is on I can't read the Funky Coder. This draws the box (the single or the Plus) and writes the current bind on each knob, from whatever X-Plane, MSFS, or SPAD.neXt has loaded. Same picture as a floating window in the sim, and as an experimental quad in the headset.
+I fly in VR. Once the headset is on I can't see the Funky Coder. This draws the box (the single or the Plus) and writes the current bind on each knob, from whatever X-Plane, MSFS, or SPAD.neXt has loaded. It shows in a regular sim window, and as an experimental quad in the headset.
 
 ![s16n HUD in X-Plane 12](/assets/images/controller-panel/hero.jpg){: .center-image }
 
