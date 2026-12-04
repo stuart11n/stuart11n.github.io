@@ -144,7 +144,7 @@ FM mode is automatic — it turns on when any file in the set has a **19 kHz pil
 - **Length** — target length in `H:MM:SS`, with **120**, **90**, and **60** minute presets. **Clear** keeps the whole file and skips the fade
 - **Fade** — linear fade over the last 1–30 seconds, **10 s** by default, applied only if a length is set and the render reaches it
 - **Create** — toggle **32 kHz**, **44.1 kHz**, **48 kHz**. With a license, 32 and 44.1 start on. Without one, only **44.1 kHz** is available
-- **Process** — renders each selected rate on its own thread
+- **Process** — renders each selected rate on its own thread. The measure pass keeps the processed audio, so writing the FLAC does not run the chain a second time
 - The **32 kHz** render always applies a DAT long-play mask: passband 14.5 kHz, stopband 16 kHz
 - Linear-phase windowed-sinc resampler designed for about 130 dB
 - Encoded as FLAC, with the chain written into Vorbis comments (encoder, steps, rates)
@@ -163,22 +163,23 @@ FM mode is automatic — it turns on when any file in the set has a **19 kHz pil
 
 ### Program
 
-**Program** packs WAV or FLAC files, in list order, into parts that fit a target length. A file is split only when it crosses the target.
+**Program** packs WAV or FLAC files, in list order, into parts that fit a target length. A file is split only when it crosses the target. The plan updates as the list, target, or fade changes, and a part plays live from the source files with its fades, so nothing has to be written first.
 
-![Canoe Program: a 01:58:40 FLAC split at 74 minutes into two parts, with Fixed cuts, a 5 s fade, and the DTC-A7 remote](/assets/images/canoe/program.png){: .center-image }
+![Canoe Program with a file list, a 74 minute target, two planned parts, and the monitor jog](/assets/images/canoe/program.png){: .center-image }
 
-- **Add file** / **Clear**, then **List**, **Up**, **Down**, and **X** per row. **List** imports a cue sheet or a `H:MM:SS title` timestamp list. Marks are saved next to the file
+- **Add file** / **Clear**, then **Cue**, **Up**, **Down**, and a trash icon per row. **Cue** imports a cue sheet or a `H:MM:SS title` timestamp list. Marks are saved next to the file. Trash asks before it removes a file from the list; the file on disk stays
+- Each mark has a play chip (starts at that mark) and a trash icon (asks before deleting). The mark at or before the jog is shown in green, and the list follows the jog while you drag it. A long title drops its vowels so it fits the row
 - **Target** presets: **60**, **74**, **80**, **120**, **180**, **240** minutes. The hint is the part size at the source rate (for example ≈ 783 MB at 74 minutes)
-- **Fixed** cuts on the target and fades across the join. **Adaptive** (license) searches a window before the cut for a quiet or mix point
-- **Fade** 1–30 seconds, **5 s** in the screenshot
-- **Parts** lists each piece: duration, size, how it was cut (*cut at the target*, *end*, *quiet, Ns early*), and how many marks it carries
-- **Write** encodes each part as FLAC (`name-01.flac`, `name-02.flac`, …) plus a `.tracks` sidecar of the marks that land in that part
-- **Remote** — Canoe sends a device profile's IR commands to a Pico on a COM port (9600 or 115200). **Ping** checks the link. **Rec**, **Play**, **Pause**, **Stop**, **Mark ID**, and **End ID** blast the deck; they do not start or stop Canoe's monitor. **Play** on the monitor sends the selected file's track marks as those IR codes while it plays
+- **Fixed** cuts on the target and fades across the join. **Adaptive** (license) searches a window before the cut for a quiet or mix point. Fade is 1–30 seconds
+- **Parts** lists each piece: duration, size, how it was cut (*cut at the target*, *end*, *quiet, Ns early*), and how many marks it carries. The monitor's numbered chips play that part live
+- Closing a Process well also asks first. **Cancel** or Escape leaves it alone. None of these deletes the file on disk
+- **Remote** talks to the IR blaster over the network (a WeMos S2 Mini, host such as `canoe-ir.local`, TCP port **9750**). **Open** connects, **Ping** checks the link. **Rec**, **Play**, **Pause**, **Stop**, **Mark ID**, and **End ID** blast the selected device profile; they do not start or stop Canoe's monitor. **Play** on the monitor sends the file's track marks as those IR codes while it plays. The status reads *link closed* until Open is on
 - **Mark** (license) drops a track mark at the jog on the selected file
+- Writing the parts to disk (`name-01.flac` plus a `.tracks` sidecar) is available through the MCP tool `canoe_program_write`
 
 ### MCP
 
-A local MCP server starts with the app at `http://127.0.0.1:47831/mcp`. It can load files, select a well, monitor, seek, toggle exclusive mode, and render — the same actions as the buttons. A second Canoe on the same machine runs without the server if the port is already taken.
+A local MCP server starts with the app at `http://127.0.0.1:47831/mcp`. It can load files, select a well, monitor, seek, toggle exclusive mode, and render, and it can drive Program: add and order files, set the target, drop marks, play a file or a live part, write the FLACs, and open the IR link. The calls go through the same code as the buttons. A second Canoe on the same machine runs without the server if the port is already taken.
 
 ### License
 
