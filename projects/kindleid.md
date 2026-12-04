@@ -27,7 +27,7 @@ card_wide: true
 
 ![KindleID e-ink frame showing Van Halen 1984](/assets/images/kindleid/hero.jpg){: .center-image }
 
-Drop a record and the frame next to the shelf changes. Cover, title, artist, year. The Kindle isn't listening. A Raspberry Pi on the same network has a USB mic, sends a short clip to Shazam or AudD, and the Kindle just fetches a grayscale PNG and paints it. Mine's a Paperwhite in a wood frame, USB pointing left, sitting with the records. That Van Halen sleeve is a real result, not a mockup.
+Play a record and the frame shows what is playing. Cover, title, artist, year. The Kindle isn't listening. A Raspberry Pi on the same network has a USB mic, sends a short clip to Shazam or AudD, and the Kindle just fetches a grayscale PNG and paints it. Mine's a Paperwhite in a wood frame, USB pointing left, sitting with the records. That Van Halen sleeve is a real result, not a mockup.
 
 When the room goes quiet it stops showing the last track and draws the weather instead. Optional radar, and SolarEdge numbers if the inverter is on Modbus.
 
