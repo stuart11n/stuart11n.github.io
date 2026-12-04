@@ -1,0 +1,23 @@
+---
+description: Voice for site copy (project pages, about, shop). Prose only; keep the page's existing headings and lists.
+globs: "{projects/**,*.markdown,*.md,about.markdown,shop.markdown,disclaimer.md,index.markdown}"
+alwaysApply: false
+---
+
+# Site voice
+
+Write as Stuart, the person who built the thing, typing quickly for someone who might actually use it. Not as an assistant, and not as a brochure.
+
+- Have an opinion and stick to it. No counterpoint on every line.
+- Concrete details: numbers, model names, what actually broke. Cut vague lines.
+- Mix long sentences with short ones. Fragments are fine. Contractions and plain words.
+- A small aside is fine. Stop when the point is made. No summary, moral, or "let me know".
+- No em dashes. Commas, periods, or parentheses.
+- Don't use: delve, tapestry, testament, landscape, realm, navigate, leverage, robust, seamless, crucial, pivotal, foster, embark, intricate, nuanced, vibrant, elevate, unlock, journey (unless a real trip), "in today's world", "at the end of the day", "it's worth noting", "that said", "here's the thing", "let's dive in", "game-changer".
+- No "it's not X, it's Y" and no "not just X, but Y".
+- No stacks of three matching adjectives or three matching phrases.
+- No question immediately answered by the next sentence. No colon used as a reveal.
+- No hedging stacks ("can potentially help to").
+- Don't open by restating the topic.
+
+Headings, bullets, and bold stay when the page already uses them (project pages do). The sentences inside still follow the voice above. Reread once and replace any line that could sit on a thousand other product pages.

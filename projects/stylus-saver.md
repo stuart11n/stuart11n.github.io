@@ -1,7 +1,7 @@
 ---
 title: Stylus Saver & Run-time Tracker
 description: >-
-  Automatic stylus saver and run-time tracker for manual turntables using a Shelly 1PM and Pushover alerts.
+  A Shelly 1PM on a manual turntable. It texts you when a side has been spinning too long, cuts the power if you don't answer, and counts stylus hours.
 image: /assets/images/image.webp
 typora-root-url: ./../
 homepage: true
@@ -9,35 +9,35 @@ homepage_order: 110
 tags:
   - project
   - audio
-card_desc: "An automatic stylus saver and run-time tracker for manual turntables."
+card_desc: "Cuts power on a manual turntable when a side runs too long, and counts the hours."
 ---
 
 
-This is my PS-4750. It is fully manual. Sometimes life's distractions take me away from my turntable and when it reaches the end of the side it would be nice if it could remind me it is still running and turn itself off if I'm unresponsive. It would be great if it could track run-time too.
+The PS-4750 is fully manual. No auto-return, no shutoff. I walk off, the side ends, the stylus sits in the runout until I remember. This puts a Shelly 1PM in the mains lead. After 25 minutes it pings me on Pushover. After 30 it kills the power. It also adds up the hours so I know when the stylus is done.
 
 ![2B93BCF6-8AA7-4CA4-9143-E5960DCA23D4](/assets/images/2B93BCF6-8AA7-4CA4-9143-E5960DCA23D4.webp)
 
 ![The VMN40xML cartridge on the tonearm](/assets/images/stylus-saver/cartridge.jpg){: .center-image .small-image }
 
-So I leveraged a [Shelly 1PM](https://us.shelly.com/products/shelly-1pm-mini-gen3), a script that runs on the Shelly and a (free) [Pushover](https://pushover.net/) account. (I won't cover the ins and outs of Shelly setup, it's very simple to get going and configure from your phone and web browser. Likewise, Pushover is straightforward to sign up and use).
+Parts are a [Shelly 1PM](https://us.shelly.com/products/shelly-1pm-mini-gen3), a script that runs on the Shelly, and a free [Pushover](https://pushover.net/) account. Shelly setup is the phone app and a browser. Pushover is an account and an API token. I'm not walking through either of those.
 
 Before proceeding, please note that working with mains power can be hazardous. Read the full liability waiver [here](../disclaimer)
 
 ## How it works
 
-The Shelly is connected between the turntable and the mains power. It monitors the power consumption (watts) of the turntable and uses that to deduce whether it is running or not. It tracks the continuous runtime and when it reaches the configured thresholds it triggers the two actions.
+The Shelly sits between the turntable and the wall. It watches watts. Above the threshold, the deck is running, and a counter ticks. Hit the first limit, send the warning. Hit the second, send another note and turn the switch off.
 
 ![img](/assets/images/Mini_Plus1PM_3_72a2256e-d6ca-4e69-8bfa-05f0df0b6ce9.jpeg){: .center-image .small-image }
 
 
 
-Run-time is tracked on the Shelly Dashboard so you'll know when to buy a new stylus!
+Hours show up on the Shelly dashboard. That's the number I look at before buying another stylus.
 
 ![image-20260609142301637](/assets/images/image-20260609142301637.png){: .center-image .small-image}
 
 
 
-The easiest way to reset this when the time comes is to delete and re-create the Virtual Device.
+When the stylus is actually replaced, delete that virtual device and make it again. That's the reset. There's no button for it.
 
 ## Wiring
 
@@ -49,7 +49,7 @@ Based on this article in the [Shelly KB](https://kb.shelly.cloud/knowledge-base/
 
 ## Switch
 
-The switch is optional. If the turntable is turned off you need a way to turn it on again. This can be done with the Shelly App, or by wiring a switch. **Note: the switch runs as line voltage** so it is recommended to house the switch in the same box as the Shelly 1PM.
+The switch is optional. Once the Shelly has cut the mains, something has to turn it back on. The app does that. Or a switch. **The switch is at line voltage.** Put it in the same box as the 1PM. Don't run a long lead to a pretty toggle on the plinth.
 
 I have a momentary switch which works as a simple toggle. It must be configured as follows:
 
@@ -75,7 +75,7 @@ To display the runtime in the dashboard you need to add a Virtual Device, add th
 
 Add your Pushover credentials from your (free) Pushover account, adjust the notification and power-off delays, watts and messages to suit and add to the Shelly PM!
 
-The PS-4750 uses 5W when running, however I have a 100V step-down transformer that idles at 1.5W so I picked 3W as the threshold instead of 0W. 
+The PS-4750 draws about 5 W while it's spinning. The 100 V step-down in front of it idles at 1.5 W, so a threshold of 0 W would never see "stopped". I used 3 W. 
 
 ```
 let CONFIG = {

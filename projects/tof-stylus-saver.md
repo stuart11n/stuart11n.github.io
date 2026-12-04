@@ -3,7 +3,7 @@ layout: post
 title: ToF Stylus Saver
 permalink: /projects/tof-stylus-saver/
 description: >-
-  Stylus saver that uses a VL53L4CD time-of-flight sensor to see the tonearm arrive at the centre of the record and switch the turntable off through a Shelly relay.
+  A VL53L4CD watches the tonearm. When the arm reaches the label, a Shelly cuts power to the turntable.
 image: /assets/images/tof-stylus-saver/hero.jpg
 typora-root-url: ./../
 homepage: true
@@ -11,24 +11,24 @@ homepage_order: 111
 tags:
   - project
   - audio
-card_desc: "A stylus saver that switches the turntable off when the tonearm reaches the centre, using a distance sensor."
+card_desc: "Sees the tonearm hit the label and switches the turntable off."
 ---
 
 ![The turntable](/assets/images/tof-stylus-saver/hero.jpg){: .center-image }
 
-This is an updated version of the [Stylus Saver](/projects/stylus-saver/). That one watches how much power the turntable draws. This one uses a distance sensor instead: a VL53L4CD time-of-flight sensor sees the tonearm arrive at the centre of the record, then cuts power through a Shelly relay.
+The [Stylus Saver](/projects/stylus-saver/) guesses the side is over because the motor is still drawing watts, then waits out a timer. This one looks at the arm. A VL53L4CD sits by the platter, sees the arm arrive over the label, and tells a Shelly to cut the mains.
 
-Firmware, wiring, and notes are in [ToF-Stylus-Saver](https://github.com/stuart11n/ToF-Stylus-Saver).
+Firmware and the wiring notes are in [ToF-Stylus-Saver](https://github.com/stuart11n/ToF-Stylus-Saver).
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/ToF-Stylus-Saver" target="_blank" rel="noopener noreferrer">View on GitHub</a>
 </div>
 
-Mains power is involved, so please work safely and don't connect the relay to anything you aren't sure about.
+The Shelly is on mains. If you aren't comfortable with that, stop here. The [disclaimer](../disclaimer) is the long version.
 
 ## How it works
 
-The sensor measures the distance to whatever is in front of it. When the tonearm passes over it, the firmware works like this:
+The sensor reports distance. The arm is the thing that gets close. The firmware is deliberately dumb:
 
 - **Turning off:** once the reading stays under 40&nbsp;mm for 8 readings in a row, the relay is switched off and the turntable stops.
 - **Turning back on:** once the reading stays over 40&nbsp;mm for 10 readings in a row, the relay is switched back on.
@@ -45,7 +45,7 @@ After the board joins Wi-Fi it serves a small page at `http://<board-ip>/` where
 ## Hardware
 
 - A LOLIN (Wemos) S2 Mini
-- A Pololu VL53L4CD time-of-flight sensor. I'd recommend this over the cheaper VL6180X modules, which had problems with crosstalk from the cover glass, and over the VL53L0X, which typically floors around 30&nbsp;mm. The VL53L4CD is specified down to about 1&nbsp;mm.
+- A Pololu VL53L4CD. I tried the cheap VL6180X boards and the cover glass crosstalk made them useless this close. The VL53L0X bottoms out around 30&nbsp;mm, which is already too far for an arm a few millimetres off the sensor. The L4CD is specified down to about 1&nbsp;mm. Use that one.
 - A Shelly relay (Gen1 or Gen2) for switching the turntable
 - A small 3D-printed bracket to hold the sensor by the tonearm
 
@@ -81,7 +81,7 @@ If Arduino CDC is already running, upload to the app port (auto 1200-baud reset)
 
 Copy `secrets.h.example` to `secrets.h` and fill in your 2.4 GHz Wi-Fi details and the Shelly's IP address (`SHELLY_HOST`). You can change the Shelly address later from the board's web page. Keep `secrets.h` out of version control.
 
-If the sensor stops answering, the board clocks out the I2C bus, pulses XSHUT, and re-initialises it. Shelly HTTP calls time out after 800&nbsp;ms so a missing relay doesn't stall ranging.
+If the sensor goes quiet, the sketch clocks out the I2C bus, pulses XSHUT, and brings it back. Shelly HTTP calls give up after 800&nbsp;ms. A dead relay should not freeze the ranging.
 
 ### Downloads
 
@@ -92,7 +92,7 @@ The same files live in [ToF-Stylus-Saver](https://github.com/stuart11n/ToF-Stylu
 
 ## Calibration
 
-Sensors vary, so calibrate each one once. Hold a white target exactly 40&nbsp;mm from the sensor, then send `c` over the serial monitor. The offset is saved to the board. If you want to start again, send `z` to clear it. After a full flash erase, calibrate again.
+They don't all read the same. Calibrate each board once. Hold something white at exactly 40&nbsp;mm and send `c` on the serial monitor. The offset is stored on the board. `z` clears it. A full flash erase wipes it, so calibrate again after that.
 
 ## Serial commands
 
@@ -104,9 +104,7 @@ Sensors vary, so calibrate each one once. Hold a white target exactly 40&nbsp;mm
 
 ## Shelly script: run-time and alerts
 
-The Stylus Saver's Shelly script runs alongside the sensor on the same Shelly. It tracks how long the turntable has been running, saves that total to a virtual number on the Shelly, and sends Pushover alerts. It doesn't use the sensor at all.
-
-It works by reading the Shelly's power measurement once a second. Any reading above the threshold counts as running time.
+The Shelly script from the other page can live on the same relay. It counts hours and sends the Pushover notes. It never looks at the sensor. Once a second it reads watts, and anything over the threshold counts as running.
 
 ### Setup
 
@@ -332,9 +330,6 @@ Timer.set(1000, true, function () {
 
 ### Using it with the sensor
 
-The sensor sketch and this script both control the same relay (switch 0). Be careful about running both:
+Both of these drive switch 0. They will fight.
 
-- **The timer turns the turntable off** after 30 minutes of continuous running.
-- **The sensor turns it back on** whenever the tonearm is away from the sensor for a moment. That can undo the timer's switch-off.
-
-If you use both, decide which one should win. For a simple setup, use the sensor on its own and check run-time on the Shelly dashboard.
+The timer cuts power after 30 minutes of continuous running. The sensor turns power back on as soon as the arm is away from it for a moment, which undoes the timer the second you haven't lifted the arm. I run the sensor on its own and just read the hours on the Shelly dashboard.

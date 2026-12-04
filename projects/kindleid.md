@@ -2,7 +2,7 @@
 layout: post
 title: KindleID
 description: >-
-  Room audio “now playing” on a jailbroken Kindle — a Raspberry Pi listens with a USB mic, identifies the track (Shazam and/or AudD), and the Kindle paints cover art and metadata on e-ink.
+  Now playing on a jailbroken Kindle. A Raspberry Pi listens with a USB mic, asks Shazam or AudD what the track is, and the Kindle draws the cover on e-ink.
 image: /assets/images/kindleid/hero.jpg
 permalink: /projects/kindleid/
 homepage: true
@@ -21,15 +21,15 @@ keywords:
   - vinyl
   - Raspberry Pi
   - music identification
-card_desc: "E-ink now-playing: Pi listens, IDs the track, Kindle shows the cover."
+card_desc: "Pi listens, names the track, Kindle draws the cover."
 card_wide: true
 ---
 
 ![KindleID e-ink frame showing Van Halen 1984](/assets/images/kindleid/hero.jpg){: .center-image }
 
-**KindleID** turns a jailbroken Kindle into a always-on **now playing** display. Drop a record, start a playlist, or put something on the turntable — a Raspberry Pi on the LAN hears it, figures out what it is, and the Kindle redraws with cover art, title, artist, and year.
+Drop a record and the frame next to the shelf changes. Cover, title, artist, year. The Kindle isn't listening. A Raspberry Pi on the same network has a USB mic, sends a short clip to Shazam or AudD, and the Kindle just fetches a grayscale PNG and paints it. Mine's a Paperwhite in a wood frame, USB pointing left, sitting with the records. That Van Halen sleeve is a real result, not a mockup.
 
-The Kindle never listens. It’s just a Wi‑Fi picture frame that polls a tiny Go server and paints grayscale PNGs with FBInk.
+When the room goes quiet it stops showing the last track and draws the weather instead. Optional radar, and SolarEdge numbers if the inverter is on Modbus.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/kindleID" target="_blank" rel="noopener noreferrer">View on GitHub</a>
@@ -37,36 +37,36 @@ The Kindle never listens. It’s just a Wi‑Fi picture frame that polls a tiny 
 
 ![KindleID on the shelf next to the vinyl](/assets/images/kindleid/shelf.jpg){: .center-image }
 
-![Listening setup — turntables and the framed Kindle](/assets/images/kindleid/setup.jpg){: .center-image }
+![Turntables and the framed Kindle](/assets/images/kindleid/setup.jpg){: .center-image }
 
 ### How it works
 
-1. **Listen** — A USB mic on a Raspberry Pi captures room audio (ALSA `arecord` on the Pi; WASAPI works for Windows development). The stream is mono’d and brought to 16&nbsp;kHz for fingerprinting.
-2. **Decide when to ask** — A small state machine watches level: sound settles → send a short clip; silence for a bit → idle screen; while something is playing, re-check about once a minute.
-3. **Identify** — The clip goes to **Shazam** (via [`goshazam`](https://github.com/alexgorbatchev/goshazam)), **AudD**, or both in parallel (first match wins). You get title, artist, album, year, and a cover URL.
-4. **Render** — The Pi builds a grayscale PNG sized for the Paperwhite (cover + type; soft-rotated if the Kindle sits on its side).
-5. **Show** — A KUAL extension on the Kindle polls `http://<pi>:8080/version`. When the hash changes it downloads `/screen.png` and updates the panel with **FBInk**. Frontlight and screensaver are driven over `lipc`.
+1. **Listen.** USB mic on the Pi, ALSA `arecord`. (WASAPI if I'm developing on Windows.) Mono, 16 kHz, which is what the fingerprint wants.
+2. **When to ask.** A small state machine watches the level. Sound settles, send a clip. Quiet for a bit, idle screen. While something's playing, ask again about once a minute. No point hammering Shazam on every snare hit.
+3. **Identify.** The clip goes to **Shazam** through [`goshazam`](https://github.com/alexgorbatchev/goshazam), or **AudD**, or both at once and the first hit wins. Title, artist, album, year, cover URL.
+4. **Render.** The Pi builds a grayscale PNG for that Paperwhite. Cover plus type. Soft-rotated, because the Kindle sits on its side.
+5. **Show.** A KUAL extension polls `http://<pi>:8080/version`. New hash, download `/screen.png`, paint it with **FBInk**. Frontlight and the screensaver go through `lipc`.
 
-When nothing is playing for a while, the same pipeline draws an **idle** screen (Open-Meteo weather, optional radar, optional SolarEdge Modbus stats) instead of a frozen last track:
+Idle screen is the same pipe. Open-Meteo for the weather, radar if you want it, SolarEdge Modbus if the inverter answers.
 
-![KindleID idle screen — weather, solar flow, and forecast](/assets/images/kindleid/idle.jpg){: .center-image }
+![KindleID idle screen, weather, solar flow, and forecast](/assets/images/kindleid/idle.jpg){: .center-image }
 
 ### Hardware
 
-- A **jailbroken Kindle** with **KUAL** and **FBInk** (Paperwhite 5 / 6 / 7 sizes in settings; intended side-mounted, USB on the left)
-- A **Raspberry Pi** on the same LAN (tested on an original 2011 Pi 1 Model B / ARMv6 with Raspberry Pi OS Legacy Lite armhf)
-- A **USB microphone** (or other ALSA capture device)
-- Optional: SolarEdge inverter on Modbus TCP for the idle screen
+- A **jailbroken Kindle** with **KUAL** and **FBInk**. Paperwhite 5, 6, and 7 sizes are in settings. I mount it on its side, USB on the left
+- A **Raspberry Pi** on the LAN. The one I tested is an original 2011 Pi 1 Model B, ARMv6, Raspberry Pi OS Legacy Lite armhf. If that board can do it, a newer Pi is bored
+- A **USB microphone**, or any other ALSA capture device
+- Optional: SolarEdge on Modbus TCP, for the idle screen only
 
 ### Software
 
-- Go service on the Pi (`kindle-shazam`): listen → detect → identify → render → HTTP on port **8080**
-- Kindle KUAL extension **Now Playing**: Start stops the stock UI and runs the poll loop; a browser **Restore Kindle UI** path on `/settings` can bring the normal Kindle UI back if you can’t reach KUAL
-- Identify modes: `shazam`, `audd`, or `both` (AudD API token required for AudD / both)
-- Web **`/settings`**: thresholds, provider, location, screen size, frontlight
+- Go service on the Pi (`kindle-shazam`). Listen, decide, identify, render, HTTP on port **8080**
+- Kindle KUAL extension **Now Playing**. Start kills the stock UI and runs the poll loop. If you can't get back into KUAL, the **/settings** page in a browser has a restore path for the normal Kindle UI
+- Identify mode: `shazam`, `audd`, or `both`. AudD needs an API token
+- **/settings** in a browser: thresholds, which provider, location, screen size, frontlight
 
-![KindleID /settings page (lat/long blurred)](/assets/images/kindleid/settings.jpg){: .center-image }
+![KindleID settings page, lat and long blurred](/assets/images/kindleid/settings.jpg){: .center-image }
 
-Deploy from a filled-in `config.local.json` with `deploy/pi/deploy.ps1` (cross-builds `GOARM=6`, installs systemd + env, optionally syncs the extension when the Kindle is USB-mounted).
+Deploy from a filled-in `config.local.json` with `deploy/pi/deploy.ps1`. It cross-builds `GOARM=6`, installs systemd and the env file, and can copy the extension over if the Kindle is plugged in over USB.
 
 ![Kindle taped to a wooden frame with a 3D-printed stand](/assets/images/kindleid/mount.jpg){: .center-image }

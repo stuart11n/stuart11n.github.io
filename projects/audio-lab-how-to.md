@@ -2,7 +2,7 @@
 layout: post
 title: Audio Lab How to
 description: >-
-  How to use s16n Audio Lab with a reference tape or test record — input level, Tools tone generator, controls, recommended ADC, Audio Analyzer (THD, IMD, crosstalk, dynamic range), tape-head azimuth, cartridge crosstalk / azimuth, tape and turntable wow & flutter, turntable frequency response, anti-skate, cassette or turntable channel balance, and MCP automation examples.
+  How I use Audio Lab with a USB ADC and a test tape or test record. Level, the tone generator, azimuth, wow and flutter, frequency response, anti-skate, channel balance, and driving it from MCP.
 image: /assets/images/turntable-audio/scope-hero.jpg
 permalink: /projects/audio-lab/how-to/
 tags:
@@ -34,7 +34,7 @@ keywords:
   - automation
 ---
 
-How-to notes for [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) — a USB ADC, a reference tape or test record.
+Notes for [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) with a real deck in front of it. You need a USB line input, and a reference tape or a test record. The app by itself only plays the demos.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab.exe">Download for Windows</a>
@@ -51,341 +51,341 @@ How-to notes for [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) — a 
 
 ### Recommended ADC
 
-Audio Lab reads a stereo USB (or other system) audio device on the desktop. You need a class-compliant ADC with **line** inputs — not the laptop or phone microphone.
+Audio Lab reads whatever stereo device the OS hands it. You want a class-compliant ADC with **line** inputs. The laptop mic is the wrong thing. So is a phone.
 
-- **Behringer U-Phoria UMC202HD** — combo inputs with a LINE pad; set them to line, not instrument or mic.
-- **Behringer UCA202 / UCA222** — cheap RCA line-in, no mic preamp in the way. Fine for a tape deck or a phono stage. Some units need **−1 sample** on **Channel B trim** on the **Source** tab. It can appear and disappear. Confirm with one output from a source into both ADC inputs — **X-Y** should be a perfect line.
-- Any other 2-in USB interface with a LINE pad (**Focusrite Scarlett 2i2** and similar) works if you set the inputs to line.
-- 48 kHz is enough. Max frequency tracks the open device’s Nyquist.
-- On **Windows**, Playback and Recording for that interface must use the **same shared sample rate** if you run Live input and Tools / Analyzer output together — see [Matched sample rates (Windows)](#matched-sample-rates-windows).
-- A turntable still needs a phono stage in front of the ADC. Do not plug the cartridge into line-in.
+- **Behringer U-Phoria UMC202HD.** Combo jacks, and a LINE pad. Set them to line. Instrument and mic are the wrong gain.
+- **Behringer UCA202 / UCA222.** Cheap RCA line-in, no mic pre in the way. Fine after a tape deck or a phono stage. Some of them need **−1 sample** on **Channel B trim** (Source tab). They also vanish from the device list for no good reason. Check one with a single output split into both inputs. **X-Y** should be a straight line, not an ellipse.
+- A **Focusrite Scarlett 2i2**, or any other 2-in box with a LINE pad, is fine if the inputs are actually on line.
+- 48 kHz is enough. Max frequency follows that device's Nyquist.
+- On **Windows**, Playback and Recording for that interface have to share one sample rate if Live input and the Tools / Analyzer output are both open. See [Matched sample rates (Windows)](#matched-sample-rates-windows).
+- A cartridge still needs a phono stage. Line-in will not do RIAA for you.
 
 ### Set input level
 
-On **Source**, pick **Max Input Level** for your device (**2 dBV** typical, **1.8 dBV** Pro-class, **+17.8 dBV** UMC202HD, **+19.8 dBV** Scarlett 2i2). That only scales the volt labels — set LINE gain on the interface (or in the Windows mixer) so the signal is healthy without clipping.
+On **Source**, set **Max Input Level** for the box. **2 dBV** is the usual guess, **1.8 dBV** for some Pro-class inputs, **+17.8 dBV** on the UMC202HD, **+19.8 dBV** on a Scarlett 2i2. That control only changes the volt labels. The actual gain is the knob on the interface, or the Windows mixer. Healthy signal, no flat tops.
 
-Performing a **2 dBV** calibration is recommended but not mandatory for many measurements and adjustments — see [Calibration](#calibration). On a UMC202HD, start with [Easy UMC202HD Setup](#easy-umc202hd-setup).
+A real **2 dBV** cal is worth doing if you care about the volt numbers. Plenty of the adjustments below don't need it. See [Calibration](#calibration). On a UMC202HD, start with [Easy UMC202HD Setup](#easy-umc202hd-setup).
 
 ### Controls
 
-Side tabs on the right: **Control · Measure · Source · Tools**. Knobs and channel buttons sit in the mid column. Mode buttons and the rest of the Control panel sit on the right. What you get depends on **Y-T**, **X-Y**, **W&amp;F**, **FFT**, **Spectrograph**, or **Analyzer**.
+Tabs on the right: **Control, Measure, Source, Tools**. Knobs and the channel buttons are in the middle. Mode buttons live on the right with the rest of Control. What you see depends on the mode: **Y-T**, **X-Y**, **W&amp;F**, **FFT**, **Spectrograph**, **Analyzer**.
 
 ![Audio Lab Y-T with Time / div, A/B Y, Auto scale, Measure, and the Y-T panel](/assets/images/turntable-audio/howto-controls-yt.png){: .center-image }
 
 #### Channels
 
-Click **A** or **B** to show or hide that trace. At least one channel stays on. The swatch next to the letter is the channel color — click it to pick a new one.
+Click **A** or **B** to hide that trace. One of them has to stay on. The swatch next to the letter is the color. Click it.
 
-**X-Y** forces both on and relabels them **X = A** and **Y = B**. **W&amp;F** reads A only (**In = A**). **Spectrograph** uses the **Channel** row (**Mix** / **A** / **B** / **A−B**) instead of hiding traces.
+**X-Y** forces both on and renames them **X = A** and **Y = B**. **W&amp;F** only reads A (**In = A**). **Spectrograph** uses the **Channel** row (**Mix / A / B / A−B**) and doesn't hide traces the same way.
 
 #### Auto scale, Measure, Audio, Cursors
 
-- **Auto scale** fits the plot to the signal. The Y (or dB range) knob greys out while it is on. Turn Auto off to set the scale yourself — needed when you want A and B on the same volts/div.
-- **Measure** opens the readout: Vpp, RMS, frequency, period, duty, and more. **THD** is included. Tabs pick A or B (and the math channel when that is on).
-- **Audio** plays the analysed signal through the speakers. It starts off.
-- **Cursors** — Y-T drops two vertical time cursors; FFT / Spectrograph drop frequency cursors. Drag A and B on the plot. Deltas land in the Measure list.
+- **Auto scale** fits the plot. The Y knob (or dB range) grays out while it's on. Turn it off when A and B need the same volts/div.
+- **Measure** is Vpp, RMS, frequency, period, duty, and the rest. **THD** is in there. Tabs pick A or B, and the math channel when math is on.
+- **Audio** plays the analyzed signal on the speakers. It starts off. Leave it off if you're already listening to the deck.
+- **Cursors.** Y-T gets two time cursors. FFT and Spectrograph get frequency cursors. Drag A and B. The deltas show up in Measure.
 
 ![Audio Lab Y-T with Cursors on and Measure showing Δt and ΔV](/assets/images/turntable-audio/howto-controls-cursors.png){: .center-image }
 
-**X-Y** swaps Cursors for **Phase Aid** — a chord that tints green in phase and red when the figure is ≥20° out.
+**X-Y** swaps Cursors for **Phase Aid**. A chord through the figure. Green when the channels agree, red once you're about 20° out.
 
 #### Knobs
 
-**Y-T** has four knobs:
+**Y-T** has four:
 
-- **Time / div** — shared timebase for A and B.
-- **A Y (V)** — volts per division for A. The padlock locks B’s Y to A.
-- **B Y (V)** — independent B scale when the lock is open.
-- **Trig level** — trigger threshold. On the deck under **Auto**: Fall / Rise / Both edge, then **A** / **B** source.
+- **Time / div.** Shared timebase.
+- **A Y (V).** Volts per division for A. The padlock ties B's Y to A.
+- **B Y (V).** B's own scale, once the lock is open.
+- **Trig level.** Under **Auto**: Fall, Rise, or Both, then **A** or **B**.
 
-Click the padlock (**Unlock B from A**) so B’s Y no longer tracks A. Lock it again to copy A onto B. A math channel other than Off forces A and B back together.
+Click the padlock (**Unlock B from A**) and B stops following. Lock it and B copies A. Any math channel other than Off forces them back together.
 
 ![Audio Lab Y-T with B Y unlocked from A](/assets/images/turntable-audio/howto-controls-yt-unlock.png){: .center-image }
 
-**X-Y** has one **Time / div** and one **Y (V)**. No A/B Y lock — A is always X and B is always Y.
+**X-Y** has one **Time / div** and one **Y (V)**. No A/B lock. A is X, B is Y, always.
 
 ![Audio Lab X-Y with Time / div, Y, Phase Aid, and X = A / Y = B](/assets/images/turntable-audio/howto-controls-xy.png){: .center-image }
 
-**FFT** and **Spectrograph** replace time/Y with **Max freq** (up to Nyquist) and, in dB / Pink EQ, **dB range** (40–120 dB). In FFT Linear, that second knob is a magnitude scale. Auto scale still owns the Y knob until you turn it off. Spectrograph has no Persist control — it has **Y axis**, **Channel**, and **Sharp** instead.
+**FFT** and **Spectrograph** drop time and volts for **Max freq** (up to Nyquist) and, in dB or Pink EQ, **dB range** (40–120 dB). FFT Linear uses that second knob as a magnitude scale. Auto scale owns the Y knob until you turn it off. Spectrograph has no Persist. It has **Y axis**, **Channel**, and **Sharp**.
 
-**W&amp;F** hides the knobs. Use **Standard**, **Carrier**, **Eccentricity**, and **Range % FS** on the panel instead.
+**W&amp;F** hides the knobs. Use **Standard**, **Carrier**, **Eccentricity**, and **Range % FS** on the panel.
 
 #### Coupling
 
-**DC** keeps any offset. **AC** strips DC so a small AC signal is not sitting on a rail. Coupling is on every mode except W&amp;F (the meter wants the raw carrier).
+**DC** keeps the offset. **AC** strips it, so a small signal isn't sitting on a DC rail. Every mode except W&amp;F. The flutter meter wants the carrier raw.
 
 #### Notch
 
-The panel is labeled **Notch**. Modes: **Off**, **Band-stop**, and **Band-pass**.
+The panel says **Notch**. Modes are **Off**, **Band-stop**, and **Band-pass**.
 
-- **Band-stop** cuts a narrow band — 50 / 60 / 120 Hz presets for mains, or drag **Freq**.
-- **Band-pass** keeps a band and rejects the rest.
-- **Width** is Q. Higher Q is a tighter notch.
+- **Band-stop** cuts a narrow band. 50, 60, and 120 Hz presets for mains hum, or drag **Freq**.
+- **Band-pass** keeps a band and throws out the rest.
+- **Width** is Q. Higher Q, narrower notch.
 
-Notch is not on W&amp;F.
+Not on W&amp;F.
 
 ![Audio Lab Notch on Band-stop at 60 Hz with Freq and Width sliders](/assets/images/turntable-audio/howto-controls-notch.png){: .center-image }
 
 #### Persist
 
-Accordion on Y-T, X-Y, and FFT — **closed by default**. Header shows the active level (**Off** / **Lo** / **Hi** / custom 1…5). Open it for the chips and, on a custom slot, the CRT tune knobs. Hi is the phosphor trail — useful for a drifting Lissajous or a rare glitch. The **CD RF eye** demo is the clear case: without persist the diamond lattice is hard to see; **Persist** Hi burns the eye in as traces overlay. Spectrograph and W&amp;F do not have it.
+An accordion on Y-T, X-Y, and FFT. **Closed when you open the app.** The header shows what's active: **Off**, **Lo**, **Hi**, or a custom slot 1 through 5. Open it for the chips, and on a custom slot, the CRT knobs. Hi is the phosphor trail. That's the one for a Lissajous that won't sit still, or a glitch you only catch once. The **CD RF eye** demo is the obvious case. Without persist the diamond is a mess. **Persist** Hi burns it in. Spectrograph and W&amp;F don't have it.
 
 #### Magnitude, X axis, Average, Color grade
 
-FFT-only, above Coupling:
+FFT only, above Coupling:
 
-- **Interpolation** — **Off**, **Sin(x)/x**, or **Oversample** (same control as Y-T / X-Y; densifies the spectrum stroke).
-- **Magnitude** — **Linear**, **dB**, or **Pink EQ** (+3 dB/oct so ideal pink reads flat).
-- **X axis** — **Log** (20 Hz–max) or **Linear** (0–max).
-- **Average** — **Off** (instant), **Low**, or **High** (steady pink curve).
-- **Color grade** — DPX-style density fill under the curve. Heat where the spectrum spends time; the live stroke turns off while it is on. Independent of **Persist**.
-- **Peak labels** — mark spectrum peaks on the plot.
+- **Interpolation.** **Off**, **Sin(x)/x**, or **Oversample**. Same control as Y-T and X-Y. It fills in the stroke.
+- **Magnitude.** **Linear**, **dB**, or **Pink EQ** (+3 dB/octave, so ideal pink sits flat).
+- **X axis.** **Log** (20 Hz to max) or **Linear** (0 to max).
+- **Average.** **Off** is instant. **Low** and **High** settle a pink curve. High is what I use on a test record.
+- **Color grade.** A density fill under the curve, DPX-style. Hot where the spectrum hangs around. The live stroke turns off while this is on. Separate from **Persist**.
+- **Peak labels.** Marks the peaks on the plot.
 
 ![Audio Lab FFT with Magnitude dB, Log X, Average Off, Max freq and dB range](/assets/images/turntable-audio/howto-controls-fft.png){: .center-image }
 
-Y-T and X-Y also have **Display interpolation** (Off, **Sin(x)/x**, Oversample). Y-T adds **Math** (A+B, A−B, A×B, A÷B).
+Y-T and X-Y have **Display interpolation** too (Off, **Sin(x)/x**, Oversample). Y-T also has **Math** (A+B, A−B, A×B, A÷B). Those sit under Persist.
 
 #### Spectrograph
 
-Spectrograph-only, above Coupling. Time still scrolls right→left; these pick what the waterfall shows.
+Above Coupling. Time still scrolls right to left. These pick what the waterfall shows.
 
-- **Y axis** — **Lin** (0–max), **Log** (20 Hz–max), **Mel** (denser lows), or **Bark** (critical bands). Frequency is on Y, not X.
-- **Channel** — **Mix** (mean of A and B), **A**, **B**, or **A−B** / Diff (diverging colours so a difference stands out).
-- **Sharp** — **Off** is ordinary magnitude columns. **On** is frequency reassignment — thinner ridges, less smear.
-- **Scrub** — a **10×** overview sits under the plot (~45 s of history). Drag it to move the 4.5 s window. Scrubbing pauses the live scroll; **Resume** (or P) jumps back to now.
+- **Y axis.** **Lin** (0 to max), **Log** (20 Hz to max), **Mel** (more room in the lows), **Bark** (critical bands). Frequency is up the side, not across.
+- **Channel.** **Mix** (mean of A and B), **A**, **B**, or **A−B**. Diff uses diverging colors so a difference shows.
+- **Sharp.** **Off** is ordinary magnitude columns. **On** is frequency reassignment. Thinner ridges, less smear.
+- **Scrub.** A **10×** strip under the plot, about 45 s of history. Drag it to move the 4.5 s window. Scrubbing pauses the live scroll. **Resume** (or P) jumps back to now.
 
-Cursors here are horizontal (frequency). The **Hello** demo is this view.
+Cursors here are horizontal. They're frequency. The **Hello** demo is this view.
 
 ![Audio Lab Spectrograph with Y axis, Channel, Sharp, and the 10× scrub overview](/assets/images/turntable-audio/howto-controls-sg.png){: .center-image }
 
 #### Analyzer
 
-**Analyzer** is an AES17-style meter with a live spectrum. Pick a **Test**: **THD**, **IMD**, **Crosstalk**, or **Dynamic Range**. The tool generates the matching stimulus — loop that output into the USB ADC (or the DUT). Measure keeps sticky THD / THD+N / IMD / Xtalk / Dynamic Range rows.
+**Analyzer** is the AES17-style meter plus a live spectrum. Pick a **Test**: **THD**, **IMD**, **Crosstalk**, or **Dynamic Range**. The app generates the matching tone. Loop that output into the USB ADC, or into the thing you're measuring. Measure keeps sticky rows for THD, THD+N, IMD, Xtalk, and Dynamic Range.
 
 ![Audio Lab Analyzer THD / THD+N split view on the 4% THD demo](/assets/images/turntable-audio/howto-analyzer-thd.png){: .center-image }
 
-- **THD** — dual panes: **THD** and **THD+N** from 1 kHz @ −1 dBFS. **Weighting**: Unweighted or A-weighted.
-- **IMD** — **SMPTE** (60 Hz + 7 kHz, 4:1) or **CCIF** (19 + 20 kHz; needs ≥44.1 kHz).
-- **Crosstalk** — 1 kHz on one channel; **Drive** **L→R** or **R→L**; quiet/driven in dB at 1 kHz.
-- **Dynamic Range** — AES17: 1 kHz @ −60 dBFS (nearly silent), notched, A-weighted vs digital FS.
+- **THD.** Two panes, **THD** and **THD+N**, from 1 kHz at −1 dBFS. **Weighting** is Unweighted or A-weighted.
+- **IMD.** **SMPTE** (60 Hz + 7 kHz, 4:1) or **CCIF** (19 + 20 kHz, and that one needs 44.1 kHz or higher).
+- **Crosstalk.** 1 kHz on one channel. **Drive** is **L→R** or **R→L**. Quiet over driven, in dB, at 1 kHz.
+- **Dynamic Range.** AES17: 1 kHz at −60 dBFS, notched, A-weighted, against digital full scale.
 
 ![Audio Lab Analyzer IMD SMPTE on the IMD demo](/assets/images/turntable-audio/howto-analyzer-imd.png){: .center-image }
 
-Built-in **4% THD**, **IMD**, and **Crosstalk** examples open this mode without gear. For vinyl cartridge work the **record** is the stimulus — see [Align cartridge azimuth with crosstalk](#align-cartridge-azimuth-with-crosstalk).
+The built-in **4% THD**, **IMD**, and **Crosstalk** examples open this mode with no gear. For a cartridge, the **record** is the stimulus. See [Align cartridge azimuth with crosstalk](#align-cartridge-azimuth-with-crosstalk).
 
 ### Align tape-head azimuth
 
-Use a dual-channel azimuth tone on a reference tape — typically 8, 10, or 15 kHz, recorded on both tracks. Turn on **Phase Aid** — that chord is the setting this check is built around. An FFT / Spectrograph confirm helps too.
+A dual-channel azimuth tone on a reference tape. Usually 8, 10, or 15 kHz, both tracks. Turn on **Phase Aid**. That chord is the whole point of this check. An FFT or a spectrograph afterwards tells you if you talked yourself into a setting.
 
 ![Audio Lab X-Y with Phase Aid on a fat azimuth ellipse](/assets/images/turntable-audio/howto-azimuth-xy.png){: .center-image }
 
-1. Take the deck’s line outputs into a USB ADC. In Audio Lab, pick that device and Start. Show **A** and **B**.
-2. Play the azimuth section. Switch to **X-Y**. A is X, B is Y. Auto scale on. Enable **Phase Aid**.
-3. Turn the azimuth screw slowly. Aim for a tight, stable line (or a very thin ellipse) with the Phase Aid chord along it. A fat, rotating, or open figure means the head is still off.
-4. Switch to **FFT** as a check. Both channels should sit on the same peak; wandering or a washed-out comb means phase is still drifting. **Spectrograph** shows the same thing over time — the two traces should hold still.
+1. Deck line outs into the USB ADC. Pick that device and Start. Show **A** and **B**.
+2. Play the azimuth section. **X-Y**. A is X, B is Y. Auto scale on. **Phase Aid** on.
+3. Turn the azimuth screw slowly. You want a tight line, or a very thin ellipse, with the Phase Aid chord lying on it. A fat figure, or one that rotates, means the head is still off.
+4. **FFT** as a check. Both channels should sit on the same peak. A wandering peak or a washed-out comb means the phase is still moving. **Spectrograph** shows the same thing over a few seconds. The two traces should hold still.
 
-Do this after the tape path is clean and the tape is seated. Recheck at a second frequency on the tape if it has one. The **Tape wobble** demo is this view without a deck.
+Do this after the path is clean and the tape is actually seated. If the tape has a second frequency, do it again there. The **Tape wobble** demo is this view with no deck.
 
-### Check tape wow &amp; flutter
+### Check tape wow and flutter
 
-Use the W&amp;F section of a reference tape: **3.15 kHz** for DIN / CCIR, or **3 kHz** for JIS / NAB. Standards: DIN, JIS, NAB, CCIR, AES 2σ, and unweighted — use the one printed on the tape.
+The W&amp;F section of a reference tape. **3.15 kHz** for DIN or CCIR, **3 kHz** for JIS or NAB. Use the standard printed on the tape box: DIN, JIS, NAB, CCIR, AES 2σ, or unweighted.
 
 ![Audio Lab W&amp;F on DIN, 3150 Hz carrier, eccentricity Off](/assets/images/turntable-audio/howto-wf-tape.png){: .center-image }
 
-1. Line out from the deck into the USB ADC. Start Audio Lab and switch to **W&amp;F**. The meter reads channel A only — hide B if it is noisy.
-2. Play the tone. Set **Standard** to DIN (or the standard that matches the tape). Set **Carrier** to 3150 (DIN / CCIR) or 3000 (JIS / NAB). Leave **Eccentricity** Off — that notch is for turntables.
-3. Wait until Seek locks and the W&amp;F, wow, and flutter readouts settle. Use hold / 5 s average if the number is bouncing.
-4. Compare the reading to the deck’s spec. A high wow (low-rate) number usually means capstan or belt; high flutter is more scrape, roller, or motor cogging.
+1. Line out into the USB ADC. **W&amp;F**. The meter reads A only. Hide B if it's noisy.
+2. Play the tone. **Standard** to DIN, or whatever the tape says. **Carrier** 3150 (DIN / CCIR) or 3000 (JIS / NAB). **Eccentricity** Off. That notch is for turntables.
+3. Wait until Seek locks and the W&amp;F, wow, and flutter numbers settle. Hold, or the 5 s average, if it's bouncing.
+4. Compare with the deck's spec. High wow (the slow number) is usually the capstan or the belt. High flutter is scrape, a roller, or the motor cogging.
 
-Level should be healthy on the meter. If Lock never appears, the tone is too quiet or the wrong frequency.
+Level on the meter should look healthy. If Lock never shows, the tone is too quiet or you picked the wrong frequency.
 
-### Check turntable wow &amp; flutter
+### Check turntable wow and flutter
 
-Use a test record with a **3.15 kHz** (DIN / CCIR) or **3 kHz** (JIS / NAB) tone. Some discs also have 1 kHz. Set **Eccentricity** to 33 or 45 so once-per-rev wow from an off-center hole is notched out.
+A test record with **3.15 kHz** (DIN / CCIR) or **3 kHz** (JIS / NAB). Some discs also have 1 kHz. Set **Eccentricity** to 33 or 45 so the once-per-rev from an off-center hole gets notched out. Leave it off if you want that hole in the number.
 
 ![Audio Lab W&amp;F on DIN, 3150 Hz, eccentricity 33](/assets/images/turntable-audio/howto-wf-turntable.png){: .center-image }
 
-1. Phono stage into the USB ADC. Start Audio Lab and switch to **W&amp;F**. The meter reads channel A only.
-2. Play the tone at 33 or 45 as marked on the disc. Set **Standard** to DIN (or the standard that matches the record). Set **Carrier** to 3150, 3000, or 1000 Hz.
-3. Set **Eccentricity** to 33 or 45. Leave it Off if you want that eccentricity in the number.
-4. Wait for Seek to lock. Speed % and RPM error show under the main readout when the carrier is held. Use hold / 5 s average if the value is moving.
-5. Compare W&amp;F, wow, and flutter to the table’s spec. High wow is usually platter, belt, or a warped disc; high flutter is more motor cogging or a dirty bearing.
+1. Phono stage into the USB ADC. **W&amp;F**. Channel A only.
+2. Play the tone at the speed printed on the disc. **Standard** to match the record. **Carrier** 3150, 3000, or 1000 Hz.
+3. **Eccentricity** 33 or 45. Off if you want the eccentricity counted.
+4. Wait for Seek. Speed % and RPM error show under the main readout once the carrier is held. Hold or the 5 s average if the value keeps moving.
+5. Compare W&amp;F, wow, and flutter with the table's spec. High wow is usually the platter, the belt, or a warped disc. High flutter is more like motor cogging or a dry bearing.
 
-The **Turntable wow** demo is a 3150 Hz tone with 0.55 Hz wow — Eccentricity 33 is the recommended setting on that.
+The **Turntable wow** demo is a 3150 Hz tone with 0.55 Hz of wow. Eccentricity 33 is the setting that demo wants.
 
 ### Check turntable frequency response
 
-Use a test record with a **pink-noise** band, through a phono stage, into the USB ADC. Set **Pink** magnitude EQ. For a vinyl cut, use **Log** X and **Average** High so bass and treble share the plot and the curve settles.
+Pink noise on a test record, through a phono stage, into the ADC. Magnitude **Pink**. For a vinyl cut I use **Log** X and **Average** High, so the bass and the top share the plot and the curve stops dancing.
 
 ![Audio Lab FFT on Pink EQ (demo defaults: Linear X, Average Low)](/assets/images/turntable-audio/howto-fft-pink.png){: .center-image }
 
-1. Start Audio Lab on that input. Switch to **FFT**. Show **A** and **B**.
-2. Set Magnitude to **Pink EQ** (+3 dB/oct). Ideal pink then reads flat. For a record, set X to **Log** and **Average** to High and wait for the curve to settle.
-3. Play the pink-noise band at a typical tracking force. Auto scale on, or fix **dB range** so both channels share a scale.
-4. A flat-ish pair of traces is the cartridge + arm + preamp response after RIAA. Look for channel mismatch, a rising or falling treble tilt, a bass hump (arm/cartridge resonance), or a suck-out. Switch Magnitude to **dB** if you want the raw −3 dB/oct pink slope instead.
+1. That input, **FFT**, both **A** and **B**.
+2. Magnitude **Pink EQ** (+3 dB/octave). Ideal pink then reads flat. For a record, X to **Log**, **Average** to High, and wait.
+3. Play the pink band at a normal tracking force. Auto scale, or fix **dB range** so both channels share a scale.
+4. A roughly flat pair is the cartridge, the arm, and the preamp after RIAA. Look for the channels disagreeing, treble tilting up or down, a bass hump (arm/cartridge resonance), or a suck-out. Magnitude **dB** shows the raw pink slope, about −3 dB/octave, if you want that instead.
 
-The **Pink noise** demo starts the same FFT + Pink EQ path without a record (Linear X, Average Low). Switch to Log / High when you want the vinyl-style view.
+The **Pink noise** demo starts on the same path with no record (Linear X, Average Low). Switch to Log and High for the vinyl view.
 
 ### Set turntable anti-skate
 
-Use a test record with a **tracking / anti-skate** band (a loud 300 Hz tone is common) or a silent, unmodulated groove. Tracking force should already be set. **THD** is the readout to watch — it should stay matched on A and B. An FFT confirm helps too.
+A tracking band on a test record. A loud 300 Hz tone is the usual one. Or a silent, unmodulated groove. Tracking force first. Watch **THD**. It should match on A and B. The FFT is the second opinion.
 
-![Audio Lab Y-T of a clean 1 kHz tone on A and B — good tracking](/assets/images/turntable-audio/howto-yt-antiskate.png){: .center-image }
+![Audio Lab Y-T of a clean 1 kHz tone on A and B, good tracking](/assets/images/turntable-audio/howto-yt-antiskate.png){: .center-image }
 
-1. Phono stage into the USB ADC. Start Audio Lab. Show **A** and **B** (A is left, B is right if the ADC is wired that way).
-2. Play the tracking band. Switch to **Y-T**. Auto scale on. Measure on. A clean tone is a steady pair of sine waves. Mistracking is a sudden spike, a collapsing edge, or hash on one channel — and **THD** jumping on that side only.
-3. Switch to **FFT** as a check (dB, **Log** X, Average Off). Both channels should share one peak and the same harmonic stack. Extra broadband junk or one channel’s harmonics jumping means that side is losing the groove.
+1. Phono stage into the ADC. **A** and **B**. A is left and B is right if you wired it that way.
+2. Play the tracking band. **Y-T**, auto scale, Measure on. A clean tone is two steady sines. Mistracking is a spike, a collapsing edge, or hash on one channel, and **THD** jumping on that side only.
+3. **FFT** to check (dB, **Log** X, Average Off). One shared peak, the same harmonics. Extra broadband junk, or one channel's harmonics jumping, means that wall is losing the groove.
 
 ![Audio Lab FFT of a 1 kHz tone plus harmonics, dB and Log X](/assets/images/turntable-audio/howto-fft-antiskate.png){: .center-image }
 
-4. Turn anti-skate until A and B break up together — or neither does at that level. Too little anti-skate usually dirties **B** (outer / right wall) first; too much dirties **A** (inner / left). If the disc has an inner-groove band, recheck there — skating force is highest toward the label.
+4. Turn anti-skate until A and B break up together, or neither does at that level. Too little usually dirties **B** first (outer wall, right). Too much dirties **A** (inner wall, left). If the disc has an inner-groove band, do it again there. Skating force is worst near the label.
 
-A silent groove is a cruder check: the arm should sit still, and Y-T / FFT noise should look similar on A and B. Do not chase a steady midband level offset with anti-skate — that is channel balance.
+A silent groove is the crude version. The arm should sit still, and the noise on Y-T or FFT should look similar on A and B. Don't chase a steady midband level difference with anti-skate. That's channel balance.
 
 ### Align cartridge azimuth with crosstalk
 
-Stylus azimuth (headshell twist) sets how much of a left-only groove bleeds into the right channel, and the other way around. **Analyzer → Crosstalk** meters that leakage in dB at **1 kHz** — more negative is better separation. Use a test record with **left-only** and **right-only** (or vertical / lateral single-wall) bands. Tracking force and anti-skate should already be set.
+Headshell twist decides how much of a left-only groove leaks into the right channel. **Analyzer → Crosstalk** meters that leak in dB at **1 kHz**. More negative is better. You want a test record with **left-only** and **right-only** bands (or vertical / lateral single-wall cuts). Tracking force and anti-skate first.
 
-Practice first with the built-in **Crosstalk** example (fixed **−40 dB** L→R leak) so you know what the meter looks like.
+The built-in **Crosstalk** example is a fixed **−40 dB** L→R leak. Run that once so you know what the meter looks like before you touch a screw.
 
 ![Audio Lab Analyzer Crosstalk at −40.0 dB L→R on the Crosstalk demo](/assets/images/turntable-audio/howto-analyzer-xtalk.png){: .center-image }
 
-1. Phono stage into the USB ADC. **Source → Live**, pick that device. Show **A** and **B** (A = left, B = right if the wiring matches).
-2. Switch to **Analyzer**. Set **Test** to **Crosstalk**. For vinyl the **record** is the drive — do not loop the app’s Tools / analyzer tone into the ADC; leave playback unconnected to the inputs (or muted into the room).
-3. Play the **left-only** band. Set **Drive** to **L→R**. The big readout is quiet/driven at 1 kHz (R vs L). Wait until it settles.
-4. Nudge headshell azimuth a fraction at a time. Watch the dB number — aim for the **most negative** reading (e.g. −25 dB is better than −15 dB). Too little twist and the quiet channel climbs; go past the null and it climbs again.
-5. Play the **right-only** band. Set **Drive** to **R→L**. Repeat. A good setup is roughly matched both ways — chasing one side into the weeds usually hurts the other.
-6. Optional confirm: **X-Y** with **Phase Aid** on a lateral / L+R tone should look tight once azimuth is close; crosstalk is the finer meter for single-channel bands.
+1. Phono stage into the ADC. **Source → Live**, that device. **A** and **B**. A left, B right, if the leads match.
+2. **Analyzer**, **Test** = **Crosstalk**. For vinyl the **record** is the drive. Don't loop the app's tone into the ADC. Leave the Tools output out of the inputs, or mute it into the room.
+3. Play the **left-only** band. **Drive** = **L→R**. The big number is quiet/driven at 1 kHz (R against L). Let it settle.
+4. Nudge azimuth a fraction at a time. You want the **most negative** number. −25 dB beats −15 dB. Too little twist and the quiet channel climbs. Go past the null and it climbs again.
+5. **Right-only** band, **Drive** = **R→L**. Same thing. A decent setup matches both ways. Chasing one side into the weeds usually wrecks the other.
+6. Optional: **X-Y** with **Phase Aid** on a lateral / L+R tone should look tight once you're close. Crosstalk is the finer meter on the single-channel bands.
 
-Cartridge and phono crosstalk floor out somewhere (often the mid −20s to −30s dB on vinyl, better on electronics). Stop when both directions peak and the headshell is snug. Recheck channel balance afterward — azimuth can shift midband levels a little.
+Cartridges and phono stages floor out somewhere. On vinyl that's often the mid −20s to −30s dB. Electronics do better. Stop when both directions have peaked and the headshell is tight. Check channel balance after. Azimuth moves the midband levels a little.
 
 ### Check cassette channel balance
 
-Use the **400 Hz** or **1 kHz** reference on a cassette test tape, or a tone recorded equally on both tracks. Midband, so azimuth is not the whole story. **Y-T** with Auto off and the **RMS** / **Vpp** readouts, or an FFT peak compare.
+The **400 Hz** or **1 kHz** reference on a cassette test tape, or any tone recorded the same on both tracks. Midband, so this isn't an azimuth test. **Y-T** with Auto off, and the **RMS** or **Vpp** numbers. Or compare the FFT peaks.
 
 ![Audio Lab Y-T of a 1 kHz tone on A and B with Auto off](/assets/images/turntable-audio/howto-yt-balance.png){: .center-image }
 
-1. Deck line out into the USB ADC. Start Audio Lab. Show **A** and **B**.
-2. Play the tone. **Y-T** with Auto off so both traces share a scale, or read **RMS** / **Vpp** on each channel. Switch to **FFT** and compare the two peaks in dB.
-3. A few tenths of a dB is normal. Around 1 dB or more is worth chasing: playback balance, record-level pots, or head height. If the midband matches but the highs do not, go back to azimuth.
+1. Deck line out into the ADC. **A** and **B**.
+2. Play the tone. **Y-T**, Auto off, so both traces share a scale. Or read **RMS** / **Vpp**. **FFT** and compare the peaks in dB.
+3. A few tenths of a dB is normal. Around 1 dB is worth chasing: playback balance, the record-level pots, head height. If the midband matches and the highs don't, go back to azimuth.
 
-A commercially recorded cassette can sanity-check a deck, but the tape itself may already be unbalanced.
+A shop-bought cassette can sanity-check a deck. The tape may already be lopsided. Don't rebuild the deck over a bad cassette.
 
 ### Check turntable channel balance
 
-Use a **1 kHz** (or other midband) band on a test record, through a phono stage, into the USB ADC. Prefer a lateral / L+R tone so both walls are driven the same. Same **Y-T** setup as the cassette check — Auto off, read **RMS** / **Vpp**. FFT works too.
+A **1 kHz** (or other midband) band, through the phono stage. A lateral / L+R tone is better, both walls driven the same. Same **Y-T** setup as the cassette check. Auto off, **RMS** / **Vpp**. FFT works too.
 
-1. Start Audio Lab on that input. Show **A** and **B**.
-2. Play the tone at a typical tracking force. **Y-T** with Auto off, or read **RMS** / **Vpp**. **FFT** with both traces — the peaks should sit on top of each other.
-3. A few tenths of a dB is typical cartridge scatter. A steady 1 dB or more is cartridge, wiring, or the phono stage — not anti-skate. If only the highs disagree, check stylus azimuth and the frequency-response how-to above.
+1. That input. **A** and **B**.
+2. Play it at a normal tracking force. **Y-T** with Auto off, or the **RMS** / **Vpp** numbers. **FFT** with both traces. The peaks should land on each other.
+3. A few tenths of a dB is normal cartridge scatter. A steady 1 dB or more is the cartridge, the leads, or the phono stage. Anti-skate will not fix a level offset. If only the highs disagree, look at azimuth and the frequency-response section above.
 
-Pink-noise FFT (Pink EQ, **Log** X, Average High) shows the same imbalance across the band if you do not have a 1 kHz cut.
+Pink-noise FFT (Pink EQ, **Log** X, Average High) shows the same imbalance across the band if you don't have a 1 kHz cut.
 
 ### Tools
 
-The **Tools** tab is a tone generator on the **default playback** device — useful for a known stimulus into a loopback, a tape deck record path, or another ADC under test. It does not change live input gain.
+**Tools** is a tone generator on the **default playback** device. Useful as a known signal into a loopback, a tape deck's record path, or some other ADC. It does not change live input gain.
 
-- **Level** — digital tone level relative to DAC full scale: **0 dB**, **−10 dB**, or **−20 dB** (readout is peak dBFS).
-- **Frequency** — **Off**, **3 kHz**, **3150 Hz**, **10 kHz**, **1 kHz**, **Sweep** (20 Hz ↔ 20 kHz log, 10 s each way), **Pink** (forces Level to −20 dB), or **Custom** (drag Hz).
-- **Start** / **Stop** — open or close the tone stream on the default output.
+- **Level.** Digital level against DAC full scale: **0 dB**, **−10 dB**, **−20 dB**. The readout is peak dBFS.
+- **Frequency.** **Off**, **3 kHz**, **3150 Hz**, **10 kHz**, **1 kHz**, **Sweep** (20 Hz to 20 kHz and back, log, 10 s each way), **Pink** (forces Level to −20 dB), or **Custom** (drag the Hz).
+- **Start** / **Stop.** Opens or closes the tone on the default output.
 
-Prefer **−10 dB** or **−20 dB** into gear that clips near line level; leave **0 dB** for a full-scale check or the [Calibration](#calibration) steps below.
+I use **−10 dB** or **−20 dB** into anything that clips near line level. **0 dB** is for a full-scale check, or the [Calibration](#calibration) steps.
 
 #### Matched sample rates (Windows)
 
-USB interfaces (UMC202HD and similar) run capture and playback on **one clock**. Windows keeps a separate **shared** format for Recording and for Playback. If those rates disagree — for example Recording at **192 kHz** and Playback at **44.1 kHz** — Live input can open fine, but **Tools → Start** or **Analyzer → Start** fails with a backend error (`0x88890008` / unsupported format). The box cannot do both rates at once.
+A UMC202HD (and most USB interfaces) run capture and playback on **one clock**. Windows keeps a separate shared format for Recording and for Playback. If those disagree, say Recording at **192 kHz** and Playback at **44.1 kHz**, Live input can open fine and then **Tools → Start** or **Analyzer → Start** dies with `0x88890008`. The box can't be two rates at once.
 
-Set both sides to the **same** rate before loopback, tone into the DUT, or Analyzer stimulus:
+Set both sides to the **same** rate before loopback, a tone into a deck, or the Analyzer stimulus.
 
-1. Right-click the speaker icon → **Open Sound settings** → **Sound Control Panel** (or run `mmsys.cpl`).
-2. **Playback** tab → your interface (e.g. **Speakers (UMC202HD 192k)**) → **Properties** → **Advanced** → choose the sample rate (e.g. **24 bit, 48000 Hz** or **24 bit, 192000 Hz**). Apply / OK.
-3. **Recording** tab → the same interface (e.g. **Microphone (UMC202HD 192k)**) → **Properties** → **Advanced** → the **same** rate and bit depth. Apply / OK.
-4. Restart Audio Lab (or click **Live** again) so it reopens at the new shared format.
+1. Right-click the speaker icon, **Open Sound settings**, **Sound Control Panel**. Or run `mmsys.cpl`.
+2. **Playback**, your interface (for example **Speakers (UMC202HD 192k)**), **Properties**, **Advanced**. Pick the rate, say **24 bit, 48000 Hz** or **24 bit, 192000 Hz**. Apply.
+3. **Recording**, the same interface (**Microphone (UMC202HD 192k)**), **Properties**, **Advanced**. The **same** rate and bit depth. Apply.
+4. Restart Audio Lab, or click **Live** again, so it reopens on the new format.
 
-48 kHz on both sides is enough for almost everything in this how-to. Use 96 / 192 kHz only when you need the extra bandwidth — and keep Playback and Recording matched.
+48 kHz on both sides covers almost everything on this page. 96 or 192 only if you actually need the bandwidth. And they still have to match.
 
 ### Calibration
 
-Performing a **2 dBV** calibration is recommended but not mandatory for many measurements and adjustments. It makes the volt / dBV readouts match a known line level when you are setting gains or calibrating meters.
+A **2 dBV** cal makes the volt and dBV labels match a known line level. You want it when you're setting gains or checking a meter. You can skip it for azimuth and anti-skate.
 
 #### Easy UMC202HD Setup
 
-This gives a very usable **2 dBV** calibration without any extra gear:
+Usable **2 dBV** cal, no extra meter:
 
-1. Connect the UMC202HD **inputs** to its **outputs** (loopback).
-2. In Windows sound settings, set the **Volume** for the UMC202HD **Speakers** and **Microphone** to **max** (**100**).
+1. Patch the UMC202HD **inputs** to its **outputs**.
+2. Windows volume for the UMC202HD **Speakers** and **Microphone** at **100**.
 
    ![Windows volume at 100 for the interface](/assets/images/turntable-audio/howto-umc-volume.png){: .center-image }
-3. On each of those devices (**Playback** and **Recording** → **Properties** → **Advanced**), set **2 channels, 24 bit, 192000 Hz** (same on both sides — see [Matched sample rates](#matched-sample-rates-windows)).
+3. On each device (**Playback** and **Recording**, **Properties**, **Advanced**), **2 channels, 24 bit, 192000 Hz**. Same on both. See [Matched sample rates](#matched-sample-rates-windows).
 
    ![Windows shared format 24 bit, 192000 Hz](/assets/images/turntable-audio/howto-umc-format.png){: .center-image }
-4. In **Audio Lab**, under **Tools**, select **1 kHz** in the tone generator and click **Start**.
-5. On the UMC202HD hardware: **output** gain to **max**; **input** gain to about **12 o’clock**, just below where it clips.
-6. In **Audio Lab**, set **Max Input Level** to **2 dBV**, and **Output Level** to **0 dB**.
+4. In Audio Lab, **Tools**, tone generator on **1 kHz**, **Start**.
+5. On the UMC202HD, **output** gain at max. **Input** gain around 12 o'clock, just short of clipping.
+6. In Audio Lab, **Max Input Level** = **2 dBV**, **Output Level** = **0 dB**.
 
-Leave those gains alone afterward. For everyday stimulus, drop Tools **Level** to **−10 dB** or **−20 dB** so you are not driving gear at full scale. The meter-based steps below are still the gold standard if you have a true-RMS voltmeter.
+Leave those hardware gains alone after that. For everyday tones, drop Tools **Level** to **−10 dB** or **−20 dB**. If you have a true-RMS voltmeter, the two sections below are the better check.
 
 #### Calibrate output to 2 dBV
 
-The tone **Level** is digital only (0 dB = 0 dBFS on the DAC). Analog level is set on the interface — an RMS voltmeter on the line out does the real check. Aim for **+2 dBV** at full-scale digital (**Level** **0 dB**).
+**Level** is digital only. 0 dB means 0 dBFS on the DAC. The analog level is the knob on the interface. An RMS meter on the line out is the real measurement. Aim for **+2 dBV** at full-scale digital (**Level** **0 dB**).
 
-1. Set the interface **output gain to max** (or to the fixed line-out you will always use).
-2. On **Tools**, set **Level** to **0 dB** and **Frequency** to **1 kHz**. **Start**.
-3. Measure the analog output with a true-RMS voltmeter. **+2 dBV** is **1.259 Vrms** (≈ **1.26 V**).
-4. If the meter already reads ~1.26 Vrms, you are done. If it is off, trim the interface output gain until the meter hits ~1.26 Vrms. Leave that gain alone afterward so a **Level** **0 dB** tone stays at +2 dBV.
+1. Interface **output gain at max**, or at the fixed line-out you'll always use.
+2. **Tools**: **Level** **0 dB**, **Frequency** **1 kHz**, **Start**.
+3. Measure the analog output. **+2 dBV** is **1.259 Vrms**, about **1.26 V**.
+4. If the meter already says ~1.26 Vrms, stop. If not, trim the output gain until it does. Then leave that gain alone, so a **Level** **0 dB** tone stays at +2 dBV.
 
-After that, drop **Level** to **−10 dB** or **−20 dB** for everyday stimulus so you are not driving gear at full scale.
+After that, **−10 dB** or **−20 dB** for normal work. Full scale into a deck is how you get a flat-topped tape.
 
 #### Calibrate input to 2 dBV
 
-Same idea on the capture path: **Max Input Level** is “what dBV is 0 dBFS on this ADC?” — it scales the Y-T / Measure volt labels. It does not change Windows or hardware gain by itself.
+**Max Input Level** means "what dBV is 0 dBFS on this ADC?" It scales the Y-T and Measure volt labels. It does not move the Windows slider or the hardware knob.
 
-1. Finish the **2 dBV** output cal above (tone at **Level** **0 dB**, **1 kHz**, ~1.26 Vrms on the meter).
-2. On **Source**, set **Max Input Level** to **2 dBV**. Pick **Live** and the USB ADC.
-3. Loop the output back into the input, and use the **Tools** tab to output **1 kHz** (**Level** **0 dB**, **Start**).
-4. Switch to **Y-T**, open **Measure**, read **RMS**. In the **Windows sound mixer**, open the recording device for that ADC and adjust its **input** level until **RMS** shows about **1.26 V** (and the sine is not flat-topped). At **Max Input Level** **2 dBV**, that readout means the loopback is sitting at digital full scale — input cal matches the output cal.
+1. Finish the output cal above. Tone at **Level** **0 dB**, **1 kHz**, ~1.26 Vrms on the meter.
+2. **Source**, **Max Input Level** = **2 dBV**. **Live**, the USB ADC.
+3. Loop the output into the input. **Tools**, **1 kHz**, **Level** **0 dB**, **Start**.
+4. **Y-T**, **Measure**, read **RMS**. In the Windows mixer, open that ADC's recording device and move the input level until **RMS** reads about **1.26 V**, and the sine isn't flat-topped. At **Max Input Level** **2 dBV**, that means the loopback is at digital full scale. Input cal matches output cal.
 
-If you cannot reach 1.26 Vrms without clipping, the interface’s max input is below +2 dBV at that pad — pick a different **Max Input Level** preset to match a measured full-scale, or pad the loopback.
+If you can't reach 1.26 Vrms without clipping, that pad's full scale is under +2 dBV. Pick another **Max Input Level** preset that matches what you measured, or pad the loopback.
 
 #### Input sample trim
 
-Some USB ADCs deliver B one sample late or early versus A. That looks like a fat X-Y ellipse on a mono tone, or A and B not stacking on Y-T, even when the source is identical.
+Some USB ADCs deliver B one sample late or early versus A. On a mono tone that looks like a fat X-Y ellipse, or A and B refusing to stack on Y-T, even though the source is one signal.
 
 ![Audio Lab Input options with Channel B trim at 0 samples](/assets/images/turntable-audio/howto-input-trim.png){: .center-image }
 
-1. Open the **Source** tab. Pick the USB device (**Live**).
-2. **Channel B trim** is −10…+10 samples. **0** is no shift. Positive delays B; negative advances B. **Reset trim** returns to 0.
-3. Connect **one** output from a source to **both** ADC inputs (Y-split or two leads from the same jack). Switch to **X-Y**. A perfect match is a tight 45° line. An open ellipse means the channels are skewed — adjust trim until the figure collapses to a line.
+1. **Source**. USB device, **Live**.
+2. **Channel B trim** is −10 to +10 samples. **0** is no shift. Positive delays B. Negative advances B. **Reset trim** goes back to 0.
+3. One output, split into **both** ADC inputs. **X-Y**. A match is a tight 45° line. An open ellipse means the channels are skewed. Trim until it collapses.
 
-The UCA202 / UCA222 often wants **−1**. Do not assume that. Other interfaces are usually 0. The only 100% check is that one-output-into-both-inputs **X-Y** line.
+The UCA202 and UCA222 often want **−1**. Don't assume it. Most other interfaces are 0. The only check I trust is that one-output-into-both-inputs line.
 
 ### MCP
 
-Drive Audio Lab from an AI agent (Cursor, Claude Desktop, Claude Code) or any localhost HTTP client. Feature overview is on the [product page]({{ '/projects/audio-lab/#mcp-server' | relative_url }}).
+An agent (Cursor, Claude Desktop, Claude Code) or any HTTP client on localhost can drive the app. The feature list is on the [product page]({{ '/projects/audio-lab/#mcp-server' | relative_url }}).
 
-1. Start the desktop app. On **Tools**, turn **MCP → SERVER ON** (listens on `127.0.0.1:18765`).
+1. Start the desktop app. **Tools**, **MCP → SERVER ON**. It listens on `127.0.0.1:18765`.
 2. Point the client at the stdio bridge that ships with the app (`lab_help`, `lab_get`, `lab_measure`, `lab_set`, `lab_source`, `lab_tone`, `lab_capture`).
-3. Loop the Tools tone into the ADC (or use a live / demo source) so measures can lock onto frequency.
+3. Loop the Tools tone into the ADC, or use a live or demo source, so a frequency can lock.
 
-Custom tone frequencies are plain Hz strings (`"2000"`, `"2500"`). Presets also work (`1k`, `3k`, `3150`, `10k`, `sweep`, `pink`). Levels: `0`, `-10`, `-20`. Analyzer patches: `display_mode: "analyzer"`, `analyzer_test` (`thd` · `imd` · `xtalk` · `dr`), `analyzer_imd` (`smpte` · `ccif`), `analyzer_xtalk` (`ltor` · `rtol`).
+Custom frequencies are plain Hz strings (`"2000"`, `"2500"`). Presets work too (`1k`, `3k`, `3150`, `10k`, `sweep`, `pink`). Levels: `0`, `-10`, `-20`. Analyzer: `display_mode: "analyzer"`, `analyzer_test` (`thd`, `imd`, `xtalk`, `dr`), `analyzer_imd` (`smpte`, `ccif`), `analyzer_xtalk` (`ltor`, `rtol`).
 
-#### Example: Spectrograph → Y-T tone check
+#### Example: Spectrograph, then a Y-T tone check
 
-Ask the agent something like:
+Something to hand an agent:
 
 > Switch to Spectrograph, play a 2 kHz tone, wait until it is detected, show the readouts, and capture a PNG. Then switch to Y-T, change the tone to 2.5 kHz, wait until that is detected, show the readouts, capture again, and stop the tone.
 
-A typical tool sequence:
+What that turns into:
 
-1. **`lab_set`** — `display_mode: "sg"` (optionally `sg_peak_labels: true`).
-2. **`lab_tone`** — `action: "start"`, `freq: "2000"`, `level: "-10"` (or `"0"` if you have headroom).
-3. Poll **`lab_measure`** until the tone shows up — on Spectrograph check `sg_peak_labels` / `peak_hz` near **2000 Hz**; on Y-T / FFT use `measure.freq_hz` with `measure.valid_freq`.
-4. **`lab_measure`** again and report the readouts (Vpp, RMS, freq, peaks).
-5. **`lab_capture`** — `format: "png"`.
-6. **`lab_set`** — `display_mode: "yt"`.
-7. **`lab_tone`** — `action: "configure"`, `freq: "2500"` (tone stays running).
+1. **`lab_set`**, `display_mode: "sg"`. Optionally `sg_peak_labels: true`.
+2. **`lab_tone`**, `action: "start"`, `freq: "2000"`, `level: "-10"` (or `"0"` if you've got the headroom).
+3. Poll **`lab_measure`** until the tone shows. On Spectrograph, `sg_peak_labels` / `peak_hz` near **2000 Hz**. On Y-T or FFT, `measure.freq_hz` with `measure.valid_freq`.
+4. **`lab_measure`** again and report Vpp, RMS, freq, peaks.
+5. **`lab_capture`**, `format: "png"`.
+6. **`lab_set`**, `display_mode: "yt"`.
+7. **`lab_tone`**, `action: "configure"`, `freq: "2500"`. The tone keeps running.
 8. Poll **`lab_measure`** until frequency settles near **2500 Hz**.
-9. **`lab_measure`** → show readouts; **`lab_capture`** → `format: "png"`.
-10. **`lab_tone`** — `action: "stop"`.
+9. **`lab_measure`** for the readouts, **`lab_capture`** `format: "png"`.
+10. **`lab_tone`**, `action: "stop"`.
 
-Keep the app in the foreground for PNG captures (they grab the painted plot). If `lab_*` fails with connection refused, MCP is off or the app is not running.
+PNG capture grabs the painted plot, so the app has to be in front. If `lab_*` says connection refused, MCP is off or the app isn't running.

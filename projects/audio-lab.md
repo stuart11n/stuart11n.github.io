@@ -2,7 +2,7 @@
 layout: post
 title: Audio Lab
 description: >-
-  Desktop audio oscilloscope, Lissajous, FFT, spectrograph, wow & flutter meter, and AES17-style Audio Analyzer (THD, IMD, crosstalk, dynamic range) for USB line-in — Windows, Linux, and macOS. Triggers, cursors, measures, notch, demos, PNG and WebM export, plus a local MCP server for AI agents and automation.
+  Desktop scope for USB line-in: Y-T, X-Y, FFT, spectrograph, wow and flutter, and an AES17-style distortion meter. Windows, Linux, and macOS. Triggers, cursors, a notch, PNG and WebM export, and a local MCP server.
 image: /assets/images/turntable-audio/scope-hero.jpg
 permalink: /projects/audio-lab/
 homepage: true
@@ -53,15 +53,17 @@ keywords:
   - linux
   - MCP
   - automation
-card_desc: "Desktop oscilloscope, spectrum, W&F, AES17 analyzer, and MCP control for USB audio."
+card_desc: "Scope, spectrum, wow and flutter, and a distortion meter for a USB line input."
 card_wide: true
 ---
 
-![s16n Audio Lab — FFT color grade on the Comb demo](/assets/images/turntable-audio/scope-hero.jpg){: .center-image }
+![Audio Lab FFT color grade on the Comb demo](/assets/images/turntable-audio/scope-hero.jpg){: .center-image }
 
-A desktop audio tool with advanced features — **Y-T**, **X-Y**, **FFT**, **Spectrograph**, **W&amp;F**, and an AES17-style **Audio Analyzer** (THD / THD+N, IMD, crosstalk, dynamic range), plus triggers, cursors, measures, notch filtering, plot export, and a local **MCP server** so AI agents and scripts can drive the lab. Audio frequency only (not RF or lab-bandwidth scopes). Plug in a USB ADC, pick the device, and Run — or use the built-in examples. Useful for turntables and tape decks (azimuth, anti-skate, W&amp;F, frequency response, cartridge crosstalk), codecs, and other line-level gear.
+Plug a tape deck or a phono stage into a USB line input, and Audio Lab draws what that signal is doing. A normal scope trace, an X-Y picture (the one I use for head azimuth), a spectrum, a scrolling spectrograph, wow and flutter, and a distortion meter in the AES17 style: THD, IMD, crosstalk, dynamic range. Audio frequencies only. The top of the plot is half the sample rate the ADC actually opened at.
 
-Licensed desktop unlocks the full feature set. **$25 / year** via PayPal (enter the email you paid with and the license key in the app). Local app, local settings — no account. Windows, Linux, and macOS (Apple Silicon).
+I use it on the turntable and the cassette deck. Azimuth, anti-skate, whether the wow number is the belt or a record with the hole punched off center. The built-in examples run with no gear at all, and the [web version](https://scope.s16n.com) is the same idea in a browser. Procedures for a test tape or a test record are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
+
+Desktop license is **$25 / year** through PayPal. The email you paid with, and the key, go in the app. Settings stay on the machine. Windows, Linux, and macOS (Apple Silicon).
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab.exe">Download for Windows</a>
@@ -71,91 +73,91 @@ Licensed desktop unlocks the full feature set. **$25 / year** via PayPal (enter 
   <a class="btn btn--info" href="{{ '/projects/audio-lab/how-to/' | relative_url }}">How To</a>
 </div>
 
-Default window ~1280×800 (minimum width 1280).
+Default window is about 1280×800. It won't go narrower than 1280.
 
 ### Display modes
 
-- **Y-T** — amplitude vs time, dual channel
-- **X-Y** — Lissajous / vector plot (A vs B)
-- **FFT** — spectrum
-- **Spectrograph** — scrolling waterfall (time × frequency)
-- **W&amp;F** — wow &amp; flutter meter and demod waveform
-- **Analyzer** — AES17-style THD / THD+N, IMD, crosstalk, and dynamic range
+- **Y-T**, amplitude against time, two channels
+- **X-Y**, A against B. Lissajous
+- **FFT**, the spectrum
+- **Spectrograph**, a waterfall. Time across, frequency up the screen
+- **W&amp;F**, wow and flutter, plus the demodulated wobble
+- **Analyzer**, THD and THD+N, IMD, crosstalk, dynamic range
 
-### Input &amp; monitoring
+### Input and monitoring
 
-- **Source** tab: Live ↔ Example, device picker, **Max Input Level** (dBV at 0 dBFS, per device), **Channel B sample trim** (−10…+10)
-- **Tools** tab: tone generator on the default playback device — Level, frequency presets, Start / Stop
-- **Audio** speaker monitor (off by default)
-- **AC** / **DC** coupling
-- Notch / band-pass style filter: on/off, frequency, Q, invert (stop vs pass), with on-plot S/P marker
-- Max frequency ceiling tracks the open device’s **Nyquist** when the sample rate changes
-- Settings persist in the OS config directory
+- **Source**: Live or Example, the device list, **Max Input Level** (dBV at 0 dBFS, remembered per device), and **Channel B sample trim** from −10 to +10
+- **Tools**: a tone generator on the default playback device. Level, a few frequencies, Start and Stop
+- **Audio** plays the trace through the speakers. Off unless you turn it on
+- **AC** or **DC** coupling
+- Notch. On or off, frequency, Q, and invert so it passes a band instead of cutting one. The plot marks S or P
+- The frequency ceiling follows that device's Nyquist when the rate changes
+- Settings sit in the OS config folder
 
 ### Dual channel
 
-- Independent **A** / **B** enable and colour pickers
-- Linked or unlocked vertical scales (A=B lock)
-- On X-Y: **X = A**, **Y = B**
+- **A** and **B** each have their own enable and a color
+- Vertical scales can be locked together or set apart
+- On X-Y, **X is A** and **Y is B**
 
 ### Export
 
-- **Save PNG** of the scope plot (framebuffer crop — matches what’s on screen). Ctrl/Cmd+S
-- **Save Video** → WebM (AV1), plot region, timed capture of the painted frame
+- **Save PNG** of the plot, the same crop you see. Ctrl or Cmd+S
+- **Save Video** writes WebM (AV1) of that same region, for as long as you let it run
 
 ### MCP server
 
-Drive Audio Lab from Cursor, Claude Desktop, Claude Code, or any localhost HTTP client. Off by default — turn on **Tools → MCP → SERVER ON**.
+Off until you turn on **Tools → MCP → SERVER ON**. Then Cursor, Claude, or anything that can talk HTTP on localhost can drive it.
 
-- Localhost only (`127.0.0.1`, default port **18765**)
-- Read live state and measures (including spectrograph peak labels and Analyzer readouts)
-- Change settings remotely (mode, triggers, scales, filters, `analyzer_*`, and more)
-- Switch **Source** live / demo; start / stop / configure the Tools tone generator
-- Capture the plot as **PNG**, **CSV**, or **WAV**
-- Stdio MCP bridge ships with the app (`lab_get`, `lab_set`, `lab_measure`, `lab_source`, `lab_tone`, `lab_capture`)
+- Localhost only. `127.0.0.1`, port **18765** unless you change it
+- Read the live state, including spectrograph peak labels and the Analyzer numbers
+- Change mode, triggers, scales, filters, the `analyzer_*` settings
+- Flip **Source** between live and a demo. Start, stop, or retune the Tools tone
+- Grab the plot as **PNG**, **CSV**, or **WAV**
+- A stdio bridge ships with the app: `lab_get`, `lab_set`, `lab_measure`, `lab_source`, `lab_tone`, `lab_capture`
 
 ### Y-T
 
-- Time/div
-- **Trigger**: rising / falling / either; source A or B; level; visual markers
-- **Math** on screen: Off · A+B · A−B · A×B · A÷B
-- Interpolation (including a sinc-style path)
-- **Persist** (accordion, closed by default) Off / Lo / Hi / custom CRT slots
-- Auto scale or manual volts/div
+- Time per division
+- **Trigger**: rising, falling, or either. Source A or B, a level, and marks on the trace
+- **Math**: Off, A+B, A−B, A×B, A÷B
+- Interpolation, including a sinc-style path
+- **Persist** sits in an accordion that starts closed. Off, Lo, Hi, or a custom CRT slot
+- Auto scale, or you set volts per division yourself
 
 ![Audio Lab Y-T with Time / div, A/B Y, Auto scale, and the Control panel](/assets/images/turntable-audio/howto-controls-yt.png){: .center-image }
 
 ### X-Y
 
-- Dedicated XY time window
+- Its own time window
 - Phosphor persist
-- **Phase Aid** — major-axis guide + tint (in-phase vs out-of-phase cue)
+- **Phase Aid** draws a line through the figure and tints it. In phase one way, out of phase the other
 
 ![Audio Lab X-Y with Phase Aid on a fat azimuth ellipse](/assets/images/turntable-audio/howto-azimuth-xy.png){: .center-image }
 
 ### FFT
 
-- Magnitudes: **Linear** · **dB** · **Pink** (+3 dB/oct so ideal pink reads flat)
-- X-axis: **Linear** · **Log**
-- Averaging: Off / Low / High
-- Interpolation (Off / Sin(x)/x / Oversample) — densifies the spectrum stroke
-- **Color grade** — DPX-style density fill under the spectrum (live stroke off while on; Persist is separate)
-- Peak labels on/off
-- Analysis lengths shared with Spectrograph: **2k · 8k · 16k · 32k** (default **2k**)
-- Max frequency and dB range knobs; auto scale for level
-- Frequency zoom: scroll about the cursor, drag a marquee when cursors are off, double-click / Reset for full span
-- Peak frequency readout
+- Magnitude: **Linear**, **dB**, or **Pink** (+3 dB/octave, so real pink noise sits flat)
+- X axis: **Linear** or **Log**
+- Averaging: Off, Low, High
+- Interpolation: Off, Sin(x)/x, or Oversample. It just fills in the stroke
+- **Color grade** is a DPX-style fill under the curve. The live line hides while that's on. Persist is a separate control
+- Peak labels, on or off
+- Length shared with Spectrograph: **2k, 8k, 16k, 32k**. Default is **2k**
+- Max frequency and dB range. Auto scale for level
+- Scroll to zoom around the cursor. Drag a box when cursors are off. Double-click or Reset for the full span
+- A peak-frequency readout
 
 ![Audio Lab FFT with Magnitude dB, Log X, and Average Off](/assets/images/turntable-audio/howto-controls-fft.png){: .center-image }
 
 ### Analyzer
 
-AES17-style meter with a live spectrum and sticky readouts. The tool generates the matching stimulus — loop that output into the USB ADC (or the DUT under test). Built-in **4% THD**, **IMD**, and **Crosstalk** examples open this mode without gear.
+AES17-style numbers, a live spectrum, and the readouts stick. The app makes the test tone. Loop that output into the USB ADC, or into whatever you're measuring. The **4% THD**, **IMD**, and **Crosstalk** examples open this mode with nothing plugged in.
 
-- **THD** — split view: **THD** and **THD+N** from a 1 kHz @ −1 dBFS tone; **Unweighted** or **A-weighted**
-- **IMD** — **SMPTE** (60 Hz + 7 kHz, 4:1) or **CCIF** (19 + 20 kHz); needs ≥44.1 kHz for CCIF
-- **Crosstalk** — 1 kHz on one channel; **L→R** or **R→L** drive; quiet/driven in dB at 1 kHz
-- **Dynamic Range** — AES17: 1 kHz @ −60 dBFS, notched, A-weighted noise vs digital FS
+- **THD** splits the view: **THD** and **THD+N** from 1 kHz at −1 dBFS. Unweighted or A-weighted
+- **IMD** is **SMPTE** (60 Hz + 7 kHz, 4:1) or **CCIF** (19 and 20 kHz). CCIF wants 44.1 kHz or higher
+- **Crosstalk**: 1 kHz on one side. Drive **L→R** or **R→L**. You get the quiet channel against the driven one, in dB, at 1 kHz
+- **Dynamic Range**, the AES17 way. 1 kHz at −60 dBFS, notched, A-weighted noise against digital full scale
 
 ![Audio Lab Analyzer THD / THD+N](/assets/images/turntable-audio/howto-analyzer-thd.png){: .center-image }
 
@@ -163,46 +165,46 @@ AES17-style meter with a live spectrum and sticky readouts. The tool generates t
 
 ### Spectrograph
 
-- Scrolling waterfall (~**25 columns/s**, independent of window width and sample rate)
-- ~**4.5 s** of main history at that rate
-- Y-axis: **Linear · Log · Mel · Bark**
-- Channel: **Mix · Left · Right · Diff**
-- **Sharp** — reassigned / sharpened frequency display
-- Shared FFT size with spectrum mode
-- Overview scrub strip under the plot (scrub history; pauses while scrubbing)
-- Max freq / dB range / auto scale
+- Scrolls at about **25 columns a second**, whatever the window width and sample rate are doing
+- About **4.5 s** of the main history at that rate
+- Y axis: **Linear, Log, Mel, Bark**
+- Channel: **Mix, Left, Right, Diff**
+- **Sharp** tightens the frequency ridges
+- Same FFT sizes as spectrum mode
+- A scrub strip under the plot. Drag through the history. Scrolling pauses while you hold it
+- Max freq, dB range, auto scale
 
 ![Audio Lab Spectrograph with Y axis, Channel, Sharp, and the scrub overview](/assets/images/turntable-audio/howto-controls-sg.png){: .center-image }
 
-### Wow &amp; flutter
+### Wow and flutter
 
-- Standards: **DIN · JIS · NAB · CCIR · AES 2σ · Unweighted**
-- Carriers: **Auto · 3150 · 3000 · 1000 Hz**
-- Eccentricity: **Off · 33⅓ · 45 RPM**
-- Range: Auto or fixed **0.1% · 0.3% · 1% · 3%**
-- Live readout: weighted %, wow, flutter, peak hold, carrier lock, level; reset hold
+- Standards: **DIN, JIS, NAB, CCIR, AES 2σ, Unweighted**
+- Carriers: **Auto, 3150, 3000, 1000 Hz**
+- Eccentricity: **Off, 33⅓, 45 RPM**
+- Range: Auto, or a fixed **0.1%, 0.3%, 1%, 3%**
+- The live numbers: weighted percent, wow, flutter, peak hold, whether the carrier locked, level. Reset clears the hold
 
 ![Audio Lab W&amp;F on DIN, 3150 Hz, eccentricity 33](/assets/images/turntable-audio/howto-wf-turntable.png){: .center-image }
 
-### Measure &amp; cursors
+### Measure and cursors
 
-Side panels: **Control · Measure · Source · Tools**.
+Side panels are **Control, Measure, Source, Tools**.
 
-- Measure channel: **A · B · Math** (Math only when Y-T math is on)
-- Readouts: **Vpp, RMS, Freq, Period, Duty, THD, Peak, Mag, Span**, plus cursor cells **XA/XB/ΔX, YA/YB/ΔY** when cursors are on
-- Cursors on Y-T, FFT, and Spectrograph — drag A/B (and Y pairs on Y-T); units follow the mode
+- Measure channel is **A, B, or Math**. Math only shows up when Y-T math is on
+- Readouts: **Vpp, RMS, Freq, Period, Duty, THD, Peak, Mag, Span**. With cursors on you also get **XA/XB/ΔX** and **YA/YB/ΔY**
+- Cursors work on Y-T, FFT, and Spectrograph. Drag A and B. Y-T has a Y pair too. Units follow the mode
 
 ![Audio Lab Y-T with Cursors on and Measure showing Δt and ΔV](/assets/images/turntable-audio/howto-controls-cursors.png){: .center-image }
 
 ### Built-in examples
 
-Chirp · 1 kHz · Harmonics · Comb · 4% THD · IMD · Crosstalk · Tape · Sweep · Lissajous · CD eye · Osci · Pink · Turntable · Hello · Aphex · Dial-up
+Chirp, 1 kHz, Harmonics, Comb, 4% THD, IMD, Crosstalk, Tape, Sweep, Lissajous, CD eye, Osci, Pink, Turntable, Hello, Aphex, Dial-up.
 
-How-tos for a reference tape or test record are in [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}): input level, Tools tone generator, controls, recommended ADC and input sample trim, tape-head azimuth, cartridge crosstalk / azimuth, tape and turntable W&amp;F, turntable frequency response, anti-skate, and cassette or turntable channel balance.
+The [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) covers input level, the tone generator, which ADC I actually use, tape-head azimuth, cartridge crosstalk, wow and flutter on tape and on a turntable, frequency response, anti-skate, and channel balance.
 
 ### Example: Lissajous
 
-X-Y for tape-head azimuth — aim for a tight, stable ellipse/line on a high-frequency test tone. **Phase Aid** draws a chord line to help with alignment.
+X-Y on a high-frequency test tone, for tape-head azimuth. You want a tight line that sits still. **Phase Aid** draws the chord so you're not guessing which way the ellipse is leaning.
 
 <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-lissajous.webm' | relative_url }}">
 </video>
@@ -214,29 +216,29 @@ X-Y for tape-head azimuth — aim for a tight, stable ellipse/line on a high-fre
 
 ### Example: spectrograph
 
-A face drawn in frequency bands while the waterfall scrolls right→left.
+A face, drawn as bars of frequency, while the waterfall moves right to left.
 
 <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-spectrograph.webm' | relative_url }}">
 </video>
 
 ### Example: dial-up modem
 
-Handshake then carrier — probe tones stack as bars, then the waterfall fills with the data burst.
+The handshake, then the carrier. Probe tones show up as bars, and then the data burst fills the waterfall.
 
 <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-dialup.webm' | relative_url }}">
 </video>
 
 ### Linux
 
-x86_64 binary. Requires **glibc 2.35+** (Ubuntu 22.04+, Debian 12+, Fedora 36+, and similar).
+x86_64. Needs **glibc 2.35** or newer (Ubuntu 22.04, Debian 12, Fedora 36, that era).
 
-**Fedora** — `alsa-lib` `gtk3` `libxkbcommon` `libxcb` `mesa-libGL` `libX11`
+**Fedora:** `alsa-lib` `gtk3` `libxkbcommon` `libxcb` `mesa-libGL` `libX11`
 
 ```
 sudo dnf install alsa-lib gtk3 libxkbcommon libxcb mesa-libGL libX11
 ```
 
-**Debian / Ubuntu** — `libasound2` `libgtk-3-0` `libxkbcommon0` `libxcb-shape0` `libxcb-xfixes0` `libgl1` `libx11-6`
+**Debian / Ubuntu:** `libasound2` `libgtk-3-0` `libxkbcommon0` `libxcb-shape0` `libxcb-xfixes0` `libgl1` `libx11-6`
 
 ```
 sudo apt install libasound2 libgtk-3-0 libxkbcommon0 libxcb-shape0 libxcb-xfixes0 libgl1 libx11-6
@@ -248,13 +250,13 @@ sudo apt install libasound2 libgtk-3-0 libxkbcommon0 libxcb-shape0 libxcb-xfixes
 
 ### macOS
 
-Apple Silicon (arm64) **.dmg**. The build is not notarized, so Gatekeeper will block the first launch.
+Apple Silicon `.dmg`. Not notarized, so Gatekeeper will stop the first launch.
 
-1. Open the disk image and drag **s16n Audio Lab** to Applications (or run it from the mount).
-2. When macOS says it “can’t be opened” / was blocked, open **System Settings → Privacy &amp; Security** (or **System Preferences → Security &amp; Privacy** on older macOS).
-3. Scroll to the security messages at the bottom and click **Open Anyway** for Audio Lab. Confirm again if prompted.
+1. Open the image and drag **s16n Audio Lab** to Applications. Running it from the mount works too.
+2. When macOS says it can't be opened, go to **System Settings → Privacy &amp; Security** (older macOS: **System Preferences → Security &amp; Privacy**).
+3. At the bottom of that page, **Open Anyway**, and confirm if it asks again.
 
-You can also **Control-click** (or right-click) the app → **Open** the first time, then confirm.
+Control-click the app and choose **Open** the first time. Same result.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab-macos-arm.dmg">Download for macOS ARM</a>
