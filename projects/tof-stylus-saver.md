@@ -3,7 +3,7 @@ layout: post
 title: ToF Stylus Saver
 permalink: /projects/tof-stylus-saver/
 description: >-
-  A VL53L4CD watches the tonearm. When the arm reaches the label, a Shelly cuts power to the turntable.
+  A VL53L4CD watches the tonearm and detects its position. When the arm stays close, a Shelly cuts power to the turntable.
 image: /assets/images/tof-stylus-saver/hero.jpg
 typora-root-url: ./../
 homepage: true
@@ -11,12 +11,12 @@ homepage_order: 111
 tags:
   - project
   - audio
-card_desc: "Sees the tonearm hit the label and switches the turntable off."
+card_desc: "Watches the tonearm position and switches the turntable off."
 ---
 
 ![The turntable](/assets/images/tof-stylus-saver/hero.jpg){: .center-image }
 
-The [Stylus Saver](/projects/stylus-saver/) guesses the side is over because the motor is still drawing watts, then waits out a timer. This one looks at the arm. A VL53L4CD sits by the platter, sees the arm arrive over the label, and tells a Shelly to cut the mains.
+The [Stylus Saver](/projects/stylus-saver/) guesses the side is over because the motor is still drawing watts, then waits out a timer. This one watches the tonearm. A VL53L4CD sits by the platter, detects the arm's position, and tells a Shelly to cut the mains.
 
 Firmware and the wiring notes are in [ToF-Stylus-Saver](https://github.com/stuart11n/ToF-Stylus-Saver).
 
