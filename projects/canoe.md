@@ -47,13 +47,13 @@ You've got a few files of the same thing. A radio show, a mix, a tape you digiti
 - Match copies by the audio, rank generations, pick the earliest
 - Spectrogram, codec fingerprint, true peak, clips, dropouts, FM pilot
 - Repair steps, then FLAC at 32, 44.1, or 48 kHz
-- Master: split to a tape or disc length, track marks, SYNC REC. Analysis moves the cuts to natural transitions in the music
+- Master: split to a tape or disc length, track marks, SYNC REC (license). Analysis moves the cuts to natural transitions in the music
 - Capture: rip audio from media players and streaming sources to FLAC (Windows). Then use it in Process and Master
 - Control a recording device with IR
 
 **Process.** One file is enough. Open it, look at the spectrum, knock off the obvious damage, change the sample rate, and listen to it in the same window.
 
-**Master** is where the audio is actually recorded to disc or tape. Give it a length (74 minutes, 2 hours, whatever fits the deck) and it chops the audio into parts, with track marks. A small IR blaster on the network can poke the deck when those marks go by, and **SYNC REC** can start the deck, wait, then play.
+**Master** is where the audio is actually recorded to disc or tape. Give it a length (74 minutes, 2 hours, whatever fits the deck) and it chops the audio into parts, with track marks. A small IR blaster on the network can poke the deck when those marks go by. **SYNC REC** (license) can start the deck, wait, then play.
 
 **Capture** can rip audio from media players and streaming sources, and write it to FLAC. The FLAC can then be used in Process and Master. Preview draws the spectrum and writes nothing. Windows only.
 
@@ -192,7 +192,7 @@ This is where the audio is actually recorded to disc or tape. WAV or FLAC, in th
 - **Parts** shows length, size, why it cut (*cut at the target*, *end*, *quiet, 12s early*), and how many marks landed in it. The numbered chips on the Master bar play that part live
 - Closing a well on the Process side asks too. Cancel or Escape and nothing happens. None of this deletes the file on disk
 - **REMOTE** talks to a WeMos S2 Mini. **Host** is an IP address or a name (`canoe-ir.local`). **Port** is **9750**. **OPEN** connects. **PING** checks the link. **Deck** picks the profile: DTC-A7, MDS-JB930, or TC-K679ES. **REC**, **PLAY**, **PAUSE**, **STOP**, **REW**, **FWD**, **EJECT**, **MARK ID**, **END ID** send that profile's codes and leave Canoe's monitor alone. Shut, the status reads *link closed*
-- **SYNC REC** arms only when the link is open and the profile has a REC code. Unarmed, **SELECTED** and the part chips play the monitor and do not drive the deck. Armed, the next one sends REC, waits 10 seconds, then plays from the start and writes the marks. After that fires, Master stays locked until **UNLOCK** is clicked three times
+- **SYNC REC** (license) arms only when the link is open and the profile has a REC code. Unarmed, **SELECTED** and the part chips play the monitor and do not drive the deck. Armed, the next one sends REC, waits 10 seconds, then plays from the start and writes the marks. After that fires, Master stays locked until **UNLOCK** is clicked three times
 - **MARK** (license) drops a mark at the jog
 - If you do want the parts as files, the MCP tool `canoe_program_write` writes `name-01.flac` and a `.tracks` list beside the first source
 
@@ -226,6 +226,7 @@ What the license adds:
 - **Exclusive** playback
 - **PNG** of a spectrogram
 - **Adaptive** cuts in Master
+- **SYNC REC** on Master
 - **Manual marks** on the jog
 - **Awake** while the monitor is playing
 
