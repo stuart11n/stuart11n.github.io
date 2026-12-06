@@ -200,6 +200,10 @@ This is where the audio is actually recorded to disc or tape. WAV or FLAC, in th
 
 Windows only. WASAPI shared mode, straight to FLAC. Capture inputs are listed, and so is a loopback of each playback device.
 
+A live Capture from a streaming service. The frequency response looks good. No cutoff. A good source.
+
+![Capture recording a stream: spectrum flat out past 16 kHz, rolling FFT underneath, name and paths blurred](/assets/images/canoe/capture.png){: .center-image }
+
 - **Name** becomes the file stem and the FLAC title. The field turns red while **REC** is writing
 - **Device**, and **REFRESH** while nothing is open
 - **Folder** starts in `Music\Canoe Capture`. **FOLDER** picks another
