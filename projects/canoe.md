@@ -1,9 +1,9 @@
 ---
 layout: post
 title: Canoe
-subtitle: A Swiss Army knife for a DJ set. Post-process the files, record a deck, rip a tape.
+subtitle: A Swiss Army knife for mastering DJ sets and concerts to tape or disc. With post-processing, enhancements, splitting and marking, recording and dubbing. Plus deck control.
 description: >-
-  A Swiss Army knife for a DJ set. Post-process the files, record a deck, rip a tape.
+  A Swiss Army knife for mastering DJ sets and concerts to tape or disc. With post-processing, enhancements, splitting and marking, recording and dubbing. Plus deck control.
 image: /assets/images/canoe/screenshot.png
 permalink: /projects/canoe/
 homepage: true
@@ -36,7 +36,7 @@ keywords:
   - desktop
   - windows
   - macos
-card_desc: "Find the best copy, dub a tape to FLAC, pack a DAT-length side."
+card_desc: "A Swiss Army knife for mastering DJ sets and concerts to tape or disc. With post-processing, enhancements, splitting and marking, recording and dubbing. Plus deck control."
 card_wide: true
 ---
 
