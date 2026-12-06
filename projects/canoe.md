@@ -48,14 +48,14 @@ You've got a few files of the same thing. A radio show, a mix, a tape you digiti
 - Spectrogram, codec fingerprint, true peak, clips, dropouts, FM pilot
 - Repair steps, then FLAC at 32, 44.1, or 48 kHz
 - Master: split to a tape or disc length, track marks, SYNC REC. Analysis moves the cuts to natural transitions in the music
-- DUB: rip audio from media players and streaming sources to FLAC (Windows). Then use it in Process and Master
+- Capture: rip audio from media players and streaming sources to FLAC (Windows). Then use it in Process and Master
 - Control a recording device with IR
 
 **Process.** One file is enough. Open it, look at the spectrum, knock off the obvious damage, change the sample rate, and listen to it in the same window.
 
 **Master** is where the audio is actually recorded to disc or tape. Give it a length (74 minutes, 2 hours, whatever fits the deck) and it chops the audio into parts, with track marks. A small IR blaster on the network can poke the deck when those marks go by, and **SYNC REC** can start the deck, wait, then play.
 
-**DUB** can rip audio from media players and streaming sources, and write it to FLAC. The FLAC can then be used in Process and Master. Preview draws the spectrum and writes nothing. Windows only.
+**Capture** can rip audio from media players and streaming sources, and write it to FLAC. The FLAC can then be used in Process and Master. Preview draws the spectrum and writes nothing. Windows only.
 
 Nothing is uploaded. Windows, and macOS on Apple Silicon. The 44.1 kHz render and most of the looking-around is free. **$25 / year** on PayPal covers the rest. Use the email you paid with, and the key they send. [License](#license).
 
@@ -196,13 +196,13 @@ This is where the audio is actually recorded to disc or tape. WAV or FLAC, in th
 - **MARK** (license) drops a mark at the jog
 - If you do want the parts as files, the MCP tool `canoe_program_write` writes `name-01.flac` and a `.tracks` list beside the first source
 
-### DUB
+### Capture
 
 Windows only. WASAPI shared mode, straight to FLAC. Capture inputs are listed, and so is a loopback of each playback device.
 
 - **Name** becomes the file stem and the FLAC title. The field turns red while **REC** is writing
 - **Device**, and **REFRESH** while nothing is open
-- **Folder** starts in `Music\Canoe DUB`. **FOLDER** picks another
+- **Folder** starts in `Music\Canoe Capture`. **FOLDER** picks another
 - **PREVIEW** opens the device and draws **Spectrum** and **Rolling FFT**. Nothing is written
 - **REC** writes the FLAC. Leading silence is left out. 20 seconds of silence after the sound ends the take, and that trailing silence is left out too. A take with no sound is discarded
 - **STOP** ends it early
