@@ -48,14 +48,14 @@ You've got a few files of the same thing. A radio show, a mix, a tape you digiti
 - Spectrogram, codec fingerprint, true peak, clips, dropouts, FM pilot
 - Repair steps, then FLAC at 32, 44.1, or 48 kHz
 - Master: split to a tape or disc length, track marks, SYNC REC
-- DUB: record a media player or other source to FLAC
+- DUB: record a media player or other source to FLAC (Windows)
 - Control a recording device with IR
 
-One file is enough. Open it, look at the spectrum, knock off the obvious damage, change the sample rate, and listen to it in the same window.
+**Process.** One file is enough. Open it, look at the spectrum, knock off the obvious damage, change the sample rate, and listen to it in the same window.
 
 **Master** is where the audio is actually recorded to disc or tape. Give it a length (74 minutes, 2 hours, whatever fits the deck) and it chops the audio into parts, with track marks. A small IR blaster on the network can poke the deck when those marks go by, and **SYNC REC** can start the deck, wait, then play.
 
-**DUB** records a media player or other audio source, and writes it to FLAC. Preview draws the spectrum and writes nothing.
+**DUB** records a media player or other audio source, and writes it to FLAC. Preview draws the spectrum and writes nothing. Windows only.
 
 Nothing is uploaded. Windows, and macOS on Apple Silicon. The 44.1 kHz render and most of the looking-around is free. **$25 / year** on PayPal covers the rest. Use the email you paid with, and the key they send. [License](#license).
 
@@ -198,7 +198,7 @@ This is where the audio is actually recorded to disc or tape. WAV or FLAC, in th
 
 ### DUB
 
-WASAPI shared mode, straight to FLAC. Capture inputs are listed, and so is a loopback of each playback device.
+Windows only. WASAPI shared mode, straight to FLAC. Capture inputs are listed, and so is a loopback of each playback device.
 
 - **Name** becomes the file stem and the FLAC title. The field turns red while **REC** is writing
 - **Device**, and **REFRESH** while nothing is open
