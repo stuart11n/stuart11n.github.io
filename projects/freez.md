@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Freez
+subtitle: "A DOS platformer I wrote in 1995, ported to run in the browser."
 permalink: /projects/freez/
 description: >-
   FREEZ, a DOS platform game I wrote in 1995, ported to JavaScript so it runs in the browser.

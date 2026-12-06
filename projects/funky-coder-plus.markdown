@@ -2,6 +2,7 @@
 layout: post
 categories: flightsim knobster encoder
 title: Funky-coder Plus
+subtitle: "Three layers on the box, for VR flight and racing."
 description: >-
   Funky-coder with three layers on the box. Twin dual encoders and a funky switch, for VR flight and racing.
 image: /assets/images/fc/fc-plus-front.jpg

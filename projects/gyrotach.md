@@ -1,6 +1,7 @@
 ---
 layout: post
 title: GyroTach
+subtitle: "Phone on the platter. RPM, and a wow and flutter number to be careful with."
 description: >-
   Put the phone face-up on the platter. RPM and wow and flutter from the phone gyro, DIN, JIS, NAB, and 2σ. Read the limits before you trust a small number.
 image: /assets/images/turntable-audio/rpm-card.jpg

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Phosphor AFG-20
+subtitle: "Two-channel tone generator in the browser, up to 20 kHz."
 description: >-
   Two-channel function generator in the browser. Sine through to a wave you draw, 0.1 Hz to 20 kHz, out of the speakers or headphones.
 image: /assets/images/turntable-audio/afg.jpg

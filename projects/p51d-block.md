@@ -1,5 +1,6 @@
 ---
 title: P51D Block
+subtitle: "A remix for a specific requirement."
 description: >-
   Custom P-51D-style control block with magnetic sensors, friction dials, and switches to customer spec.
 image: /assets/images/IMG_2030.JPG

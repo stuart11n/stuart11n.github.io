@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Tuurd Foni
+subtitle: "Two-input switcher in a repurposed Modi 2 case."
 description: >-
   Two-input line switcher built into a broken Schiit Modi 2 case for a dual-turntable, dual-Mani stack.
 image: /assets/images/tuurd-foni/hero.jpg

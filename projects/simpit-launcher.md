@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Simpit Launcher
+subtitle: "START and STOP for the flight pit and the racing pit."
 description: >-
   One START and one STOP for a sim pit: apps, webhooks, Shelly relays, COM ports, and a few Windows tweaks. Flight and Racing profiles.
 image: /assets/images/simpit-launcher/main.png

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: s16n HUD
+subtitle: "Bind labels on the Funky Coder, in the sim and in the headset."
 description: >-
   Draws the Funky Coder or Plus with the bind that's actually loaded. Shown in a regular sim window in X-Plane 12 and MSFS 2024, and as an experimental quad in the headset.
 image: /assets/images/controller-panel/hero.jpg

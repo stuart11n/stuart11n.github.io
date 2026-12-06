@@ -1,6 +1,7 @@
 ---
 layout: post
 title: ToF Stylus Saver
+subtitle: "Watches the tonearm position and switches the turntable off."
 permalink: /projects/tof-stylus-saver/
 description: >-
   A VL53L4CD watches the tonearm and detects its position. When the arm stays close, a Shelly cuts power to the turntable.

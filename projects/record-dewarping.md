@@ -1,5 +1,6 @@
 ---
 title: Record Dewarping
+subtitle: "Flatten a warped record with a 3D printer's heated bed and two sheets of glass."
 description: >-
   How to flatten a warped vinyl record using a 3D printer's heated bed, two sheets of glass and a simple 2-hour G-code file.
 image: /assets/images/record-dewarping/record-on-bed.jpg

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: s16n Controller Manager
+subtitle: "See the HID inputs, and back up s16n device settings."
 description: >-
   Windows tool that shows live HID buttons, axes, hats, and encoders, and can read, write, and back up settings on s16n devices.
 image: /assets/images/controller-manager/monitor.jpg

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Audio Lab
+subtitle: "Scope, spectrum, wow and flutter, and a distortion meter for a USB line input."
 description: >-
   Desktop scope for USB line-in: Y-T, X-Y, FFT, spectrograph, wow and flutter, and an AES17-style distortion meter. Windows, Linux, and macOS. Triggers, cursors, a notch, PNG and WebM export, and a local MCP server.
 image: /assets/images/turntable-audio/scope-hero.jpg

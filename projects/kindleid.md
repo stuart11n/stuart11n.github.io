@@ -1,6 +1,7 @@
 ---
 layout: post
 title: KindleID
+subtitle: "Pi listens, names the track, Kindle draws the cover."
 description: >-
   Now playing on a jailbroken Kindle. A Raspberry Pi listens with a USB mic, asks Shazam or AudD what the track is, and the Kindle draws the cover on e-ink.
 image: /assets/images/kindleid/hero.jpg

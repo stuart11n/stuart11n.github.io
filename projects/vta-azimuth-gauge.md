@@ -1,6 +1,7 @@
 ---
 layout: post
 title: VTA & Azimuth Gauge
+subtitle: "A printable headshell gauge for setting azimuth and VTA."
 permalink: /projects/vta-azimuth-gauge/
 description: >-
   A 3D-printed headshell gauge for setting azimuth and VTA on a tonearm, using the record surface as the reference.

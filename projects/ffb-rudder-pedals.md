@@ -1,6 +1,7 @@
 ---
 typora-root-url: ./../
 title: Force Feedback Rudder Pedals
+subtitle: "With load-cell toe brakes."
 description: >-
   High-torque force feedback rudder pedals with load-cell toe brakes, based on FFBeast.
 image: /assets/images/IMG_2010.webp

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Force Feedback Collective
+subtitle: "A force feedback collective with swappable heads for helicopters and warbirds."
 permalink: /projects/force-feedback-collective/
 description: >-
   A force feedback helicopter collective with interchangeable heads, a camera quick release and a concealed AS5600 throttle twist.

@@ -1,5 +1,6 @@
 ---
 title: Stylus Saver & Run-time Tracker
+subtitle: "Cuts power on a manual turntable when a side runs too long, and counts the hours."
 description: >-
   A Shelly 1PM on a manual turntable. It texts you when a side has been spinning too long, cuts the power if you don't answer, and counts stylus hours.
 image: /assets/images/image.webp
