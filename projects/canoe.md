@@ -113,7 +113,7 @@ Red marks a re-encode, clipped runs, or a true peak over 0 dBTP.
 
 Rough offset comes from the loudness envelope. The exact offset is raw audio, correlated. The spectrum check stops at 12 kHz on purpose.
 
-Inside a cluster the rank is: not a re-encode, then not clipped, then higher ceiling, then less flicker. A worse copy is never the parent of a better one. I've had a Lavf file keep more highs than the FM recording it was made from. It still isn't generation 0.
+Inside a cluster the rank is: not a re-encode, then not clipped, then higher ceiling, then less flicker. A worse copy is never the parent of a better one. I've seen Lavf files contain more highs than the FM recording they were made from. Those highs are artifacts. It still isn't generation 0.
 
 If nothing lines up, the card says **different recording**.
 
