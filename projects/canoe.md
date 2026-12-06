@@ -47,7 +47,7 @@ You've got a few files of the same thing. A radio show, a mix, a tape you digiti
 - Match copies by the audio, rank generations, pick the earliest
 - Spectrogram, codec fingerprint, true peak, clips, dropouts, FM pilot
 - Repair steps, then FLAC at 32, 44.1, or 48 kHz
-- Master: split to a tape or disc length, track marks, SYNC REC
+- Master: split to a tape or disc length, track marks, SYNC REC. Analysis moves the cuts to natural transitions in the music
 - DUB: record a media player or other source to FLAC (Windows)
 - Control a recording device with IR
 
@@ -188,7 +188,7 @@ This is where the audio is actually recorded to disc or tape. WAV or FLAC, in th
 - **ADD FILE** and **CLEAR**. Each row has **CUE**, **UP**, **DOWN**, and a trash icon. **CUE** reads a cue sheet or a plain `H:MM:SS title` list. A time past the end of this file continues on the files after it. Marks are saved next to the file. Trash asks first, and it only takes the row off the list
 - Every mark has a play chip (starts there) and its own trash icon, which also asks. The mark under the jog turns green, and the list scrolls to it while you drag. A long title loses its vowels so the row doesn't blow out. "The Future Sound of London" becomes "Th Ftr Snd of Lndn". Ugly, but you can see which one it is
 - **Target:** **60**, **74**, **80**, **120**, **180**, **240** minutes. The number next to the chips is how big that part is at the file's own rate. 74 minutes of that Essential Mix was about 783 MB
-- **Fixed** cuts on the clock and fades across the join. **Adaptive** (license) looks back through a search window for a quiet bit, or a mix point, and cuts there instead. Fade is 1–30 seconds
+- **Fixed** cuts on the clock and fades across the join. **Adaptive** (license) runs analysis that moves the cuts to natural transitions in the music. It looks back through a search window for a quiet bit, or a mix point, and cuts there instead. Fade is 1–30 seconds
 - **Parts** shows length, size, why it cut (*cut at the target*, *end*, *quiet, 12s early*), and how many marks landed in it. The numbered chips on the Master bar play that part live
 - Closing a well on the Process side asks too. Cancel or Escape and nothing happens. None of this deletes the file on disk
 - **REMOTE** talks to a WeMos S2 Mini. **Host** is an IP address or a name (`canoe-ir.local`). **Port** is **9750**. **OPEN** connects. **PING** checks the link. **Deck** picks the profile: DTC-A7, MDS-JB930, or TC-K679ES. **REC**, **PLAY**, **PAUSE**, **STOP**, **REW**, **FWD**, **EJECT**, **MARK ID**, **END ID** send that profile's codes and leave Canoe's monitor alone. Shut, the status reads *link closed*
