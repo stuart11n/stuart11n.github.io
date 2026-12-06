@@ -44,11 +44,18 @@ card_wide: true
 
 You've got a few files of the same thing. A radio show, a mix, a tape you digitized twice because the first encode looked suspicious. Canoe lines them up by the sound, not the filenames, and tells you which ones are actually the same recording and which copy came first. Then it writes a FLAC of the one worth keeping, at 32, 44.1, or 48 kHz. 32 kHz is long-play DAT, which is what I usually want at the end.
 
+- Match copies by the audio, rank generations, pick the earliest
+- Spectrogram, codec fingerprint, true peak, clips, dropouts, FM pilot
+- Repair steps, then FLAC at 32, 44.1, or 48 kHz
+- Master: split to a tape or disc length, track marks, SYNC REC
+- DUB: record a media player or other source to FLAC
+- Control a recording device with IR
+
 One file is enough. Open it, look at the spectrum, knock off the obvious damage, change the sample rate, and listen to it in the same window.
 
-**Master** is the tape half. Give it a length (74 minutes, 2 hours, whatever fits the deck) and it chops the audio into parts, with track marks. A small IR blaster on the network can poke the deck when those marks go by, and **SYNC REC** can start the deck, wait, then play.
+**Master** is where the audio is actually recorded to disc or tape. Give it a length (74 minutes, 2 hours, whatever fits the deck) and it chops the audio into parts, with track marks. A small IR blaster on the network can poke the deck when those marks go by, and **SYNC REC** can start the deck, wait, then play.
 
-**DUB** records whatever Windows is hearing. A capture input, or a loopback of what's playing, written to FLAC. Preview draws the spectrum and writes nothing.
+**DUB** records a media player or other audio source, and writes it to FLAC. Preview draws the spectrum and writes nothing.
 
 Nothing is uploaded. Windows, and macOS on Apple Silicon. The 44.1 kHz render and most of the looking-around is free. **$25 / year** on PayPal covers the rest. Use the email you paid with, and the key they send. [License](#license).
 
@@ -174,7 +181,7 @@ FM mode comes on by itself if any file has the 19 kHz pilot. That turns on **Not
 
 ### Master
 
-WAV or FLAC, in the order you put them. A file only gets cut when it runs past the target. Change the list, the length, or the fade and the plan redraws. Parts play straight from the sources, fades included. You can hear a part before anything is written to disk.
+This is where the audio is actually recorded to disc or tape. WAV or FLAC, in the order you put them. A file only gets cut when it runs past the target. Change the list, the length, or the fade and the plan redraws. Parts play straight from the sources, fades included. You can hear a part before anything is written to disk.
 
 ![Canoe Program with a file list, a 74 minute target, two planned parts, and the monitor jog](/assets/images/canoe/program.png){: .center-image }
 
