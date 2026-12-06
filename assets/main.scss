@@ -671,6 +671,16 @@ body:not(.home) .page-content {
   margin: 1.75rem 0 1rem;
 }
 
+.post-header:has(.post-subtitle) .post-title {
+  margin-bottom: 0.35rem;
+}
+
+.post-subtitle {
+  margin: 0 0 1.25rem;
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+}
+
 .post-content {
   padding-bottom: 3rem;
 }

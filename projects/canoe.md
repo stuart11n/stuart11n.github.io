@@ -1,8 +1,9 @@
 ---
 layout: post
 title: Canoe
+subtitle: A Swiss Army knife for a DJ set. Post-process the files, record a deck, rip a tape.
 description: >-
-  Compares copies of the same recording, finds the earliest one, and writes FLAC at 32, 44.1, or 48 kHz. One file is fine too: look at it, resample it, play it. Program splits a long file to a DAT length and can send track marks to a deck. Windows and macOS.
+  A Swiss Army knife for a DJ set. Post-process the files, record a deck, rip a tape.
 image: /assets/images/canoe/screenshot.png
 permalink: /projects/canoe/
 homepage: true
@@ -35,7 +36,7 @@ keywords:
   - desktop
   - windows
   - macos
-card_desc: "Find the best copy of a recording, write FLAC, pack a DAT-length tape."
+card_desc: "Find the best copy, dub a tape to FLAC, pack a DAT-length side."
 card_wide: true
 ---
 
@@ -45,7 +46,9 @@ You've got a few files of the same thing. A radio show, a mix, a tape you digiti
 
 One file is enough. Open it, look at the spectrum, knock off the obvious damage, change the sample rate, and listen to it in the same window.
 
-**Program** is the tape half. Give it a length (74 minutes, 2 hours, whatever fits the deck) and it chops the audio into parts, with track marks. A small IR blaster on the network can poke the deck when those marks go by.
+**Master** is the tape half. Give it a length (74 minutes, 2 hours, whatever fits the deck) and it chops the audio into parts, with track marks. A small IR blaster on the network can poke the deck when those marks go by, and **SYNC REC** can start the deck, wait, then play.
+
+**DUB** records whatever Windows is hearing. A capture input, or a loopback of what's playing, written to FLAC. Preview draws the spectrum and writes nothing.
 
 Nothing is uploaded. Windows, and macOS on Apple Silicon. The 44.1 kHz render and most of the looking-around is free. **$25 / year** on PayPal covers the rest. Use the email you paid with, and the key they send. [License](#license).
 
@@ -72,23 +75,30 @@ Nothing is uploaded. Windows, and macOS on Apple Silicon. The 44.1 kHz render an
 
 ### Reading a card
 
-Open a card for the rest of the report. The spectrogram is the picture. The rows underneath are the measurements.
+Open a card for the rest of the report. The spectrogram is the picture. The rows underneath are the measurements. A loaded well has an expand chip in the corner. It fills the wells area with that well, and the spectrogram grows. Click it again and the other wells come back.
 
 ![Expanded card for 1998-03-08-air-1.mp3 with Gen, Src, Rate, Ceil, Wall, Flick, Holes, Clip, TP, Drop, Pilot, Enc, and tag rows](/assets/images/canoe/stats.png){: .center-image }
 
 - **Header.** Name, rank, generation (`#2 Gen 0`), score, and a short codec line. `Lavf` on that one. The spectrum under the spectrogram has a mark at 19 kHz for the pilot
 - **GEN.** Which generation, or *re-encode*, or *different recording*
 - **SRC.** What it thinks the audio passed through: `MP3`, `FM`, `DAT`, `FM → AAC`, with the reason (`LAME tag`, `MP3 container`)
-- **RATE.** Codec, sample rate, average bitrate, length
-- **CEIL / WALL.** Where the spectrum dies, and how many dB it falls. A wall means that drop is steep
-- **FLICK.** How much the 15–16 kHz band wanders from frame to frame. High flicker on a re-encode is common
-- **HOLES.** Spectral holes
-- **CLIP.** Flat-top runs, and how many samples
-- **TP.** True peak in dBTP
-- **DROP.** Dropouts and level steps
-- **PILOT.** The 19 kHz stereo pilot, if it's still there
-- **ENC / LAME LP / SRC RATE.** Encoder strings, the lowpass LAME claimed, and the source rate in the header
-- **TITLE / TRK / ENCODED.** Tags. **REC / ACOUST / ART** are the MusicBrainz id, AcoustID, and whether there's cover art
+- **RATE.** Container, sample rate, average bitrate, CBR / ABR / VBR, and length
+- **CEILING.** Highest frequency that still has energy, and how far the level falls across the 500 Hz on either side
+- **WALL.** A hard low-pass. Reported when that edge drops at least 20 dB across 500 Hz. *2nd* means a second drop further down
+- **FLICKER.** How much the 15–16 kHz band wanders, as a standard deviation in dB. It reads 0 when the ceiling is already below 15 kHz
+- **HOLES.** Spectrum bins that are silent while both neighbours have energy
+- **CLIP.** Runs of three or more samples stuck at full scale, and how many samples those runs contain
+- **TRUE PEAK.** Above 0 dBTP the reconstructed wave exceeds digital full scale
+- **BALANCE.** Broadband level difference. Positive means the left channel is louder. Red at 1 dB or more. A dash means mono or silence
+- **DROPOUTS.** Level jumps of more than 18 dB, and gaps below −55 dB after the file had been louder than −32 dB
+- **PILOT.** The 19 kHz FM stereo pilot, when that tone sits at least 6 dB above its neighbours and stays steady
+- **ENCODER.** The encoder named in the tags. Lavf, in red, means FFmpeg rewrapped or re-encoded the file
+- **LAME LOWPASS.** The low-pass the LAME tag claims. That is the tag, not the ceiling measured from the audio
+- **SOURCE RATE.** The rate the LAME tag says the audio was encoded from. *Mismatch* means that rate is not this file's rate
+- **TITLE / ALBUM / TRACK / ENCODED.** Tags
+- **RECORDING.** MusicBrainz recording id. A match is a sibling clue. The audio still decides whether two files are the same recording
+- **ACOUSTID.** Fingerprint id from the tags
+- **COVER ART.** Whether the file has embedded art
 
 Red marks a re-encode, clipped runs, or a true peak over 0 dBTP.
 
@@ -113,24 +123,22 @@ I set the thresholds on synthetic noise, not on a pile of known MiniDiscs. Treat
 
 ### Steps
 
-The chips start from the report. The words next to a chip are that report in one line (*no flat-top runs*, *1 holes*, *20 ms fades at quiet points across the cluster*). A chip you can't use on this file is gray.
+The chips start from the report. The words next to a chip are that report in one line (*no flat-top runs*, *1 holes*, *20 ms fades at quiet points across the cluster*). A chip you can't use on this file is gray. The chain runs in this order. True peak and LUFS are a single gain after the resample.
 
-| Step | Default | Can be enabled | Caption |
-|---|---|---|---|
-| HPF 5 Hz | On | Always | DC and subsonic, cheap headroom |
-| Declip | On if clip runs were found | Always | *N* flat-top runs / no flat-top runs |
-| Repair gaps | On if gaps were found | Always | *N* gaps / no gaps |
-| Stitch best segments | Off | Only if another copy is in the same cluster | 20 ms fades at quiet points across the cluster |
-| Fill spectral holes | On if more than 1 hole per frame | If any holes were found | *N* holes |
-| Notch 19 kHz | On if the pilot was detected, or FM mode with a ceiling above 19 kHz | Pilot present, or FM mode | Pilot detected / FM mode, ceiling still open / no pilot |
-| FM de-emphasis | Off | FM mode only | Off unless the tuner left pre-emphasis on |
-| FM tidy | On in FM mode | FM mode only | Mono below 120 Hz, stereo side LP at 6 kHz |
-| Rebalance | Off | Stereo, and the channels differ by 0.5 dB or more | Attenuate the louder channel |
-| Extend highs | Off | Ceiling below 14.5 kHz | 44.1/48 outputs only, quiet octave copy |
-| True peak −0.5 dBTP | **Always on, locked** | Always on | One gain after resample, no limiter |
-| Common LUFS | Off | Always | Only if it stays under the true-peak ceiling |
-
-Declip rounds off flat tops. It does not rebuild the peak that got chopped. Repair gaps will steal a clean bit from a sibling copy when there is one. Fill spectral holes hides the little birdies a low-bitrate MP3 leaves. FM de-emphasis is 50 µs (Europe) or 75 µs (Americas). Notch 19 kHz takes out the stereo pilot.
+| Step | Default | Can be enabled | Caption | What it does |
+|---|---|---|---|---|
+| HPF 5 Hz | On | Always | DC and subsonic, cheap headroom | A 5 Hz highpass. DC and the rumble under that go away. |
+| Declip | On if clip runs were found | Always | *N* flat-top runs / no flat-top runs | A run of 3 or more samples sitting on full scale is replaced with a cubic between the samples on either side. The chopped peak stays gone. |
+| Repair gaps | On if gaps were found | Always | *N* gaps / no gaps | A sibling copy supplies that span when it has one, with a 20 ms crossfade at the edges. A gap under 8000 samples and no sibling is a straight line between the edges. A longer one fades to very quiet noise. |
+| Stitch best segments | Off | Only if another copy is in the same cluster | 20 ms fades at quiet points across the cluster | Each second, the copy with the least damage supplies the audio. The handoff is a 20 ms crossfade, and it waits for a quiet point unless the other copy is clearly cleaner. |
+| Fill spectral holes | On if more than 1 hole per frame | If any holes were found | *N* holes | A spectrum bin that is empty, while both neighbours are present, gets a tone 12 dB under their geometric mean. That covers the birdies a low-bitrate MP3 leaves. |
+| Notch 19 kHz | On if the pilot was detected, or FM mode with a ceiling above 19 kHz | Pilot present, or FM mode | Pilot detected / FM mode, ceiling still open / no pilot | A narrow notch at 19 kHz, Q of 30. It only runs above 32 kHz. A 32 kHz file has already lost that band. |
+| FM de-emphasis | Off | FM mode only | Off unless the tuner left pre-emphasis on | The FM pre-emphasis curve undone, 50 µs or 75 µs. Highs the transmitter boosted come back down. |
+| FM tidy | On in FM mode | FM mode only | Mono below 120 Hz, stereo side LP at 6 kHz | Bass under 120 Hz is summed to mono. The stereo difference is lowpassed at 6 kHz, twice, so the tuner hash above that is gone and the middle stays. |
+| Rebalance | Off | Stereo, and the channels differ by 0.5 dB or more | Attenuate the louder channel | One gain on the louder channel, from the level of the whole file, so the two sides match. The quieter channel is left alone. |
+| Extend highs | Off | Ceiling below 14.5 kHz | 44.1/48 outputs only, quiet octave copy | After the resample, a copy of the octave below the ceiling is written upward toward 20 kHz, 12 dB down, and only where that band is already empty. Skipped at 32 kHz. The DAT mask would remove it. |
+| True peak −0.5 dBTP | **Always on, locked** | Always on | One gain after resample, no limiter | The render is measured at 4× oversampling, then one gain sets the peak to −0.5 dBTP. There is no limiter. |
+| Common LUFS | Off | Always | Only if it stays under the true-peak ceiling | A second gain toward the LUFS target. The field starts at −23. If that gain would push the true peak over −0.5 dBTP, the true-peak gain wins. |
 
 ### FM
 
@@ -158,31 +166,43 @@ FM mode comes on by itself if any file has the 19 kHz pilot. That turns on **Not
 ![Monitor bar with the spectrogram jog strip: Output, Exclusive, A / 32 / 44.1 / 48, Stop, Match, and a playhead at 00:13:00](/assets/images/canoe/monitor.png){: .center-image }
 
 - **Output** picks the device. **Exclusive** is WASAPI bit-perfect on Windows, and it needs the license. Otherwise **Shared**. **Awake** (license) stops the machine sleeping while you listen
-- **A** is the source. **32**, **44.1**, **48** are the FLACs, once they exist. The chip lights up when the file is there
+- **CANDIDATE** is the source. **32**, **44.1**, **48** are the FLACs, once they exist. The chip lights up when the file is there. A stale render stays clickable, and the hover says why
 - **Match** pulls the source down to the same peak as the render. Otherwise you just pick whichever is louder
 - **Jog strip** is the spectrogram across the whole file, playhead in phosphor. Click or drag to move
 - **Stop**, the clock, and *stopped* or *playing*
 - Saving that spectrogram as a PNG needs the license
 
-### Program
+### Master
 
 WAV or FLAC, in the order you put them. A file only gets cut when it runs past the target. Change the list, the length, or the fade and the plan redraws. Parts play straight from the sources, fades included. You can hear a part before anything is written to disk.
 
 ![Canoe Program with a file list, a 74 minute target, two planned parts, and the monitor jog](/assets/images/canoe/program.png){: .center-image }
 
-- **Add file** and **Clear**. Each row has **Cue**, **Up**, **Down**, and a trash icon. **Cue** reads a cue sheet or a plain `H:MM:SS title` list. Marks are saved next to the file. Trash asks first, and it only takes the row off the list
+- **ADD FILE** and **CLEAR**. Each row has **CUE**, **UP**, **DOWN**, and a trash icon. **CUE** reads a cue sheet or a plain `H:MM:SS title` list. A time past the end of this file continues on the files after it. Marks are saved next to the file. Trash asks first, and it only takes the row off the list
 - Every mark has a play chip (starts there) and its own trash icon, which also asks. The mark under the jog turns green, and the list scrolls to it while you drag. A long title loses its vowels so the row doesn't blow out. "The Future Sound of London" becomes "Th Ftr Snd of Lndn". Ugly, but you can see which one it is
 - **Target:** **60**, **74**, **80**, **120**, **180**, **240** minutes. The number next to the chips is how big that part is at the file's own rate. 74 minutes of that Essential Mix was about 783 MB
 - **Fixed** cuts on the clock and fades across the join. **Adaptive** (license) looks back through a search window for a quiet bit, or a mix point, and cuts there instead. Fade is 1–30 seconds
-- **Parts** shows length, size, why it cut (*cut at the target*, *end*, *quiet, 12s early*), and how many marks landed in it. The numbered chips on the monitor play that part live
+- **Parts** shows length, size, why it cut (*cut at the target*, *end*, *quiet, 12s early*), and how many marks landed in it. The numbered chips on the Master bar play that part live
 - Closing a well on the Process side asks too. Cancel or Escape and nothing happens. None of this deletes the file on disk
-- **REMOTE** talks to a WeMos S2 Mini. **Host** is an IP address or a name (`canoe-ir.local`). **Port** is **9750**. **OPEN** connects. **PING** checks the link. **Deck** picks the profile. **REC**, **PLAY**, **PAUSE**, **STOP**, **MARK ID**, **END ID** send that profile's codes and leave Canoe's monitor alone. The monitor **PLAY** sends the track marks, and only while the link is open. Shut, the status reads *link closed*
-- **Mark** (license) drops a mark at the jog
+- **REMOTE** talks to a WeMos S2 Mini. **Host** is an IP address or a name (`canoe-ir.local`). **Port** is **9750**. **OPEN** connects. **PING** checks the link. **Deck** picks the profile: DTC-A7, MDS-JB930, or TC-K679ES. **REC**, **PLAY**, **PAUSE**, **STOP**, **REW**, **FWD**, **EJECT**, **MARK ID**, **END ID** send that profile's codes and leave Canoe's monitor alone. Shut, the status reads *link closed*
+- **SYNC REC** arms only when the link is open and the profile has a REC code. Unarmed, **SELECTED** and the part chips play the monitor and do not drive the deck. Armed, the next one sends REC, waits 10 seconds, then plays from the start and writes the marks. After that fires, Master stays locked until **UNLOCK** is clicked three times
+- **MARK** (license) drops a mark at the jog
 - If you do want the parts as files, the MCP tool `canoe_program_write` writes `name-01.flac` and a `.tracks` list beside the first source
+
+### DUB
+
+WASAPI shared mode, straight to FLAC. Capture inputs are listed, and so is a loopback of each playback device.
+
+- **Name** becomes the file stem and the FLAC title. The field turns red while **REC** is writing
+- **Device**, and **REFRESH** while nothing is open
+- **Folder** starts in `Music\Canoe DUB`. **FOLDER** picks another
+- **PREVIEW** opens the device and draws **Spectrum** and **Rolling FFT**. Nothing is written
+- **REC** writes the FLAC. Leading silence is left out. 20 seconds of silence after the sound ends the take, and that trailing silence is left out too. A take with no sound is discarded
+- **STOP** ends it early
 
 ### MCP
 
-The app listens at `http://127.0.0.1:47831/mcp` while it's running. Load files, pick a well, monitor, seek, exclusive, render. On Program: add files, reorder them, set the length, drop marks, play a file or a live part, write the FLACs, open the IR link. Same code as the buttons. If something else already has that port (a second Canoe, usually), this copy just runs without the server.
+The app listens at `http://127.0.0.1:47831/mcp` while it's running. Load files, pick a well, monitor, seek, exclusive, render. On Master: add files, reorder them, set the length, drop marks, play a file or a live part, write the FLACs, open the IR link. Same code as the buttons. If something else already has that port (a second Canoe, usually), this copy just runs without the server.
 
 ### License
 
@@ -194,7 +214,7 @@ What the license adds:
 - **32 kHz and 48 kHz** (44.1 stays free)
 - **Exclusive** playback
 - **PNG** of a spectrogram
-- **Adaptive** cuts in Program
+- **Adaptive** cuts in Master
 - **Manual marks** on the jog
 - **Awake** while the monitor is playing
 
