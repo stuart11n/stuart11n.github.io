@@ -49,14 +49,14 @@ You often end up with more than one file of the same show: a mix you downloaded 
 - Optional repair steps, then FLAC at 32, 44.1, or 48 kHz
 - **Master:** target length, track marks, live parts with fades; **Adaptive** (license) can cut on quiet spots or mix points
 - **SYNC REC** (license): record on the deck, 10 s of pre-roll to clear the tape header, then play with IR marks
-- **Capture** (Windows): loopback or line-in to FLAC, spectrum and rolling FFT, trim leading silence, auto-stop after 20 s of quiet
+- **Capture** (license, Windows): loopback or line-in to FLAC, spectrum and rolling FFT, trim leading silence, auto-stop after 20 s of quiet
 - Deck control over IR on Wi-Fi or USB (WeMos S2 blaster; Sony / NEC / RC5 profiles)
 
 **Process** works on a single file: open it, read the spectrum, fix obvious damage, pick a sample rate, and listen in the same window.
 
 **Master** is for laying out audio you will actually dub to tape or disc. Set a target length (74 minutes, two hours, whatever the deck takes), split into parts with fades and track marks, and optionally fire IR at the deck when marks play. **SYNC REC** (license) sends REC, plays ten seconds of pre-roll to clear the tape header, then starts playback with marks.
 
-**Capture** records from a media player or browser loopback into FLAC, which you can then use in Process and Master. Preview shows spectrum only; nothing is written until you hit REC. Windows only.
+**Capture** (license) records from a media player or browser loopback into FLAC, which you can then use in Process and Master. Preview shows spectrum only; nothing is written until you hit REC. Windows only.
 
 Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44.1 kHz export and most browsing features are free; **$15/year** on PayPal unlocks the rest. Use the email you paid with and the key you receive. See [License](#license).
 
@@ -211,7 +211,7 @@ Built-in profiles: **DTC-A7**, **MDS-JB930**, **TC-K679ES**. Add JSON profiles i
 
 ### Capture
 
-Windows only. WASAPI shared mode to FLAC. Lists physical inputs and **Loopback** devices for each playback endpoint.
+License required. Windows only. WASAPI shared mode to FLAC. Lists physical inputs and **Loopback** devices for each playback endpoint.
 
 A live Capture from a streaming service. The frequency response looks good. No cutoff. A good source.
 
@@ -242,6 +242,7 @@ Licensed features:
 - Spectrogram **PNG** export
 - **Adaptive** splitting in Master
 - **SYNC REC** on Master
+- **Capture** (Windows)
 - Manual **marks** on the jog
 - **Awake** during monitor or Capture
 
