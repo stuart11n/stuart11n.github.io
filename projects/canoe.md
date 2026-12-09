@@ -40,7 +40,7 @@ card_desc: "Master DJ sets and live recordings for tape or disc — analyze copi
 card_wide: true
 ---
 
-![Air Essential Mix, March 1998: Gen 1 Lavf re-encode (`1998-03-08-air-1.mp3`, 16.4 kHz wall) beside Gen 0 earliest copy marked Candidate (`Essential Mix - 1998-03-08 - Air.mp3`, 14.9 kHz)](/assets/images/canoe/screenshot.png){: .center-image }
+![Canoe comparing two copies of the same mix, a Gen 1 re-encode next to the Gen 0 earliest copy marked Candidate](/assets/images/canoe/screenshot.png){: .center-image }
 
 You often end up with more than one file of the same show: a mix you downloaded twice, a radio capture, or a tape you ripped again because the first MP3 looked wrong. Canoe aligns copies by sound (not by filename), decides which ones are really the same recording, ranks generations, and renders the best copy to FLAC at 32, 44.1, or 48 kHz. I usually pick 32 kHz when I want long-play DAT.
 
@@ -48,13 +48,13 @@ You often end up with more than one file of the same show: a mix you downloaded 
 - Spectrogram, codec fingerprint, true peak, clips, dropouts, FM pilot
 - Optional repair steps, then FLAC at 32, 44.1, or 48 kHz
 - **Master:** target length, track marks, live parts with fades; **Adaptive** (license) can cut on quiet spots or mix points
-- **SYNC REC** (license): record on the deck, 10 s of rate-matched monitor silence, then play with IR marks
+- **SYNC REC** (license): record on the deck, 10 s of pre-roll to clear the tape header, then play with IR marks
 - **Capture** (Windows): loopback or line-in to FLAC, spectrum and rolling FFT, trim leading silence, auto-stop after 20 s of quiet
 - Deck control over IR on Wi-Fi or USB (WeMos S2 blaster; Sony / NEC / RC5 profiles)
 
 **Process** works on a single file: open it, read the spectrum, fix obvious damage, pick a sample rate, and listen in the same window.
 
-**Master** is for laying out audio you will actually dub to tape or disc. Set a target length (74 minutes, two hours, whatever the deck takes), split into parts with fades and track marks, and optionally fire IR at the deck when marks play. **SYNC REC** (license) sends REC, plays ten seconds of silence on the monitor at the take’s sample rate, then starts playback with marks.
+**Master** is for laying out audio you will actually dub to tape or disc. Set a target length (74 minutes, two hours, whatever the deck takes), split into parts with fades and track marks, and optionally fire IR at the deck when marks play. **SYNC REC** (license) sends REC, plays ten seconds of pre-roll to clear the tape header, then starts playback with marks.
 
 **Capture** records from a media player or browser loopback into FLAC, which you can then use in Process and Master. Preview shows spectrum only; nothing is written until you hit REC. Windows only.
 
@@ -74,8 +74,6 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
 
 ### Analysis
 
-The screenshots here use two filenames for the same BBC Essential Mix with Air (8 March 1998). `Essential Mix - 1998-03-08 - Air.mp3` is the earlier copy (Gen 0, marked **Candidate**). `1998-03-08-air-1.mp3` is a later re-encode with Lavf in the tags, a higher measured ceiling, and clipped samples. Together they show what the Analysis tab is for.
-
 - True peak at 4× oversampling, plus runs of flat-topped clips and gaps where level drops out
 - Spectrogram and average spectrum; **ceiling** is the last frequency with real energy; a steep drop there is a **wall** (encoder low-pass)
 - **19 kHz** FM pilot; one pilot anywhere in the set enables **FM mode**
@@ -87,7 +85,7 @@ The screenshots here use two filenames for the same BBC Essential Mix with Air (
 
 Expand a card to see the full report. The spectrogram is the main view; rows below are measurements. Use the expand chip in the corner to fill the wells area (and enlarge the spectrogram); click again to restore the grid.
 
-![Expanded Analysis card for the poorer copy, `1998-03-08-air-1.mp3`: Gen 1, Lavf encoder in red, 16.4 kHz wall, clips, and the full measurement rows](/assets/images/canoe/stats.png){: .center-image }
+![Expanded card for 1998-03-08-air-1.mp3 with Gen, Src, Rate, Ceil, Wall, Flick, Holes, Clip, TP, Drop, Pilot, Enc, and tag rows](/assets/images/canoe/stats.png){: .center-image }
 
 - **Header:** Name, rank, generation (`#2 Gen 0`), score, short codec line (e.g. `Lavf`). The spectrum under the spectrogram can mark 19 kHz for the pilot.
 - **GEN:** Generation, or *re-encode*, or *different recording*.
@@ -160,7 +158,7 @@ FM mode turns on automatically when any file has the 19 kHz pilot, enabling **No
 
 ### Length, fade, and Create
 
-![Steps: Length preset 120, Fade 10 s, repair chips from the report (HPF, Declip, True peak on), Create rates and PROCESS](/assets/images/canoe/steps.png){: .center-image }
+![Steps panel: Length 2:00:00, Fade 10 s, Create 32 kHz and 44.1 kHz selected and Process](/assets/images/canoe/steps.png){: .center-image }
 
 - **Length** in `H:MM:SS`; presets **120**, **90**, **60** minutes; **Clear** means full file with no fade.
 - **Fade:** last 1–30 seconds (default 10 s) when length is set and the render reaches that point.
@@ -173,7 +171,7 @@ FM mode turns on automatically when any file has the 19 kHz pilot, enabling **No
 
 ### Monitor
 
-![Monitor bar on Process: refresh, Exclusive, A and rendered 32/44.1/48 chips, Stop, Match, spectrogram jog with the playhead at 13:00, VFD clock](/assets/images/canoe/monitor.png){: .center-image }
+![Monitor bar with the spectrogram jog strip: Output, Exclusive, A / 32 / 44.1 / 48, Stop, Match, and a playhead at 00:13:00](/assets/images/canoe/monitor.png){: .center-image }
 
 - **Output** selects the playback device. **Exclusive** is WASAPI bit-perfect on Windows (license required); otherwise **Shared**. **Awake** (license) prevents sleep during playback.
 - **CANDIDATE** is the source file; **32**, **44.1**, **48** are rendered FLACs when they exist. Stale renders stay selectable; hover explains why.
@@ -186,7 +184,7 @@ FM mode turns on automatically when any file has the 19 kHz pilot, enabling **No
 
 Lay out WAV or FLAC files in play order. A file splits only when it crosses the target length. Changing the list, target, or fade rebuilds the plan. Parts can play live from sources (with fades) before anything is written to disk.
 
-![Master: Essential Mix Air 32 kHz FLAC in the list, 74 minute (01:14:00) fixed target, fade 10 s, two parts (cut at target and end)](/assets/images/canoe/master.png){: .center-image }
+![Canoe Program with a file list, a 74 minute target, two planned parts, and the monitor jog](/assets/images/canoe/program.png){: .center-image }
 
 - **ADD FILE** / **CLEAR**; each row has **CUE**, **UP**, **DOWN**, and trash (confirm before remove). **CUE** imports a cue sheet or `H:MM:SS title` list; times past a file continue on later files. Marks save beside the source.
 - Each mark has play and delete (both confirm). The active mark highlights and the list follows the jog unless you scroll manually. Long titles abbreviate vowels so rows stay readable (e.g. “Th Ftr Snd of Lndn”).
@@ -195,7 +193,7 @@ Lay out WAV or FLAC files in play order. A file splits only when it crosses the 
 - **Parts** lists length, size, cut reason (*cut at the target*, *end*, *quiet, 12s early*, …), and mark count. Numbered chips on the Master bar play a part live.
 - Closing a well on Process asks for confirmation; disk files are not deleted.
 - **REMOTE** (collapsible): green dot when linked. **WIFI** (**Host**, **Port** **9750**) or **COM** (**SCAN**, port, **9600** / **115200**). **OPEN**, **PING**, **Deck** profile. Deck keys send IR only. **Log** shows traffic; timestamps reset during **SYNC REC**. See [IR control](#ir-control).
-- **SYNC REC** (license) when REC is available on the profile and the link is open. Unarmed, **SELECTED** and part chips are monitor-only. Armed, the next play sends **REC**, ten seconds of rate-matched silence on the monitor, then audio with marks. Master stays locked until **END ID** → **STOP** on the link completes or you click **STOP** on the Master bar three times.
+- **SYNC REC** (license) when REC is available on the profile and the link is open. Unarmed, **SELECTED** and part chips are monitor-only. Armed, the next play sends **REC**, ten seconds of pre-roll to clear the tape header, then audio with marks. Master stays locked until **END ID** → **STOP** on the link completes or you click **STOP** on the Master bar three times.
 - **MARK** (license) inserts a mark at the jog.
 - MCP `canoe_program_write` writes `name-01.flac`, `name-02.flac`, … plus `.tracks` beside the first source.
 
@@ -215,9 +213,9 @@ Built-in profiles: **DTC-A7**, **MDS-JB930**, **TC-K679ES**. Add JSON profiles i
 
 Windows only. WASAPI shared mode to FLAC. Lists physical inputs and **Loopback** devices for each playback endpoint.
 
-Use **PREVIEW** on a loopback source before recording; spectrum and rolling FFT update live and nothing is written until **REC**.
+A live Capture from a streaming service. The frequency response looks good. No cutoff. A good source.
 
-![Capture PREVIEW: loopback source, AWAKE, flashing 00:00:00 clock, spectrum and rolling FFT panes (name and paths blurred)](/assets/images/canoe/capture.png){: .center-image }
+![Capture recording a stream: spectrum flat out past 16 kHz, rolling FFT underneath, name and paths blurred](/assets/images/canoe/capture.png){: .center-image }
 
 - **Name** becomes the file stem and FLAC title; highlights during **REC**.
 - **Device** and **REFRESH** when no session is open.

@@ -1,9 +1,9 @@
 ---
 layout: post
 title: Simpit Launcher
-subtitle: "START and STOP for the flight pit and the racing pit."
+subtitle: "One START and one STOP for your flight pit and racing pit."
 description: >-
-  One START and one STOP for a sim pit: apps, webhooks, Shelly relays, COM ports, and a few Windows tweaks. Flight and Racing profiles.
+  Single START and STOP control for a sim pit: applications, webhooks, Shelly relays, COM ports, and a few Windows tweaks, with separate Flight and Racing profiles.
 image: /assets/images/simpit-launcher/main.png
 permalink: /projects/simpit-launcher/
 homepage: true
@@ -12,11 +12,11 @@ tags:
   - project
   - software
   - aviasim
-card_desc: "START and STOP for the flight pit and the racing pit."
+card_desc: "Ordered START and STOP for flight and racing sim pits."
 card_wide: true
 ---
 
-A pit has to come up in order, and go away again after. Apps, a webhook, a Shelly, a COM port, a Windows tweak. I had that list in batch files. Flight and Racing each keep their own. START runs it. STOP tears it down. The tray menu and the command line do the same thing. Free.
+A sim pit needs to come up in the right order and shut down cleanly afterward. Mine mixes apps, webhooks, Shelly relays, COM ports, and small Windows tweaks. I used to keep separate lists in batch files for flight and racing. Simpit Launcher runs those sequences on START and tears them down on STOP, from the tray menu or the command line. The app is free.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/simpit-launcher/releases/latest/download/SimpitLauncherSetup.exe">Download for Windows</a>
@@ -28,23 +28,23 @@ A pit has to come up in order, and go away again after. Apps, a webhook, a Shell
 
 ### Features
 
-- Ordered START and STOP lists, per profile
-- A delay on each task, in seconds, so a step can keep going while the list moves on
-- Profiles with their own lists and names (Rename)
-- A live status panel: GPU power limit, CPU plan, firewall, realtime threat scanning
-- Progress and a run log. The full history is on the Log tab
-- Desktop Start and Stop shortcuts for the active profile
-- System tray. Hide on close or minimize. Start, Stop, and Exit from the tray menu
-- Start on login, if you want it
-- Command-line start and stop, for scripts and shortcuts
+- Ordered START and STOP task lists for each profile.
+- A per-task delay in seconds, so a long-running step can continue while the list moves on.
+- Separate profiles with their own lists and names (Rename).
+- A live status panel for GPU power limit, CPU plan, firewall, and realtime threat scanning.
+- Progress display and a run log; full history lives on the Log tab.
+- Desktop Start and Stop shortcuts for the active profile.
+- System tray support: hide on close or minimize, and Start, Stop, and Exit from the tray menu.
+- Optional start on login.
+- Command-line start and stop for scripts and shortcuts.
 
 ### Task types
 
-- **Executable.** Launch an `.exe`, `.bat`, `.cmd`, or a URI (`steam://...`). On stop, kill it, or force-kill it
-- **Webhook.** An HTTP GET for start, another for stop
-- **Shelly.** Turn a Shelly relay on or off, by IP
-- **COM command.** Write the start text and the stop text to a serial port
-- **System.** Firewall, Defender realtime scanning, USB power saving, max CPU and GPU performance
+- **Executable** launches an `.exe`, `.bat`, `.cmd`, or a URI (`steam://...`). On stop, the app can kill the process or force-kill it.
+- **Webhook** sends one HTTP GET on start and another on stop.
+- **Shelly** turns a Shelly relay on or off by IP address.
+- **COM command** writes the configured start and stop text to a serial port.
+- **System** toggles firewall, Defender realtime scanning, USB power saving, and max CPU and GPU performance.
 
 ### Requirements
 

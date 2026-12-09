@@ -1,9 +1,9 @@
 ---
 layout: post
 title: GyroTach
-subtitle: "Phone on the platter. RPM, and a wow and flutter number to be careful with."
+subtitle: "Lay your phone on the platter for RPM and a wow-and-flutter reading you should treat with care."
 description: >-
-  Put the phone face-up on the platter. RPM and wow and flutter from the phone gyro, DIN, JIS, NAB, and 2σ. Read the limits before you trust a small number.
+  Place the phone face-up on the platter to read RPM and wow and flutter from the built-in gyro, with DIN, JIS, NAB, and 2σ reporting. Read the limitations before you put much faith in a small flutter number.
 image: /assets/images/turntable-audio/rpm-card.jpg
 permalink: /projects/gyrotach/
 homepage: true
@@ -12,12 +12,12 @@ tags:
   - project
   - audio
   - software
-card_desc: "Phone on the platter. RPM, and a wow and flutter number to be careful with."
+card_desc: "Phone on the platter for RPM and a wow-and-flutter figure worth interpreting carefully."
 ---
 
-Put the phone face-up on the platter. The gyro reads RPM, and a wow and flutter figure, at 16⅔, 33⅓, 45, and 78. The standards on the flutter number are DIN, JIS, NAB, and 2σ.
+Lay the phone face-up on the platter. The gyroscope reports platter speed in RPM and a wow-and-flutter figure at 16⅔, 33⅓, 45, and 78 RPM settings. The flutter readout can follow DIN, JIS, NAB, or 2σ weighting.
 
-The flutter number is the one to be careful with. Read the limitations before you trust a small one.
+The wow-and-flutter number is the one to treat carefully. Read the limitations below before you trust a low value.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://rpm.s16n.com/" target="_blank" rel="noopener noreferrer">Open GyroTach</a>
@@ -48,7 +48,7 @@ Wow &amp; flutter is a tiny, fast variation in speed. A figure like 0.05% on a g
 
 Use GyroTach to check that a turntable runs at the right speed, to see whether speed is steady, and to compare before and after an adjustment, such as a new belt or a different surface. Treat the wow &amp; flutter result as an **indication**, not a lab measurement. Don't compare it to the figures on a manufacturer's spec sheet, which are measured with a test record and dedicated equipment.
 
-This is true of every app that does this with a phone's MEMS sensors. If an app presents its wow &amp; flutter figures as precise or equivalent to a proper meter and doesn't tell you about these limitations, it is not being honest with you.
+The same caveats apply to any app that derives wow and flutter from a phone's MEMS sensors. If an app presents those figures as lab-grade or equivalent to a dedicated meter and does not explain these limits, it is overselling what the hardware can do.
 
 ### For a measurement you can compare to a spec sheet
 

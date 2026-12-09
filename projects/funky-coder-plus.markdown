@@ -2,9 +2,9 @@
 layout: post
 categories: flightsim knobster encoder
 title: Funky-coder Plus
-subtitle: "Three layers on the box, for VR flight and racing."
+subtitle: "Three hardware layers on the box for VR flight and racing."
 description: >-
-  Funky-coder with three layers on the box. Twin dual encoders and a funky switch, for VR flight and racing.
+  Funky-coder with three switchable layers on the enclosure: twin dual encoders and a funky switch, aimed at VR flight and racing.
 image: /assets/images/fc/fc-plus-front.jpg
 typora-root-url: ./../assets/images
 homepage: true
@@ -12,19 +12,19 @@ homepage_order: 20
 tags:
   - product
   - aviasim
-card_desc: "Three layers on the box, for VR flight and racing."
+card_desc: "Three layers on the box for VR flight and racing."
 ---
 
 
 <a class="btn btn--buy" href="{{ site.shop_url }}" target="_blank" rel="noopener noreferrer">Buy</a>
 
-I fly and drive in VR, same as the [single Funky-coder]({{ '/projects/funky-coder/' | relative_url }}), and I need one thing I can find with my hand. This one has the mode switch on the box. Three layers, and the same knobs change with the layer.
+I fly and drive in VR, same as with the [single Funky-coder]({{ '/projects/funky-coder/' | relative_url }}), and I wanted one compact unit I could find by feel. This version puts the mode switch on the box itself. Three layers remap the same physical knobs and the funky switch, so you get more binds without hunting for extra hardware.
 
-Twin dual encoders, a funky switch, three layers. About 70 × 60 × 32 mm.
+The unit has twin dual encoders and one funky switch (encoder, push, and four-way joystick with push), in a footprint of about 70 × 60 × 32 mm.
 
-It's a normal HID device. The sim sees the buttons, and so do SPAD.neXt and AxisAndOhs.
+It enumerates as a standard HID device. The sim picks up the buttons, and so do SPAD.neXt and AxisAndOhs.
 
-For the overlay that writes the current bind on the knobs, see [s16n HUD]({{ '/projects/hud/' | relative_url }}).
+For an overlay that shows the current bind on the knobs, see [s16n HUD]({{ '/projects/hud/' | relative_url }}).
 
 ![Funky-coder Plus, front view](/assets/images/fc/fc-plus-front.jpg){: .center-image }
 
@@ -37,7 +37,7 @@ For the overlay that writes the current bind on the knobs, see [s16n HUD]({{ '/p
 
 #### Example config
 
-One way to cover a G1000. NAV and COM on the encoders, the funky as the range joystick, and another mode for volume, trim, and view. SPAD.neXt or MobiFlight can do this.
+One way to cover a G1000: NAV and COM on the encoders, the funky switch as the range joystick, and another layer for volume, trim, and view. SPAD.neXt or MobiFlight can drive this kind of mapping.
 
 ##### Encoder 1
 
@@ -62,7 +62,7 @@ One way to cover a G1000. NAV and COM on the encoders, the funky as the range jo
 |   3   | view up/down            | view forward/back/left/right      |      |
 
 
-What I actually fly.
+The mapping below is what I use when I fly.
 
 ##### Encoder 1
 

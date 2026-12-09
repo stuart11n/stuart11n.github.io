@@ -1,10 +1,10 @@
 ---
 layout: post
 title: ToF Stylus Saver
-subtitle: "Watches the tonearm position and switches the turntable off."
+subtitle: "Uses a time-of-flight sensor on the tonearm to cut turntable power."
 permalink: /projects/tof-stylus-saver/
 description: >-
-  A VL53L4CD watches the tonearm and detects its position. When the arm stays close, a Shelly cuts power to the turntable.
+  A VL53L4CD measures tonearm position. When the arm stays close to the sensor, a Shelly relay cuts power to the turntable.
 image: /assets/images/tof-stylus-saver/hero.jpg
 typora-root-url: ./../
 homepage: true
@@ -12,32 +12,32 @@ homepage_order: 111
 tags:
   - project
   - audio
-card_desc: "Watches the tonearm position and switches the turntable off."
+card_desc: "Time-of-flight sensing on the tonearm to switch the turntable off."
 ---
 
 ![The turntable](/assets/images/tof-stylus-saver/hero.jpg){: .center-image }
 
-The [Stylus Saver](/projects/stylus-saver/) guesses the side is over because the motor is still drawing watts, then waits out a timer. This one watches the tonearm. A VL53L4CD sits by the platter, detects the arm's position, and tells a Shelly to cut the mains.
+The [Stylus Saver](/projects/stylus-saver/) infers that a side is finished because the motor is still drawing power and then waits out a timer. This project watches the tonearm directly. A VL53L4CD sits near the platter, detects where the arm is, and tells a Shelly to cut mains when the arm has been parked too close for too long.
 
-Firmware and the wiring notes are in [ToF-Stylus-Saver](https://github.com/stuart11n/ToF-Stylus-Saver).
+Firmware and wiring notes are in the [ToF-Stylus-Saver](https://github.com/stuart11n/ToF-Stylus-Saver) repository.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/ToF-Stylus-Saver" target="_blank" rel="noopener noreferrer">View on GitHub</a>
 </div>
 
-The Shelly is on mains. If you aren't comfortable with that, stop here. The [disclaimer](../disclaimer) is the long version.
+The Shelly switches mains voltage. If you are not comfortable working with line power, stop here. The [disclaimer](../disclaimer) has the full liability wording.
 
 ## How it works
 
-The sensor reports distance. The arm is the thing that gets close. The firmware is deliberately dumb:
+The sensor reports distance in millimeters. The tonearm is the object that moves into range. The firmware logic is intentionally simple:
 
-- **Turning off:** once the reading stays under 40&nbsp;mm for 8 readings in a row, the relay is switched off and the turntable stops.
-- **Turning back on:** once the reading stays over 40&nbsp;mm for 10 readings in a row, the relay is switched back on.
-- **Smoothing:** readings are averaged, and the sensor is read about every 40&nbsp;ms.
+- **Turning off:** when the reading stays under 40&nbsp;mm for 8 consecutive samples, the relay opens and the turntable stops.
+- **Turning back on:** when the reading stays over 40&nbsp;mm for 10 consecutive samples, the relay closes again.
+- **Smoothing:** readings are averaged, and the sensor is polled about every 40&nbsp;ms.
 
-The board's LED lights whenever the reading is under 40&nbsp;mm, with no filtering, so you can see the sensor working.
+The board LED lights whenever the raw reading is under 40&nbsp;mm (without filtering), so you can confirm the sensor is seeing the arm.
 
-After the board joins Wi-Fi it serves a small page at `http://<board-ip>/` where you can see and change the Shelly's IP. That value is saved on the board; the default comes from `SHELLY_HOST` in `secrets.h`.
+After the board joins Wi-Fi, it serves a small configuration page at `http://<board-ip>/` where you can view and change the Shelly’s IP address. That value is stored on the board; the default comes from `SHELLY_HOST` in `secrets.h`.
 
 ![The sensor mounted by the tonearm](/assets/images/tof-stylus-saver/tof-arm.jpg){: .center-image .small-image }
 
@@ -46,9 +46,9 @@ After the board joins Wi-Fi it serves a small page at `http://<board-ip>/` where
 ## Hardware
 
 - A LOLIN (Wemos) S2 Mini
-- A Pololu VL53L4CD. I tried the cheap VL6180X boards and the cover glass crosstalk made them useless this close. The VL53L0X bottoms out around 30&nbsp;mm, which is already too far for an arm a few millimetres off the sensor. The L4CD is specified down to about 1&nbsp;mm. Use that one.
-- A Shelly relay (Gen1 or Gen2) for switching the turntable
-- A small 3D-printed bracket to hold the sensor by the tonearm
+- A Pololu VL53L4CD. I tried inexpensive VL6180X boards first; cover-glass crosstalk made them unusable at this distance. The VL53L0X is limited to roughly 30&nbsp;mm, which is already too far when the arm sits only a few millimetres above the sensor. The L4CD is specified down to about 1&nbsp;mm, which is the part to use here.
+- A Shelly relay (Gen1 or Gen2) to switch the turntable mains
+- A small 3D-printed bracket to mount the sensor beside the tonearm
 
 ![The sensor and wiring, separated from the board](/assets/images/tof-stylus-saver/tof-parts.jpg){: .center-image .small-image }
 
@@ -68,9 +68,9 @@ After the board joins Wi-Fi it serves a small page at `http://<board-ip>/` where
 
 ## Software
 
-The firmware is an Arduino sketch for the S2 Mini. It needs the [Pololu VL53L4CD library](https://github.com/pololu/vl53l4cd-arduino), which you can install from the Arduino Library Manager or with `arduino-cli`.
+The firmware is an Arduino sketch for the S2 Mini. It depends on the [Pololu VL53L4CD library](https://github.com/pololu/vl53l4cd-arduino), installable from the Arduino Library Manager or via `arduino-cli`.
 
-Select the board **LOLIN S2 Mini** (`esp32:esp32:lolin_s2_mini`) with USB CDC on boot enabled, which is the default. Then compile and upload:
+Select the board **LOLIN S2 Mini** (`esp32:esp32:lolin_s2_mini`) with USB CDC on boot enabled (the default). Then compile and upload:
 
 ```bash
 arduino-cli compile -b esp32:esp32:lolin_s2_mini arduino/vl53l0x_pololu
@@ -78,22 +78,22 @@ arduino-cli upload -p COMxx -b esp32:esp32:lolin_s2_mini arduino/vl53l0x_pololu
 arduino-cli monitor -p COMxx -c baudrate=115200
 ```
 
-If Arduino CDC is already running, upload to the app port (auto 1200-baud reset). Otherwise: hold **0**, tap **RST**, release **0**, then upload to the bootloader port.
+If Arduino CDC is already running, upload to the application port (auto 1200-baud reset). Otherwise hold **0**, tap **RST**, release **0**, then upload to the bootloader port.
 
-Copy `secrets.h.example` to `secrets.h` and fill in your 2.4 GHz Wi-Fi details and the Shelly's IP address (`SHELLY_HOST`). You can change the Shelly address later from the board's web page. Keep `secrets.h` out of version control.
+Copy `secrets.h.example` to `secrets.h` and fill in your 2.4 GHz Wi-Fi credentials and the Shelly IP (`SHELLY_HOST`). You can change the Shelly address later from the board’s web page. Keep `secrets.h` out of version control.
 
-If the sensor goes quiet, the sketch clocks out the I2C bus, pulses XSHUT, and brings it back. Shelly HTTP calls give up after 800&nbsp;ms. A dead relay should not freeze the ranging.
+If the sensor stops responding, the sketch times out the I2C bus, pulses XSHUT, and reinitializes it. Shelly HTTP calls abort after 800&nbsp;ms so a dead relay cannot block ranging.
 
 ### Downloads
 
-- [vl53l0x_pololu.ino](/assets/files/tof-stylus-saver/vl53l0x_pololu.ino): the S2 Mini firmware
-- [secrets.h.example](/assets/files/tof-stylus-saver/secrets.h.example): copy this to `secrets.h` and fill in your values
+- [vl53l0x_pololu.ino](/assets/files/tof-stylus-saver/vl53l0x_pololu.ino): S2 Mini firmware
+- [secrets.h.example](/assets/files/tof-stylus-saver/secrets.h.example): copy to `secrets.h` and fill in your values
 
-The same files live in [ToF-Stylus-Saver](https://github.com/stuart11n/ToF-Stylus-Saver) under `arduino/vl53l0x_pololu`.
+The same files are in [ToF-Stylus-Saver](https://github.com/stuart11n/ToF-Stylus-Saver) under `arduino/vl53l0x_pololu`.
 
 ## Calibration
 
-They don't all read the same. Calibrate each board once. Hold something white at exactly 40&nbsp;mm and send `c` on the serial monitor. The offset is stored on the board. `z` clears it. A full flash erase wipes it, so calibrate again after that.
+Individual boards do not all read identical distances. Calibrate each unit once. Hold a white target at exactly 40&nbsp;mm and send `c` on the serial monitor. The offset is stored in flash. Send `z` to clear it. A full flash erase removes the offset, so calibrate again after wiping the chip.
 
 ## Serial commands
 
@@ -105,14 +105,14 @@ They don't all read the same. Calibrate each board once. Hold something white at
 
 ## Shelly script: run-time and alerts
 
-The Shelly script from the other page can live on the same relay. It counts hours and sends the Pushover notes. It never looks at the sensor. Once a second it reads watts, and anything over the threshold counts as running.
+The Shelly script from the [Stylus Saver](/projects/stylus-saver/) page can run on the same relay. It accumulates run-time hours and sends Pushover alerts. It does not read the ToF sensor; once per second it checks watts, and anything above the threshold counts as running.
 
 ### Setup
 
-1. Create a free [Pushover](https://pushover.net) account and an application. Copy your **user key** and the application's **API token**.
+1. Create a free [Pushover](https://pushover.net) account and application. Copy your **user key** and the application’s **API token**.
 2. In the Shelly UI, add two virtual **Number** components with IDs **200** and **201**. The script stores total run-time in 200 and current power in 201.
-3. Paste the script into the Shelly's script editor, replace the placeholders in `CONFIG` with your own keys, and set `device_name` to your turntable's name.
-4. Save and start the script.
+3. Paste the script into the Shelly script editor, replace the placeholders in `CONFIG` with your keys, and set `device_name` to your turntable’s name.
+4. Save the script and enable “run at startup.”
 
 ### Settings
 
@@ -120,24 +120,24 @@ The Shelly script from the other page can live on the same relay. It counts hour
 |---------|---------|--------------|
 | `user_key` | placeholder | Your Pushover user key |
 | `api_token` | placeholder | Your Pushover application token |
-| `device_name` | `SL-1500` | The name used in the alerts |
-| `title` | `Power Monitor` | The Pushover message title |
-| `power_threshold` | `1` | Watts. Above this, the turntable counts as running |
-| `notificationDelay` | `60 * 25` | Seconds of continuous running before the "running too long" warning (25 minutes) |
+| `device_name` | `SL-1500` | Name shown in alerts |
+| `title` | `Power Monitor` | Pushover message title |
+| `power_threshold` | `1` | Watts; above this value the turntable counts as running |
+| `notificationDelay` | `60 * 25` | Seconds of continuous running before the “running too long” warning (25 minutes) |
 | `powerOffDelay` | `60 * 30` | Seconds of continuous running before the Shelly switches the turntable off (30 minutes) |
-| `intervalHours` | `10` | Send a notification each time the total run-time passes another multiple of this many hours |
-| `switch_id` | `0` | The Shelly switch whose power is measured and that gets turned off |
-| `dipSeconds` | `5` | Seconds below the threshold before the run counts as stopped. Short dips, such as the tonearm lifting, are ignored |
-| `saveRetrySeconds` | `60` | Seconds to wait before retrying a failed save of the total |
+| `intervalHours` | `10` | Send a notification each time total run-time crosses another multiple of this many hours |
+| `switch_id` | `0` | Shelly switch whose power is measured and which is turned off |
+| `dipSeconds` | `5` | Seconds below the threshold before a run counts as stopped (ignores brief dips, such as lifting the tonearm) |
+| `saveRetrySeconds` | `60` | Wait time before retrying a failed save of the total |
 
 ### What you'll get
 
-- **On startup:** a message with the device name and the total run-time so far. If the total can't be read, you get one alert and the script retries every 30 seconds.
-- **Each time the total passes a multiple of `intervalHours`:** a message with the total run-time. This is checked when run-time is saved, so the message can arrive up to an hour late.
+- **On startup:** a message with the device name and total run-time so far. If the total cannot be read, you receive one alert and the script retries every 30 seconds.
+- **Each time the total crosses a multiple of `intervalHours`:** a message with the updated total. This is evaluated when run-time is saved, so the notification may arrive up to an hour late.
 - **After `notificationDelay`:** a warning that the device has been running too long.
-- **After `powerOffDelay`:** the Shelly switches the turntable off and sends a "powered off" message.
+- **After `powerOffDelay`:** the Shelly switches the turntable off and sends a “powered off” message.
 
-Run-time is saved to Number 200 once an hour of running and when the turntable stops. A failed save is kept in memory and retried after a minute, so run-time isn't lost to a brief network fault. The total carries over from the last saved value, so it survives restarts.
+Run-time is written to Number 200 after each hour of running and when the turntable stops. A failed save stays buffered in memory and retries after a minute so a brief network glitch does not lose hours. The total resumes from the last saved value across restarts.
 
 ### Script
 
@@ -331,6 +331,6 @@ Timer.set(1000, true, function () {
 
 ### Using it with the sensor
 
-Both of these drive switch 0. They will fight.
+Both the ToF firmware and this script control switch 0, so they will conflict if you enable both.
 
-The timer cuts power after 30 minutes of continuous running. The sensor turns power back on as soon as the arm is away from it for a moment, which undoes the timer the second you haven't lifted the arm. I run the sensor on its own and just read the hours on the Shelly dashboard.
+The timer-based script cuts power after 30 minutes of continuous running. The sensor turns power back on as soon as the arm moves away for a moment, which can undo the timer cut-off if the arm is still near the platter. I run the sensor firmware alone and only read accumulated hours on the Shelly dashboard when I want them.

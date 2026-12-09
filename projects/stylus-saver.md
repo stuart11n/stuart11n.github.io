@@ -1,8 +1,8 @@
 ---
 title: Stylus Saver & Run-time Tracker
-subtitle: "Cuts power on a manual turntable when a side runs too long, and counts the hours."
+subtitle: "Cuts power when a manual turntable side runs too long, and tracks stylus hours."
 description: >-
-  A Shelly 1PM on a manual turntable. It texts you when a side has been spinning too long, cuts the power if you don't answer, and counts stylus hours.
+  A Shelly 1PM on a manual turntable sends a Pushover alert when a side has been spinning too long, cuts mains if you do not respond, and accumulates stylus run-time.
 image: /assets/images/image.webp
 typora-root-url: ./../
 homepage: true
@@ -10,35 +10,35 @@ homepage_order: 110
 tags:
   - project
   - audio
-card_desc: "Cuts power on a manual turntable when a side runs too long, and counts the hours."
+card_desc: "Alerts and power-off when a side runs too long, with stylus hour tracking."
 ---
 
 
-The PS-4750 is fully manual. No auto-return, no shutoff. I walk off, the side ends, the stylus sits in the runout until I remember. This puts a Shelly 1PM in the mains lead. After 25 minutes it pings me on Pushover. After 30 it kills the power. It also adds up the hours so I know when the stylus is done.
+My PS-4750 is fully manual: no auto-return and no shutoff. If I walk away when a side ends, the stylus can sit in the runout groove until I remember. This project puts a Shelly 1PM in the mains lead. After 25 minutes it sends a Pushover notification. After 30 minutes it turns the power off. It also totals the hours so I know when the stylus is due for replacement.
 
 ![2B93BCF6-8AA7-4CA4-9143-E5960DCA23D4](/assets/images/2B93BCF6-8AA7-4CA4-9143-E5960DCA23D4.webp)
 
 ![The VMN40xML cartridge on the tonearm](/assets/images/stylus-saver/cartridge.jpg){: .center-image .small-image }
 
-Parts are a [Shelly 1PM](https://us.shelly.com/products/shelly-1pm-mini-gen3), a script that runs on the Shelly, and a free [Pushover](https://pushover.net/) account. Shelly setup is the phone app and a browser. Pushover is an account and an API token. I'm not walking through either of those.
+You need a [Shelly 1PM](https://us.shelly.com/products/shelly-1pm-mini-gen3), the Shelly script below, and a free [Pushover](https://pushover.net/) account. Shelly configuration is done through the phone app and a browser; Pushover needs an account and an API token. I am not walking through either product setup here.
 
 Before proceeding, please note that working with mains power can be hazardous. Read the full liability waiver [here](../disclaimer)
 
 ## How it works
 
-The Shelly sits between the turntable and the wall. It watches watts. Above the threshold, the deck is running, and a counter ticks. Hit the first limit, send the warning. Hit the second, send another note and turn the switch off.
+The Shelly sits between the turntable and the wall outlet. It watches power draw in watts. Above the threshold, the deck counts as running and a counter increments. When the first time limit is reached, it sends a warning notification. When the second limit is reached, it sends another note and turns the switch off.
 
 ![img](/assets/images/Mini_Plus1PM_3_72a2256e-d6ca-4e69-8bfa-05f0df0b6ce9.jpeg){: .center-image .small-image }
 
 
 
-Hours show up on the Shelly dashboard. That's the number I look at before buying another stylus.
+Accumulated hours appear on the Shelly dashboard. That is the number I check before ordering a new stylus.
 
 ![image-20260609142301637](/assets/images/image-20260609142301637.png){: .center-image .small-image}
 
 
 
-When the stylus is actually replaced, delete that virtual device and make it again. That's the reset. There's no button for it.
+When you replace the stylus, delete the virtual device and create it again. That is the reset; there is no dedicated button for it.
 
 ## Wiring
 
@@ -50,9 +50,9 @@ Based on this article in the [Shelly KB](https://kb.shelly.cloud/knowledge-base/
 
 ## Switch
 
-The switch is optional. Once the Shelly has cut the mains, something has to turn it back on. The app does that. Or a switch. **The switch is at line voltage.** Put it in the same box as the 1PM. Don't run a long lead to a pretty toggle on the plinth.
+The physical switch is optional. After the Shelly has cut mains, something must turn power back on. The Shelly app can do that, or you can use a switch. **The switch is at line voltage.** Keep it in the same enclosure as the 1PM. Do not run a long lead to a decorative toggle on the plinth.
 
-I have a momentary switch which works as a simple toggle. It must be configured as follows:
+I use a momentary switch wired to behave like a simple toggle. Configure it in the Shelly UI as follows:
 
 ![image-20260529135912405](/assets/images/image-20260529135912405.png){: .center-image .small-image }
 
@@ -60,7 +60,7 @@ I have a momentary switch which works as a simple toggle. It must be configured 
 
 ## Virtual Device
 
-To display the runtime in the dashboard you need to add a Virtual Device, add that in the Shelly UI.
+To show run-time on the dashboard, add a Virtual Device in the Shelly UI.
 
 ![image-20260609142502650](/assets/images/image-20260609142502650.png){: .center-image .small-image }
 
@@ -74,9 +74,9 @@ To display the runtime in the dashboard you need to add a Virtual Device, add th
 
 ## Script
 
-Add your Pushover credentials from your (free) Pushover account, adjust the notification and power-off delays, watts and messages to suit and add to the Shelly PM!
+Add your Pushover credentials from your (free) Pushover account, adjust the notification and power-off delays, watt threshold, and messages to match your setup, then paste the script into the Shelly PM.
 
-The PS-4750 draws about 5 W while it's spinning. The 100 V step-down in front of it idles at 1.5 W, so a threshold of 0 W would never see "stopped". I used 3 W. 
+The PS-4750 draws about 5 W while spinning. The 100 V step-down transformer in front of it idles at about 1.5 W, so a threshold of 0 W would never register “stopped.” I use 3 W. 
 
 ```
 let CONFIG = {
@@ -158,7 +158,7 @@ function sendPushoverNotification(message) {
 }
 ```
 
-Set it to run at startup:
+Set the script to run at startup:
 
 ![image-20260529135632756](/assets/images/image-20260529135632756.png){: .center-image .small-image }
 
@@ -166,7 +166,6 @@ Set it to run at startup:
 
 ## Box
 
-I printed a simple box for mine:
+I printed a simple enclosure for mine:
 
 ![image-20260529173840529](/assets/images/image-20260529173840529.jpg){: .center-image .small-image }
-
