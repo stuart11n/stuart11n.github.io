@@ -40,7 +40,7 @@ card_desc: "A Swiss Army knife for mastering DJ sets and concerts to tape or dis
 card_wide: true
 ---
 
-![Canoe comparing two copies of the same mix, a Gen 1 re-encode next to the Gen 0 earliest copy marked Candidate](/assets/images/canoe/screenshot.png){: .center-image }
+![Air Essential Mix, March 1998: Gen 1 Lavf re-encode (`1998-03-08-air-1.mp3`, 16.4 kHz wall) beside Gen 0 earliest copy marked Candidate (`Essential Mix - 1998-03-08 - Air.mp3`, 14.9 kHz)](/assets/images/canoe/screenshot.png){: .center-image }
 
 You've got a few files of the same thing. A radio show, a mix, a tape you digitized twice because the first encode looked suspicious. Canoe lines them up by the sound, not the filenames, and tells you which ones are actually the same recording and which copy came first. Then it writes a FLAC of the one worth keeping, at 32, 44.1, or 48 kHz. 32 kHz is long-play DAT, which is what I usually want at the end.
 
@@ -74,6 +74,8 @@ Nothing is uploaded. Windows, and macOS on Apple Silicon. The 44.1 kHz render an
 
 ### Analysis
 
+The screenshots on this page use two filenames for the same BBC Essential Mix with Air (8 March 1998). `Essential Mix - 1998-03-08 - Air.mp3` is the earlier copy Canoe ranks as Gen 0 and Candidate. `1998-03-08-air-1.mp3` is a later re-encode: Lavf in the tags, a higher measured ceiling, and clipped samples. That pair is a clear read on the Analysis tab without hunting for kinder examples.
+
 - True peak at 4× oversampling, plus runs of flat-topped clips and gaps where the level falls out
 - Spectrogram and average spectrum. The **ceiling** is the last real energy. A steep drop there is a **wall**, the encoder's lowpass
 - **19 kHz** FM pilot. One pilot anywhere in the pile turns **FM mode** on
@@ -85,7 +87,7 @@ Nothing is uploaded. Windows, and macOS on Apple Silicon. The 44.1 kHz render an
 
 Open a card for the rest of the report. The spectrogram is the picture. The rows underneath are the measurements. A loaded well has an expand chip in the corner. It fills the wells area with that well, and the spectrogram grows. Click it again and the other wells come back.
 
-![Expanded card for 1998-03-08-air-1.mp3 with Gen, Src, Rate, Ceil, Wall, Flick, Holes, Clip, TP, Drop, Pilot, Enc, and tag rows](/assets/images/canoe/stats.png){: .center-image }
+![Expanded Analysis card for the poorer copy, `1998-03-08-air-1.mp3`: Gen 1, Lavf encoder in red, 16.4 kHz wall, clips, and the full measurement rows](/assets/images/canoe/stats.png){: .center-image }
 
 - **Header.** Name, rank, generation (`#2 Gen 0`), score, and a short codec line. `Lavf` on that one. The spectrum under the spectrogram has a mark at 19 kHz for the pilot
 - **GEN.** Which generation, or *re-encode*, or *different recording*
@@ -158,7 +160,7 @@ FM mode comes on by itself if any file has the 19 kHz pilot. That turns on **Not
 
 ### Length, fade, and Create
 
-![Steps panel: Length 2:00:00, Fade 10 s, Create 32 kHz and 44.1 kHz selected and Process](/assets/images/canoe/steps.png){: .center-image }
+![Steps: Length preset 120, Fade 10 s, repair chips from the report (HPF, Declip, True peak on), Create rates and PROCESS](/assets/images/canoe/steps.png){: .center-image }
 
 - **Length** is `H:MM:SS`. Presets are **120**, **90**, and **60** minutes. **Clear** means the whole file, and no fade
 - **Fade** is the last 1–30 seconds, 10 s unless you move it. Only if you set a length and the render actually gets there
@@ -171,7 +173,7 @@ FM mode comes on by itself if any file has the 19 kHz pilot. That turns on **Not
 
 ### Monitor
 
-![Monitor bar with the spectrogram jog strip: Output, Exclusive, A / 32 / 44.1 / 48, Stop, Match, and a playhead at 00:13:00](/assets/images/canoe/monitor.png){: .center-image }
+![Monitor bar on Process: refresh, Exclusive, A and rendered 32/44.1/48 chips, Stop, Match, spectrogram jog with the playhead at 13:00, VFD clock](/assets/images/canoe/monitor.png){: .center-image }
 
 - **Output** picks the device. **Exclusive** is WASAPI bit-perfect on Windows, and it needs the license. Otherwise **Shared**. **Awake** (license) stops the machine sleeping while you listen
 - **CANDIDATE** is the source. **32**, **44.1**, **48** are the FLACs, once they exist. The chip lights up when the file is there. A stale render stays clickable, and the hover says why
@@ -184,7 +186,7 @@ FM mode comes on by itself if any file has the 19 kHz pilot. That turns on **Not
 
 This is where the audio is actually recorded to disc or tape. WAV or FLAC, in the order you put them. A file only gets cut when it runs past the target. Change the list, the length, or the fade and the plan redraws. Parts play straight from the sources, fades included. You can hear a part before anything is written to disk.
 
-![Canoe Program with a file list, a 74 minute target, two planned parts, and the monitor jog](/assets/images/canoe/program.png){: .center-image }
+![Master: Essential Mix Air 32 kHz FLAC in the list, 74 minute (01:14:00) fixed target, fade 10 s, two parts (cut at target and end)](/assets/images/canoe/master.png){: .center-image }
 
 - **ADD FILE** and **CLEAR**. Each row has **CUE**, **UP**, **DOWN**, and a trash icon. **CUE** reads a cue sheet or a plain `H:MM:SS title` list. A time past the end of this file continues on the files after it. Marks are saved next to the file. Trash asks first, and it only takes the row off the list
 - Every mark has a play chip (starts there) and its own trash icon, which also asks. The mark under the jog turns green, and the list scrolls to it while you drag unless you scroll the list yourself. Play a mark or drag the jog and follow picks up again. A long title loses its vowels so the row doesn't blow out. "The Future Sound of London" becomes "Th Ftr Snd of Lndn". Ugly, but you can see which one it is
@@ -213,9 +215,9 @@ Built-in deck profiles: **DTC-A7**, **MDS-JB930**, **TC-K679ES**. You can drop m
 
 Windows only. WASAPI shared mode, straight to FLAC. Physical capture inputs are listed, and so is a **Loopback** entry for each playback device (browser, player, or any app on that output).
 
-A live Capture from a streaming service. The frequency response looks good. No cutoff. A good source.
+Preview on a loopback source before REC. Spectrum and rolling FFT run live; nothing is written until REC.
 
-![Capture recording a stream: spectrum flat out past 16 kHz, rolling FFT underneath, name and paths blurred](/assets/images/canoe/capture.png){: .center-image }
+![Capture PREVIEW: loopback source, AWAKE, flashing 00:00:00 clock, spectrum and rolling FFT panes (name and paths blurred)](/assets/images/canoe/capture.png){: .center-image }
 
 - **Name** becomes the file stem and the FLAC title. The field turns phosphor while **REC** is writing
 - **Device**, and **REFRESH** while nothing is open
