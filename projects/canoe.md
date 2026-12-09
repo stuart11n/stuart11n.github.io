@@ -58,7 +58,7 @@ You often end up with more than one file of the same show: a mix you downloaded 
 
 **Capture** records from a media player or browser loopback into FLAC, which you can then use in Process and Master. Preview shows spectrum only; nothing is written until you hit REC. Windows only.
 
-Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44.1 kHz export and most browsing features are free; **$25/year** on PayPal unlocks the rest. Use the email you paid with and the key you receive. See [License](#license).
+Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44.1 kHz export and most browsing features are free; **$15/year** on PayPal unlocks the rest. Use the email you paid with and the key you receive. See [License](#license).
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/canoe-latest/canoe.exe">Download for Windows</a>
@@ -232,7 +232,7 @@ While running, the app serves `http://127.0.0.1:47831/mcp`: load wells, select, 
 
 ### License
 
-Most day-to-day use is free. **$25/year** via PayPal. Enter the paying email and key once; signature is verified locally until expiry. No account.
+Most day-to-day use is free. **$15/year** via PayPal. Enter the paying email and key once; signature is verified locally until expiry. No account.
 
 Licensed features:
 
