@@ -192,22 +192,16 @@ Lay out WAV or FLAC files in play order. A file splits only when it crosses the 
 - **Fixed** cuts on the clock with fades across joins. **Adaptive** (license) searches backward for quiet spots or mix points inside a window. Fade 1–30 s.
 - **Parts** lists length, size, cut reason (*cut at the target*, *end*, *quiet, 12s early*, …), and mark count. Numbered chips on the Master bar play a part live.
 - Closing a well on Process asks for confirmation; disk files are not deleted.
-- **REMOTE** (collapsible): green dot when linked. **WIFI** (**Host**, **Port** **9750**) or **COM** (**SCAN**, port, **9600** / **115200**). **OPEN**, **PING**, **Deck** profile. Deck keys send IR only. **Log** shows traffic; timestamps reset during **SYNC REC**. See [IR control](#ir-control).
+- **REMOTE** (collapsible): green dot when linked. **WIFI** (**Host**, **Port** **9750**) or **COM** (**SCAN**, port, **9600** / **115200**). **OPEN**, **PING**, **Deck** profile. Deck keys send IR only. **Log** shows traffic; timestamps reset during **SYNC REC**. Hardware and wiring: [Canoe IR blaster]({{ '/projects/canoe/ir/' | relative_url }}).
 - **SYNC REC** (license) when REC is available on the profile and the link is open. Unarmed, **SELECTED** and part chips are monitor-only. Armed, the next play sends **REC**, ten seconds of pre-roll to clear the tape header, then audio with marks. Master stays locked until **END ID** → **STOP** on the link completes or you click **STOP** on the Master bar three times.
 - **MARK** (license) inserts a mark at the jog.
 - MCP `canoe_program_write` writes `name-01.flac`, `name-02.flac`, … plus `.tracks` beside the first source.
 
-### IR control
+### IR blaster
 
-Master can drive tape or MiniDisc decks over infrared using the same protocol on **Wi-Fi** or **USB CDC** to a **LOLIN S2 Mini** (WeMos ESP32-S2).
+Master drives tape or MiniDisc decks over infrared through a **canoe-ir** board (LOLIN S2 Mini). Open **REMOTE** with **WIFI** or **COM**; **PING** should return **PONG**. Built-in deck profiles include **DTC-A7**, **MDS-JB930**, and **TC-K679ES**.
 
-Flash the **`dat-ir-s2`** sketch from the Canoe repo (board: **LOLIN S2 Mini**). For Wi-Fi, set SSID/password in `wifi_secrets.h` or `wifi_config.h`. TCP port **9750**; mDNS **`canoe-ir.local`** (serial log prints DHCP IP if needed). USB connection disables Wi-Fi on the sketch. **COM** on REMOTE uses CDC at **115200** (baud ignored on S2).
-
-Hardware: **940 nm IR LED** on **GPIO 16** via NPN (**1 kΩ** base, **5 V** through **100–150 Ω** to LED anode, cathode to collector, emitter grounded). Point at the deck sensor. Firmware uses IRremoteESP8266 (**SIRC**, **NEC**, **RC5**).
-
-On Master, open **REMOTE** with **WIFI** or **COM**. **PING** should return **PONG**. Keepalives and reconnect on failure. Manual keys send single bursts. During part playback with the link open, marks and part boundaries fire timed IR from the profile (optional delay after **END ID** before **STOP**). Up to four Canoe instances on Wi-Fi; bursts queue on the blaster.
-
-Built-in profiles: **DTC-A7**, **MDS-JB930**, **TC-K679ES**. Add JSON profiles in a `devices` folder next to the app.
+Full build notes (1 W IR module or discrete LED, TSOP receiver, firmware, and protocol): **[Canoe IR blaster]({{ '/projects/canoe/ir/' | relative_url }})**.
 
 ### Capture
 
