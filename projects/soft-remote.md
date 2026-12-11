@@ -14,7 +14,6 @@ tags:
   - software
 keywords:
   - Soft Remote
-  - dtc-remote
   - IR remote
   - infrared
   - SIRC
@@ -39,7 +38,7 @@ card_wide: true
 
 ![All five Soft Remote layouts side by side: RM-D70, RM-D33M, RM-J701, RM-D715, and RC-P5030](/assets/images/soft-remote/hero.png){: .center-image }
 
-Vintage audio decks almost never show up with their original remotes, and when they do, the replacement costs half as much as the deck. Soft Remote is a small Go web service (`dtc-remote`) that serves full-screen, phone-sized recreations of the original remotes as a PWA and fires real infrared commands through [`canoe-ir`](/projects/canoe/) Wi-Fi blasters on the shelf.
+Vintage audio decks almost never show up with their original remotes, and when they do, the replacement costs half as much as the deck. Soft Remote is a small Go web service that serves full-screen, phone-sized recreations of the original remotes as a PWA and fires real infrared commands through [`canoe-ir`](/projects/canoe/) Wi-Fi blasters on the shelf.
 
 Swipe left or right between decks, or tap a pill in the top bar. Holding a button repeats the command just like a physical remote, and an IR LED indicator in the status bar flashes on each transmit.
 
@@ -79,7 +78,7 @@ Kenwood CD player remote with play mode, 20-track keypad, peak search, A-B repea
 
 ### How it works
 
-1. **Web UI.** A single Go binary embeds the HTML, CSS, SVG logos, PWA manifest, and device JSON profiles. Add it to a phone home screen for a full-screen remote with no browser chrome.
+1. **Web UI.** A single Go program embeds the HTML, CSS, SVG logos, PWA manifest, and device JSON profiles. Add it to a phone home screen for a full-screen remote with no browser chrome.
 2. **Profiles.** Each button posts `{ "remote": "…", "key": "…" }` to `/api/send`. The server looks up the key in the embedded profile and formats a `canoe-ir` line command (`IR <protocol> <carrier_hz> <repeats> <frame_ms> <address> <command>`).
 3. **Blasting.** The server opens a short TCP connection on port **9750** to one or more configured `canoe-ir` Wi-Fi blasters and reports back per-host status.
 4. **Deployment.** Runs on Linux as a user systemd socket-activated service, multiplexing HTTP and HTTPS on the same port.
