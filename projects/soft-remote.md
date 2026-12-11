@@ -43,10 +43,6 @@ Vintage audio decks almost never show up with their original remotes, and when t
 
 Swipe left or right between decks, or tap a pill in the top bar. Holding a button repeats the command just like a physical remote, and an IR LED indicator in the status bar flashes on each transmit.
 
-<div class="cta-row">
-  <a class="btn btn--primary" href="https://github.com/stuart11n/dtc-remote" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-</div>
-
 ### Defined remotes
 
 Each remote is modeled from the original faceplate layout and backed by an embedded JSON profile with protocol, carrier frequency, address, command, repeat count, and frame timing.
