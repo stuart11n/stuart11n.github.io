@@ -1,0 +1,89 @@
+---
+layout: post
+title: Soft Remote
+subtitle: "Full-screen web remotes for vintage Sony and Kenwood decks, blasting IR over Wi-Fi."
+description: >-
+  Full-screen mobile web remotes for vintage Sony DAT, MiniDisc, cassette, and CD decks plus a Kenwood CD player, sending IR through canoe-ir Wi-Fi blasters.
+image: /assets/images/soft-remote/hero.png
+permalink: /projects/soft-remote/
+homepage: true
+homepage_order: 29
+tags:
+  - project
+  - audio
+  - software
+keywords:
+  - Soft Remote
+  - dtc-remote
+  - IR remote
+  - infrared
+  - SIRC
+  - Sony RM-D70
+  - DTC-A7
+  - RM-D33M
+  - MDS-JB930
+  - RM-J701
+  - TC-K679ES
+  - RM-D715
+  - CDP-C77ES
+  - Kenwood RC-P5030
+  - DP-5030
+  - DAT
+  - MiniDisc
+  - cassette
+  - CD player
+  - PWA
+card_desc: "Full-screen web remotes for vintage Sony and Kenwood decks, blasting IR over Wi-Fi."
+card_wide: true
+---
+
+![All five Soft Remote layouts side by side: RM-D70, RM-D33M, RM-J701, RM-D715, and RC-P5030](/assets/images/soft-remote/hero.png){: .center-image }
+
+Vintage audio decks almost never show up with their original remotes, and when they do, the replacement costs half as much as the deck. Soft Remote is a small Go web service (`dtc-remote`) that serves full-screen, phone-sized recreations of the original remotes as a PWA and fires real infrared commands through [`canoe-ir`](/projects/canoe/) Wi-Fi blasters on the shelf.
+
+Swipe left or right between decks, or tap a pill in the top bar. Holding a button repeats the command just like a physical remote, and an IR LED indicator in the status bar flashes on each transmit.
+
+<div class="cta-row">
+  <a class="btn btn--primary" href="https://github.com/stuart11n/dtc-remote" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+</div>
+
+### Defined remotes
+
+Each remote is modeled from the original faceplate layout and backed by an embedded JSON profile with protocol, carrier frequency, address, command, repeat count, and frame timing.
+
+#### Sony RM-D70 — DTC-A7 DAT deck
+
+Full 5×12 layout for the Sony DTC-A7, including START / SKIP / END ID write and erase, RMS programming, counter and date controls, brushed metal transport plate, and CD synchro keys.
+
+![Sony RM-D70 web remote for the DTC-A7 DAT deck](/assets/images/soft-remote/rm-d70.png){: .center-image style="max-width: 340px;" }
+
+#### Sony RM-D33M — MDS-JB930 MiniDisc deck
+
+Complete MiniDisc remote with the 25-key alphanumeric grid for titling discs, edit/menu controls, time-machine record (`T.REC`), music sync, fader, and line-out level.
+
+![Sony RM-D33M web remote for the MDS-JB930 MiniDisc deck](/assets/images/soft-remote/rm-d33m.png){: .center-image style="max-width: 340px;" }
+
+#### Sony RM-J701 — TC-K679ES cassette deck
+
+Compact cassette remote with counter reset/memory, monitor, brushed metal transport block, and CD synchro controls.
+
+![Sony RM-J701 web remote for the TC-K679ES cassette deck](/assets/images/soft-remote/rm-j701.png){: .center-image style="max-width: 340px;" }
+
+#### Sony RM-D715 — CDP-C77ES CD changer
+
+5-disc changer remote with direct disc selection, 20-track keypad and letter labels for disc memo input, DSP select/flat, fader, and line-out level.
+
+![Sony RM-D715 web remote for the CDP-C77ES CD changer](/assets/images/soft-remote/rm-d715.png){: .center-image style="max-width: 340px;" }
+
+#### Kenwood RC-P5030 — DP-5030 CD player
+
+Kenwood CD player remote with play mode, 20-track keypad, peak search, A-B repeat, dimmer, time display, and output level.
+
+![Kenwood RC-P5030 web remote for the DP-5030 CD player](/assets/images/soft-remote/rc-p5030.png){: .center-image style="max-width: 340px;" }
+
+### How it works
+
+1. **Web UI.** A single Go binary embeds the HTML, CSS, SVG logos, PWA manifest, and device JSON profiles. Add it to a phone home screen for a full-screen remote with no browser chrome.
+2. **Profiles.** Each button posts `{ "remote": "…", "key": "…" }` to `/api/send`. The server looks up the key in the embedded profile and formats a `canoe-ir` line command (`IR <protocol> <carrier_hz> <repeats> <frame_ms> <address> <command>`).
+3. **Blasting.** The server opens a short TCP connection on port **9750** to one or more configured `canoe-ir` Wi-Fi blasters and reports back per-host status.
+4. **Deployment.** Runs on Linux as a user systemd socket-activated service, multiplexing HTTP and HTTPS on the same port.
