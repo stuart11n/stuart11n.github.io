@@ -94,11 +94,16 @@ Decoded frames are reported to the host as `RX <protocol> <address> <command>` (
 
 **GPIO 15** drives a blue LED (active high): blinks while joining Wi-Fi, then flashes on each IR command.
 
+### Warning LED
+
+**GPIO 13** drives a warning LED (active high). Wire GPIO 13 through **220–470 Ω** to the LED anode, and the cathode to **GND**. The LED flashes at 2 Hz while Canoe is inside the 10 second mark warning, and turns off when that warning ends.
+
 ### Using it from Canoe
 
 - **REMOTE** on Master: **WIFI** or **COM**, pick a **Deck** profile (**DTC-A7**, **MDS-JB930**, **TC-K679ES**, …).
 - Manual deck keys on the card send one burst each and do not disturb monitor playback.
 - During part playback or **SYNC REC**, marks and part boundaries fire timed IR from the profile JSON.
+- While the next timed IR command is inside the 10 second warning, Canoe sends **WARN 1** and the GPIO 13 LED flashes. **WARN 0** turns it off.
 - Profiles can delay **STOP** after **END ID** so the deck finishes writing a track.
 - Up to **four** Canoe instances may stay connected on Wi-Fi; the blaster queues bursts.
 
@@ -113,6 +118,8 @@ Add more decks with JSON in a **`devices`** folder next to the Canoe app (same f
 ```
 PING
 IR <protocol> <carrier_hz> <repeats> <frame_ms> <address> <command>
+WARN 1
+WARN 0
 ```
 
 **Protocols:** `sirc12`, `sirc15`, `sirc20`, `nec`, `rc5`

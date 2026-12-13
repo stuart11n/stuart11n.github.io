@@ -49,7 +49,7 @@ You often end up with more than one file of the same show: a mix you downloaded 
 - Optional repair steps, then FLAC at 32, 44.1, or 48 kHz
 - **Master:** target length, track marks, live parts with fades; **Adaptive** (license) can cut on quiet spots or mix points
 - **SYNC REC** (license): record on the deck, 10 s of pre-roll to clear the tape header, then play with IR marks
-- **Capture** (Windows): loopback, line-in, or per-app capture (license) to FLAC, spectrum and rolling FFT, trim leading silence, auto-stop after 20 s of quiet
+- **Capture**: loopback, line-in, or per-app capture (license) to FLAC on Windows and macOS, with spectrum and rolling FFT, leading silence trimmed, and auto-stop after 20 s of quiet
 - Deck control over IR on Wi-Fi or USB (WeMos S2 blaster; Sony / NEC / RC5 profiles)
 - **Label** (license): printable J-cards from the Master artist, title, date, and track lists
 
@@ -57,7 +57,7 @@ You often end up with more than one file of the same show: a mix you downloaded 
 
 **Master** is for laying out audio you will actually dub to tape or disc. Set a target length (74 minutes, two hours, whatever the deck takes), split into parts with fades and track marks, and optionally fire IR at the deck when marks play. **SYNC REC** (license) sends REC, plays ten seconds of pre-roll to clear the tape header, then starts playback with marks.
 
-**Capture** records from a line input, playback loopback, or a specific app (license) into FLAC, which you can then use in Process and Master. Preview shows spectrum only; nothing is written until you hit REC. Windows only.
+**Capture** records from a line input, playback loopback, or a specific app (license) into FLAC, which you can then use in Process and Master. Preview shows spectrum only; nothing is written until you hit REC. Windows and macOS.
 
 Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44.1 kHz export and most browsing features are free; a **$20** permanent license on PayPal unlocks the rest. Use the email you paid with and the key you receive. See [License](#license).
 
@@ -190,12 +190,16 @@ Lay out WAV or FLAC files in play order. A file splits only when it crosses the 
 - **Artist**, **Title**, and **Date** sit above the file list. Title follows the first file name until edited. Date follows a date in that name until edited. The same fields appear on Label and Capture.
 - **ADD FILE** / **CLEAR**; each row has **CUE**, **UP**, **DOWN**, and trash (confirm before remove). **CUE** imports a cue sheet or `H:MM:SS title` list; times past a file continue on later files. Marks save beside the source.
 - Each mark has play and delete (both confirm). The active mark highlights and the list follows the jog unless you scroll manually. Long titles abbreviate vowels so rows stay readable (e.g. “Th Ftr Snd of Lndn”).
-- **Target** presets: **60**, **74**, **80**, **120**, **180**, **240** minutes. The size shown is at the file’s native rate (74 minutes of that Essential Mix was about 783 MB).
+- **Medium:** DAT, MiniDisc, cassette, or CD. Target chips follow the medium. DAT uses **60**, **120**, and **180** minutes, or **120**, **240**, and **360** when the first file is 32 kHz long-play. MiniDisc uses **74** and **80**. Cassette chips **60**, **80**, and **90** set one side to half that length. CD uses **74** and **90**. The size shown is at the file’s native rate (74 minutes of that Essential Mix was about 783 MB).
+- DAT shows **SP** or **LP** beside the medium. **LP** means the first file is 32 kHz.
 - **Fixed** cuts on the clock with fades across joins. **Adaptive** (license) searches backward for quiet spots or mix points inside a window. Fade 1–30 s.
 - **Parts** lists length, size, cut reason (*cut at the target*, *end*, *quiet, 12s early*, …), and mark count. Numbered chips on the Master bar play a part live.
 - Closing a well on Process asks for confirmation; disk files are not deleted.
 - **REMOTE** (collapsible): green dot when linked. **WIFI** (**Host**, **Port** **9750**) or **COM** (**SCAN**, port, **9600** / **115200**). **OPEN**, **PING**, **Deck** profile. Deck keys send IR only. **Log** shows traffic; timestamps reset during **SYNC REC**. Hardware and wiring: [Canoe IR blaster]({{ '/projects/canoe/ir/' | relative_url }}).
 - **SYNC REC** (license) when REC is available on the profile and the link is open. Unarmed, **SELECTED** and part chips are monitor-only. Armed, the next play sends **REC**, ten seconds of pre-roll to clear the tape header, then audio with marks. Master stays locked until **END ID** → **STOP** on the link completes or you click **STOP** on the Master bar three times.
+- After **SYNC REC**, **AUTO ID** flashes yellow until the next button. On a long-play DAT source, **LP** flashes beside it.
+- While a part plays, the readout shows the part, the current mark number, and the current track name.
+- When the next timed IR command is more than 1 second and less than 10 seconds away, the REMOTE strip flashes yellow. The blaster warning LED on GPIO 13 flashes with it.
 - **MARK** (license) inserts a mark at the jog.
 - MCP `canoe_program_write` writes `name-01.flac`, `name-02.flac`, … plus `.tracks` beside the first source.
 
@@ -207,7 +211,7 @@ Full build notes (1 W IR module or discrete LED, TSOP receiver, firmware, and pr
 
 ### Label
 
-**Label** (license) builds a printable J-card from the Master artist, title, date, and track lists. The preview fills the window and scales to fit. **SAVE PDF** writes the card. **PRINT** opens the print dialog.
+**Label** (license) builds a printable J-card from the Master artist, title, date, and track lists. The preview fills the window and scales to fit. **SAVE PDF** writes the card, named from the artist, title, and date. **PRINT** opens the print dialog. Label stays available while Process, Master, or Capture is busy, and you can return to the busy tab without stopping playback or capture.
 
 ![Example cassette J-card with a dark spine, artist and title, and track lists for both sides](/assets/images/canoe/cassette-jcard.png){: .center-image }
 
@@ -221,7 +225,9 @@ Full build notes (1 W IR module or discrete LED, TSOP receiver, firmware, and pr
 
 ### Capture
 
-Windows only. WASAPI shared mode to FLAC. Lists physical inputs, **Loopback** devices for each playback endpoint, and **Capture from app** (license) to record a specific application.
+Windows records in WASAPI shared mode. macOS records Core Audio inputs, a loopback of each output device, and **Capture from app** (license). Both write FLAC. The source list shows physical inputs, **Loopback** devices for each playback endpoint, and applications that can be recorded.
+
+macOS system and application capture need macOS 14.2 or later. The first capture asks for microphone access, and loopback or app capture also asks for system audio recording.
 
 A live Capture from a streaming service. The frequency response looks good. No cutoff. A good source.
 
@@ -229,12 +235,16 @@ A live Capture from a streaming service. The frequency response looks good. No c
 
 - **Artist**, **Title**, and **Date** match Master and Label. The file name is those values joined with ` - `, leaving out any that are empty. The FLAC is tagged with ARTIST, TITLE, and DATE.
 - **Device** and **REFRESH** when no session is open.
-- **Folder** defaults to `Music\Canoe Capture`; **FOLDER** changes it.
+- **Folder** defaults to `Music\Canoe Capture` on Windows and `Music/Canoe Capture` on macOS; **FOLDER** changes it.
 - **PREVIEW** opens the device and draws **Spectrum** and **Rolling FFT** without writing.
 - **REC** writes FLAC. Clock shows `00:00:00` and flashes until the first audible frame, then counts captured time; band meter beside the clock.
 - **AWAKE** (license) prevents idle sleep during preview or capture.
 - Leading silence is trimmed; 20 s of trailing silence ends the take (trimmed). Empty takes are discarded.
 - **STOP** ends early and keeps the file if any audio was captured.
+
+### Status
+
+**STATUS** opens a read-only page with the current mode, state, and clocks. On the same network, a phone can open `http://canoe.local:47832/` on Windows, or the LAN address shown beside the chip.
 
 ### MCP
 
@@ -252,7 +262,7 @@ Licensed features:
 - Spectrogram **PNG** export
 - **Adaptive** splitting in Master
 - **SYNC REC** on Master
-- **Capture from app** (Windows)
+- **Capture from app**
 - Manual **marks** on the jog
 - **Awake** during monitor or Capture
 - **J-card labels** from the Master artist, title, date, and track lists
@@ -263,7 +273,7 @@ Licensed features:
 
 ### macOS
 
-Apple Silicon `.dmg`, ad-hoc signed (not notarized). Gatekeeper may block the first launch.
+Apple Silicon `.dmg`, ad-hoc signed (not notarized). Gatekeeper may block the first launch. Capture asks for microphone access, and for system audio recording when loopback or an application is the source.
 
 1. Open the DMG and drag **Canoe** to Applications.
 2. Right-click **Open** the first time and confirm.
