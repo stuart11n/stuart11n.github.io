@@ -51,6 +51,7 @@ You often end up with more than one file of the same show: a mix you downloaded 
 - **SYNC REC** (license): record on the deck, 10 s of pre-roll to clear the tape header, then play with IR marks
 - **Capture** (Windows): loopback, line-in, or per-app capture (license) to FLAC, spectrum and rolling FFT, trim leading silence, auto-stop after 20 s of quiet
 - Deck control over IR on Wi-Fi or USB (WeMos S2 blaster; Sony / NEC / RC5 profiles)
+- **Label** (license): printable J-cards from the Master artist, title, date, and track lists
 
 **Process** works on a single file: open it, read the spectrum, fix obvious damage, pick a sample rate, and listen in the same window.
 
@@ -58,7 +59,7 @@ You often end up with more than one file of the same show: a mix you downloaded 
 
 **Capture** records from a line input, playback loopback, or a specific app (license) into FLAC, which you can then use in Process and Master. Preview shows spectrum only; nothing is written until you hit REC. Windows only.
 
-Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44.1 kHz export and most browsing features are free; **$15/year** on PayPal unlocks the rest. Use the email you paid with and the key you receive. See [License](#license).
+Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44.1 kHz export and most browsing features are free; a **$20** permanent license on PayPal unlocks the rest. Use the email you paid with and the key you receive. See [License](#license).
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/canoe-latest/canoe.exe">Download for Windows</a>
@@ -186,6 +187,7 @@ Lay out WAV or FLAC files in play order. A file splits only when it crosses the 
 
 ![Canoe Program with a file list, a 74 minute target, two planned parts, and the monitor jog](/assets/images/canoe/program.png){: .center-image }
 
+- **Artist**, **Title**, and **Date** sit above the file list. Title follows the first file name until edited. Date follows a date in that name until edited. The same fields appear on Label and Capture.
 - **ADD FILE** / **CLEAR**; each row has **CUE**, **UP**, **DOWN**, and trash (confirm before remove). **CUE** imports a cue sheet or `H:MM:SS title` list; times past a file continue on later files. Marks save beside the source.
 - Each mark has play and delete (both confirm). The active mark highlights and the list follows the jog unless you scroll manually. Long titles abbreviate vowels so rows stay readable (e.g. “Th Ftr Snd of Lndn”).
 - **Target** presets: **60**, **74**, **80**, **120**, **180**, **240** minutes. The size shown is at the file’s native rate (74 minutes of that Essential Mix was about 783 MB).
@@ -203,6 +205,20 @@ Master drives tape or MiniDisc decks over infrared through a **canoe-ir** board 
 
 Full build notes (1 W IR module or discrete LED, TSOP receiver, firmware, and protocol): **[Canoe IR blaster]({{ '/projects/canoe/ir/' | relative_url }})**.
 
+### Label
+
+**Label** (license) builds a printable J-card from the Master artist, title, date, and track lists. The preview fills the window and scales to fit. **SAVE PDF** writes the card. **PRINT** opens the print dialog.
+
+![Example cassette J-card with a dark spine, artist and title, and track lists for both sides](/assets/images/canoe/cassette-jcard.png){: .center-image }
+
+- **Artist**, **Title**, and **Date** match Master and Capture. Editing any copy updates the others.
+- The spine reads artist, title, and date, with the date aligned to the right.
+- The card follows the Master medium: DAT, MiniDisc, cassette, or CD. A CD card is the tray card plus a 120 × 120 mm front insert.
+- **Theme:** Air, Dawn, Goa, Night, Navy, or Slate. Choosing a different theme resets Background, Ink, Accent 1, and Accent 2 to that theme's colors.
+- **Motif:** Theme, Sweep, Disc, Ring, Wave, Ridge, Mandala, or None.
+- **Contrast spine** fills the spine with the ink color and prints the spine text in the background color.
+- Theme artwork keeps its gradients. A changed background color uses a vertical gradient based on that color.
+
 ### Capture
 
 Windows only. WASAPI shared mode to FLAC. Lists physical inputs, **Loopback** devices for each playback endpoint, and **Capture from app** (license) to record a specific application.
@@ -211,7 +227,7 @@ A live Capture from a streaming service. The frequency response looks good. No c
 
 ![Capture recording a stream: spectrum flat out past 16 kHz, rolling FFT underneath, name and paths blurred](/assets/images/canoe/capture.png){: .center-image }
 
-- **Name** becomes the file stem and FLAC title; highlights during **REC**.
+- **Artist**, **Title**, and **Date** match Master and Label. The file name is those values joined with ` - `, leaving out any that are empty. The FLAC is tagged with ARTIST, TITLE, and DATE.
 - **Device** and **REFRESH** when no session is open.
 - **Folder** defaults to `Music\Canoe Capture`; **FOLDER** changes it.
 - **PREVIEW** opens the device and draws **Spectrum** and **Rolling FFT** without writing.
@@ -226,7 +242,7 @@ While running, the app serves `http://127.0.0.1:47831/mcp`: load wells, select, 
 
 ### License
 
-Most day-to-day use is free. **$15/year** via PayPal. Enter the paying email and key once; signature is verified locally until expiry. No account.
+Most day-to-day use is free. A **$20** permanent license via PayPal. Enter the paying email and key once; the signature is verified locally. No account.
 
 Licensed features:
 
@@ -239,6 +255,7 @@ Licensed features:
 - **Capture from app** (Windows)
 - Manual **marks** on the jog
 - **Awake** during monitor or Capture
+- **J-card labels** from the Master artist, title, date, and track lists
 
 ### Windows
 
