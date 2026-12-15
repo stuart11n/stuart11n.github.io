@@ -2,7 +2,7 @@
 layout: post
 title: Audio Lab How to
 description: >-
-  How I use Audio Lab with a USB ADC and a test tape or test record. Level, the tone generator, azimuth, wow and flutter, frequency response, anti-skate, channel balance, and driving it from MCP.
+  How I use Audio Lab with a USB ADC and a test tape or test record. Level, the tone generator, azimuth, wow and flutter, frequency response, anti-skate, channel balance, Rigol SCPI, and driving it from MCP.
 image: /assets/images/turntable-audio/scope-hero.jpg
 permalink: /projects/audio-lab/how-to/
 tags:
@@ -31,6 +31,8 @@ keywords:
   - dynamic range
   - cartridge azimuth
   - MCP
+  - SCPI
+  - Rigol
   - automation
 ---
 
@@ -51,7 +53,7 @@ These notes explain how to use [Audio Lab]({{ '/projects/audio-lab/' | relative_
 
 ### Recommended ADC
 
-Audio Lab reads whatever stereo device the operating system provides. Choose a class-compliant ADC with **line** inputs. A laptop microphone is the wrong source, and so is a phone.
+Audio Lab reads whatever stereo device the operating system provides. Choose a class-compliant ADC with **line** inputs. A laptop microphone is the wrong source, and so is a phone. You can also open a **FILE** source (WAV, FLAC, or MP3) instead of Live when you want to replay a capture.
 
 - **Behringer U-Phoria UMC202HD.** These have combo jacks with a LINE pad. Set them to line mode; instrument and mic paths use the wrong gain.
 - **Behringer UCA202 / UCA222.** Inexpensive RCA line-in, with no mic preamp in the path. They work well after a tape deck or phono stage. Some units need **−1 sample** on **Channel B trim** (Source tab). They can also disappear from the device list without an obvious reason. Verify yours by splitting a single output into both inputs: **X-Y** should show a straight line, not an ellipse.
@@ -81,7 +83,7 @@ Click **A** or **B** to hide that trace. At least one channel must stay visible.
 #### Auto scale, Measure, Audio, Cursors
 
 - **Auto scale** fits the plot to the signal. While it is on, the Y knob (or dB range) is grayed out. Turn it off when A and B need the same volts per division.
-- **Measure** shows Vpp, RMS, frequency, period, duty, and related readings. **THD** appears there too. Tabs select channel A or B, and the math channel when math is enabled.
+- **Measure** shows Vpp, RMS, frequency, period, duty, and related readings. **THD** appears there too. Tabs select channel A or B, and the math channel when math is enabled. With a Rigol configured under Tools → SCPI scope, tabs **1** / **2** show the scope’s own measure readings after a SCPI Start.
 - **Audio** plays the analyzed signal on your speakers. It starts disabled. Leave it off if you are already listening to the deck directly.
 - **Cursors.** In Y-T mode you get two time cursors. In FFT and Spectrograph you get frequency cursors. Drag A and B; the deltas appear in Measure.
 
@@ -161,6 +163,8 @@ Cursors in this mode are horizontal frequency markers. The **Hello** demo opens 
 #### Analyzer
 
 **Analyzer** combines an AES17-style meter with a live spectrum. Pick a **Test**: **THD**, **IMD**, **Crosstalk**, or **Dynamic Range**. The app generates the matching stimulus tone. Loop that output into your USB ADC, or into the device under test. Measure keeps sticky rows for THD, THD+N, IMD, Xtalk, and Dynamic Range.
+
+If **Tools → SCPI scope** has a Rigol IP, Analyzer (and FFT / Measure) also show a **Start** for a parallel SCPI acquire. Live USB audio keeps running; SCPI spectra paint beside Live. See [SCPI scope](#scpi-scope).
 
 ![Audio Lab Analyzer THD / THD+N split view on the 4% THD demo](/assets/images/turntable-audio/howto-analyzer-thd.png){: .center-image }
 
@@ -288,8 +292,21 @@ Pink-noise FFT (Pink EQ, **Log** X, Average High) shows the same imbalance acros
 - **Level.** Digital level relative to DAC full scale: **0 dB**, **−10 dB**, or **−20 dB**. The readout is peak dBFS.
 - **Frequency.** **Off**, **3 kHz**, **3150 Hz**, **10 kHz**, **1 kHz**, **Sweep** (20 Hz to 20 kHz and back, logarithmic, 10 s each way), **Pink** (forces Level to −20 dB), or **Custom** (drag the Hz control).
 - **Start** / **Stop.** Begins or ends tone output on the default device.
+- **SCPI scope.** Optional Rigol DHO host / port / channels. Leave the IP blank to hide SCPI controls elsewhere in the app.
 
 I use **−10 dB** or **−20 dB** into anything that clips near line level. **0 dB** is for full-scale checks or the [Calibration](#calibration) steps.
+
+### SCPI scope
+
+Use this when you want the Rigol on the bench to run the same Analyzer / FFT / Measure path in parallel with USB Live.
+
+1. On **Tools → SCPI scope**, enter the Rigol’s LAN IP (and port if it is not the default). Pick which scope channels map to A and B.
+2. Open **Analyzer**, **FFT**, or **Measure**. A **Start** appears once the host is set.
+3. **Start** configures BW limit, Normal acquire, scale, timebase, and memory, then reads RAW WORD on both channels. Spectra paint beside Live (CH1→1, CH2→2). Dynamic Range uses **100k** memory.
+4. In **Measure**, tabs **1** / **2** are the Rigol `:MEASure` readings (Vpp, VRMS, Freq, Period, duty), not PC estimates from the waveform dump.
+5. **SCPI Save** / **SCPI Copy** under the plot grab the Rigol display over SCPI. USB capture is undisturbed.
+
+Agents can set `scpi_host` / `scpi_port` / channels with **`lab_set`**, then call **`lab_scpi`** (`action: "start"`, `kind: "analyzer"` | `"fft"` | `"measure"` | `"shot"`).
 
 #### Matched sample rates (Windows)
 
@@ -363,11 +380,11 @@ UCA202 and UCA222 units often want **−1**, but verify on your hardware. Most o
 
 An agent (Cursor, Claude Desktop, Claude Code) or any HTTP client on localhost can drive the app. The full feature list is on the [product page]({{ '/projects/audio-lab/#mcp-server' | relative_url }}).
 
-1. Start the desktop app. Open **Tools**, then **MCP → SERVER ON**. The server listens on `127.0.0.1:18765`.
-2. Point the client at the stdio bridge that ships with the app (`lab_help`, `lab_get`, `lab_measure`, `lab_set`, `lab_source`, `lab_tone`, `lab_capture`).
-3. Loop the Tools tone into the ADC, or use a live or demo source, so frequency measurements can lock.
+1. Start the desktop app. Open **Tools**, then **MCP → SERVER ON**. The app listens on `127.0.0.1:18766` (override with `S16N_LAB_CONTROL_PORT`; **18765** is s16n-hud). MCP is at `/mcp`.
+2. Point Cursor or Claude Code at `http://127.0.0.1:18766/mcp`, or launch `s16n-audio-lab --mcp` for hosts that only speak stdio. Tools: `lab_help`, `lab_get`, `lab_measure`, `lab_set`, `lab_source`, `lab_tone`, `lab_analyzer`, `lab_scpi`, `lab_capture`.
+3. Loop the Tools tone into the ADC, or use a live, demo, or file source, so frequency measurements can lock.
 
-Custom frequencies are plain Hz strings (`"2000"`, `"2500"`). Presets work too (`1k`, `3k`, `3150`, `10k`, `sweep`, `pink`). Levels: `0`, `-10`, `-20`. For Analyzer mode use `display_mode: "analyzer"`, `analyzer_test` (`thd`, `imd`, `xtalk`, `dr`), `analyzer_imd` (`smpte`, `ccif`), and `analyzer_xtalk` (`ltor`, `rtol`).
+Custom frequencies are plain Hz strings (`"2000"`, `"2500"`). Presets work too (`1k`, `3k`, `3150`, `10k`, `sweep`, `pink`). Levels: `0`, `-10`, `-20`. For Analyzer mode use `display_mode: "analyzer"`, `analyzer_test` (`thd`, `imd`, `xtalk`, `dr`), `analyzer_imd` (`smpte`, `ccif`), and `analyzer_xtalk` (`ltor`, `rtol`), then **`lab_analyzer`** with `action: "run"` (optional `wait_ms`). File input: **`lab_source`** with `mode: "wav"` | `"flac"` | `"mp3"` | `"file"` and an absolute `path`. Rigol: set `scpi_host` via **`lab_set`**, then **`lab_scpi`**. `lab_help` lists what MCP still cannot do (video, colours, math, CRT, deep FFT/SG/W&F knobs).
 
 #### Example: Spectrograph, then a Y-T tone check
 

@@ -3,7 +3,7 @@ layout: post
 title: Audio Lab
 subtitle: "A desktop scope, spectrum analyzer, wow & flutter meter, and AES17-style distortion meter for USB line-in."
 description: >-
-  Desktop audio lab for USB line-in: Y-T and X-Y scopes, FFT, spectrograph, wow & flutter, and an AES17-style analyzer (THD, IMD, crosstalk, dynamic range). Windows, Linux, and macOS. Triggers, cursors, notch filtering, PNG/WebM export, and a local MCP server.
+  Desktop audio lab for USB line-in: Y-T and X-Y scopes, FFT, spectrograph, wow & flutter, and an AES17-style analyzer (THD, IMD, crosstalk, dynamic range). Optional Rigol SCPI parallel path. Windows, Linux, and macOS. Triggers, cursors, notch filtering, PNG/WebM export, file sources, and a local MCP server.
 image: /assets/images/turntable-audio/scope-hero.jpg
 permalink: /projects/audio-lab/
 homepage: true
@@ -53,6 +53,8 @@ keywords:
   - macos
   - linux
   - MCP
+  - SCPI
+  - Rigol
   - automation
 card_desc: "Desktop scope, spectrum, wow & flutter, and distortion meter for USB line-in."
 card_wide: true
@@ -87,8 +89,8 @@ The default window is about 1280×800 and will not go narrower than 1280.
 
 ### Input and monitoring
 
-- **Source:** Live or Example, the device list, **Max Input Level** (dBV at 0 dBFS, remembered per device), and **Channel B sample trim** from −10 to +10
-- **Tools:** a tone generator on the default playback device (level, a few frequencies, Start / Stop)
+- **Source:** Live, Example, or **FILE** (loops a mono or stereo WAV, FLAC, or MP3 from disk), the device list, **Max Input Level** (dBV at 0 dBFS, remembered per device), and **Channel B sample trim** from −10 to +10
+- **Tools:** a tone generator on the default playback device (level, a few frequencies, Start / Stop), plus optional **SCPI scope** settings for a Rigol on the LAN
 - **Audio** plays the analyzed signal through the speakers (off unless you enable it)
 - **AC** or **DC** coupling
 - Notch filter: on/off, frequency, Q, and invert so it passes a band instead of cutting one (the plot marks S or P)
@@ -106,16 +108,25 @@ The default window is about 1280×800 and will not go narrower than 1280.
 - **Save PNG** of the visible plot crop (Ctrl / Cmd+S)
 - **Save Video** writes WebM (AV1) of that same region for as long as you let it run
 
+### SCPI scope
+
+Optional parallel path to a **Rigol DHO** on the LAN. Set the scope IP under **Tools → SCPI scope** (host, port, channels). Leave the IP blank and the SCPI controls stay hidden.
+
+When configured, **Analyzer**, **FFT**, and **Measure** show a **Start** that talks to the Rigol over TCP: bandwidth limit, Normal acquire, scale, timebase, and memory, then RAW WORD on both channels. SCPI spectra paint beside Live (CH1→1, CH2→2; hues shifted from A/B). Dynamic Range uses **100k** memory so the audio band is not oversampled. Measure tabs **1** / **2** read the Rigol `:MEASure:ITEM?` engine (Vpp, VRMS, Freq, Period, duty) rather than PC estimates from RAW WORD. **SCPI Save** / **SCPI Copy** under the plot grab the Rigol display. USB audio capture keeps running.
+
 ### MCP server
 
-Off until you turn on **Tools → MCP → SERVER ON**. Then Cursor, Claude, or any HTTP client on localhost can drive the lab.
+Off until you turn on **Tools → MCP → SERVER ON**. The app itself is the MCP server. Cursor, Claude, or any HTTP client on localhost can drive the lab.
 
-- Localhost only (`127.0.0.1`), port **18765** unless you change it
-- Read live state, including spectrograph peak labels and Analyzer numbers
-- Change mode, triggers, scales, filters, and `analyzer_*` settings
-- Switch **Source** between live and a demo; start, stop, or retune the Tools tone
-- Capture the plot as **PNG**, **CSV**, or **WAV**
-- A stdio bridge ships with the app: `lab_get`, `lab_set`, `lab_measure`, `lab_source`, `lab_tone`, `lab_capture`
+- Localhost only (`127.0.0.1`), port **18766** unless you change it (`S16N_LAB_CONTROL_PORT`; **18765** is used by s16n-hud)
+- Streamable HTTP MCP at `/mcp`, plus REST under `/v1/*`
+- Read live state, including spectrograph peak labels, Analyzer numbers, and the `scpi` snapshot
+- Change mode, triggers, scales, filters, `analyzer_*`, and `scpi_*` settings
+- Switch **Source** between live, a demo, or a WAV/FLAC/MP3 file; start, stop, or retune the Tools tone; run or stop the Analyzer stimulus
+- Drive the Rigol path with **`lab_scpi`** (analyzer / FFT / measure / display shot)
+- Capture the plot as **PNG**, or the live input as **CSV** / **WAV**
+- Tools: `lab_get`, `lab_set`, `lab_measure`, `lab_source`, `lab_tone`, `lab_analyzer`, `lab_scpi`, `lab_capture`, `lab_help`
+- Hosts that only spawn a command can use `s16n-audio-lab --mcp` (stdio bridge that forwards to the running app)
 
 ### Y-T
 
@@ -191,7 +202,7 @@ AES17-style numbers with a live spectrum. The app generates the test tone; loop 
 
 Side panels are **Control, Measure, Source, Tools**.
 
-- Measure channel is **A, B, or Math** (Math only appears when Y-T math is on)
+- Measure channel is **A, B, or Math** (Math only appears when Y-T math is on). With a SCPI scope configured, tabs **1** / **2** show the Rigol’s own measure engine after a SCPI Start
 - Readouts: **Vpp, RMS, Freq, Period, Duty, THD, Peak, Mag, Span**. With cursors on you also get **XA/XB/ΔX** and **YA/YB/ΔY**
 - Cursors work on Y-T, FFT, and Spectrograph. Drag A and B; Y-T also has a Y pair. Units follow the mode
 
