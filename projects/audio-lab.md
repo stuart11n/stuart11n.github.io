@@ -3,7 +3,7 @@ layout: post
 title: Audio Lab
 subtitle: "A desktop scope, spectrum analyzer, wow & flutter meter, and AES17-style distortion meter for USB line-in."
 description: >-
-  Desktop audio lab for USB line-in: Y-T and X-Y scopes, FFT, spectrograph, wow & flutter, and an AES17-style analyzer (THD, IMD, crosstalk, dynamic range). Windows, Linux, and macOS. Triggers, cursors, notch filtering, PNG/WebM export, and a local MCP server.
+  Desktop audio lab for USB line-in: Y-T and X-Y scopes, FFT, spectrograph, wow & flutter, and an AES17-style analyzer (THD, IMD, crosstalk, dynamic range). Windows, Linux, and macOS. Triggers, cursors, LP/HP filtering, file playback, PNG/WebM export, and a local MCP server.
 image: /assets/images/turntable-audio/scope-hero.jpg
 permalink: /projects/audio-lab/
 homepage: true
@@ -62,7 +62,7 @@ card_wide: true
 
 Plug a tape deck or phono stage into a USB line input and Audio Lab shows what that signal is doing. You get a normal scope trace, an X-Y view (I use that for head azimuth), a spectrum, a scrolling spectrograph, wow and flutter, and an AES17-style distortion meter covering THD, IMD, crosstalk, and dynamic range. It is audio-band only; the top of the plot is half the sample rate the ADC actually opened at.
 
-I use it on the turntable and the cassette deck for azimuth, anti-skate, and figuring out whether a wow number is the belt or a record with an off-center hole. Built-in examples run with no gear attached, and the [web version](https://scope.s16n.com) is the same idea in a browser. Step-by-step procedures for a test tape or test record are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
+I use it on the turntable and the cassette deck for azimuth, anti-skate, and figuring out whether a wow number is the belt or a record with an off-center hole. Built-in tests run with no gear attached. **FILE** on IO loops a WAV, FLAC, or MP3, streamed from disk and resampled to 48 kHz. The [web version](https://scope.s16n.com) is the same idea in a browser. Step-by-step procedures for a test tape or test record are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
 
 The desktop license is a **$20** permanent license through PayPal. Enter the email you paid with and the key in the app. Settings stay on the machine. Windows, Linux, and macOS (Apple Silicon) are supported.
 
@@ -87,11 +87,15 @@ The default window is about 1280×800 and will not go narrower than 1280.
 
 ### Input and monitoring
 
-- **Source:** Live or Example, the device list, **Max Input Level** (dBV at 0 dBFS, remembered per device), and **Channel B sample trim** from −10 to +10
-- **Tools:** a tone generator on the default playback device (level, a few frequencies, Start / Stop)
+- **IO:** **Live** or **FILE**, the device list, **Preferred rate** (Auto, 44.1, 48, 96, 192 kHz), **Max Input Level** (dBV at 0 dBFS, remembered per device), and **Channel B sample trim** from −10 to +10
+- **FILE** loops a mono or stereo WAV (16, 24, or 32-bit PCM, or 32-bit float), FLAC, or MP3. A background thread decodes about two seconds ahead, so a long file stays small in memory and opens immediately
+- **24 kHz** on IO: **Brickwall** is an 8th-order low-pass on the capture path, and **Cap Controls** limits Max freq and the LP/HP edges to 24 kHz. Both need a sample rate above about 53 kHz
+- **Output** on the same tab picks the playback device and **Level** (0, −10, −20, −40 dB) for the tone generator and the Analyzer stimulus. The first device entry is the system default
+- **Tools** holds tone frequency and Start / Stop, plus the built-in **Tests**
 - **Audio** plays the analyzed signal through the speakers (off unless you enable it)
+- The center chip reads **Running** or **Stopped**. Stopped freezes the trace and mutes the monitor
 - **AC** or **DC** coupling
-- Notch filter: on/off, frequency, Q, and invert so it passes a band instead of cutting one (the plot marks S or P)
+- **Filter** on Y-T, X-Y, FFT, and Spectrograph: independent **LP** and **HP**, a Q slider, and a pass/stop flip. The plot badge reads PASS or STOP
 - The frequency ceiling follows the device’s Nyquist when the sample rate changes
 - Settings live in the OS config folder
 
@@ -103,17 +107,19 @@ The default window is about 1280×800 and will not go narrower than 1280.
 
 ### Export
 
-- **Save PNG** of the visible plot crop (Ctrl / Cmd+S)
-- **Save Video** writes WebM (AV1) of that same region for as long as you let it run
+- **Save** writes a PNG of the visible plot crop (Ctrl / Cmd+S). The chip flashes green briefly
+- **Copy** puts that crop on the clipboard (Ctrl / Cmd+Shift+C)
+- **Save Video** writes WebM (AV1 picture and Opus audio) of that same region for as long as you let it run
+- The folder chip opens the export directory
 
 ### MCP server
 
 Off until you turn on **Tools → MCP → SERVER ON**. Then Cursor, Claude, or any HTTP client on localhost can drive the lab.
 
-- Localhost only (`127.0.0.1`), port **18765** unless you change it
+- Localhost only (`127.0.0.1`), port **18766** unless `S16N_LAB_CONTROL_PORT` is set
 - Read live state, including spectrograph peak labels and Analyzer numbers
 - Change mode, triggers, scales, filters, and `analyzer_*` settings
-- Switch **Source** between live and a demo; start, stop, or retune the Tools tone
+- Switch the source between live, a test, or a WAV, FLAC, or MP3 path; start, stop, or retune the Tools tone
 - Capture the plot as **PNG**, **CSV**, or **WAV**
 - A stdio bridge ships with the app: `lab_get`, `lab_set`, `lab_measure`, `lab_source`, `lab_tone`, `lab_capture`
 
@@ -122,16 +128,16 @@ Off until you turn on **Tools → MCP → SERVER ON**. Then Cursor, Claude, or a
 - Time per division
 - **Trigger:** rising, falling, or either; source A or B; level; marks on the trace
 - **Math:** Off, A+B, A−B, A×B, A÷B
-- Interpolation, including a sinc-style path
-- **Persist** sits in an accordion that starts closed: Off, Lo, Hi, or a custom CRT slot
+- Interpolation: Off, Sin(x)/x, or Oversample. X-Y remembers its own setting. FFT follows Y-T
+- **Persistence:** Off, Lo, Hi, or custom CRT slots 1–5, remembered separately from X-Y. A custom slot opens CRT tune (Persistence, Focus, Glow, Afterglow, Overexposure, Velocity). **Hi** is the long phosphor trail
 - Auto scale, or set volts per division yourself
 
-![Audio Lab Y-T with Time / div, A/B Y, Auto scale, and the Control panel](/assets/images/turntable-audio/howto-controls-yt.png){: .center-image }
+![Audio Lab Y-T with Time / div, A/B Y, and Auto scale](/assets/images/turntable-audio/howto-controls-yt.png){: .center-image }
 
 ### X-Y
 
 - Its own time window
-- Phosphor persist
+- Its own persistence, with the same Off, Lo, Hi, and 1–5 choices
 - **Phase Aid** draws a line through the figure and tints it (one color in phase, another out of phase)
 
 ![Audio Lab X-Y with Phase Aid on a fat azimuth ellipse](/assets/images/turntable-audio/howto-azimuth-xy.png){: .center-image }
@@ -141,10 +147,10 @@ Off until you turn on **Tools → MCP → SERVER ON**. Then Cursor, Claude, or a
 - Magnitude: **Linear**, **dB**, or **Pink** (+3 dB/octave so real pink noise sits flat)
 - X axis: **Linear** or **Log**
 - Averaging: Off, Low, High
-- Interpolation: Off, Sin(x)/x, or Oversample (fills in the stroke)
-- **Color grade** is a DPX-style fill under the curve; the live line hides while that is on. Persist is a separate control
+- Interpolation follows the Y-T setting (Off, Sin(x)/x, or Oversample) and fills in the stroke
+- **Color grade** is a DPX-style fill under the curve; the live line hides while that is on
 - Peak labels on or off
-- Length shared with Spectrograph: **2k, 8k, 16k, 32k** (default **2k**)
+- Length shared with Spectrograph: **2k, 8k, 16k, 32k** (default **2k**). A size that is too coarse for the open sample rate stays disabled
 - Max frequency and dB range; auto scale for level
 - Scroll to zoom around the cursor; drag a box when cursors are off; double-click or Reset for the full span
 - Peak-frequency readout
@@ -169,27 +175,27 @@ AES17-style numbers with a live spectrum. The app generates the test tone; loop 
 - Scrolls at about **25 columns a second**, independent of window width and sample rate
 - About **4.5 s** of main history at that rate
 - Y axis: **Linear, Log, Mel, Bark**
-- Channel: **Mix, Left, Right, Diff**
+- Channel: **Mix, A, B, A−B**
 - **Sharp** tightens the frequency ridges
 - Same FFT sizes as spectrum mode
-- Scrub strip under the plot: drag through history; scrolling pauses while you hold it
+- Scrub strip under the plot holds about 45 s. Dragging it stops the trace; click **Running** to follow live again
 - Max freq, dB range, auto scale
 
 ![Audio Lab Spectrograph with Y axis, Channel, Sharp, and the scrub overview](/assets/images/turntable-audio/howto-controls-sg.png){: .center-image }
 
 ### Wow and flutter
 
-- Standards: **DIN, JIS, NAB, CCIR, AES 2σ, Unweighted**
+- Standards: **DIN, JIS, NAB, CCIR, 2σ, Unw.**
 - Carriers: **Auto, 3150, 3000, 1000 Hz**
 - Eccentricity: **Off, 33⅓, 45 RPM**
 - Range: Auto, or fixed **0.1%, 0.3%, 1%, 3%**
-- Live readouts: weighted percent, wow, flutter, peak hold, carrier lock, level. Reset clears the hold
+- Live readouts: weighted percent, wow, flutter, peak hold, carrier lock, level. **Reset hold** clears the peak
 
 ![Audio Lab W&amp;F on DIN, 3150 Hz, eccentricity 33](/assets/images/turntable-audio/howto-wf-turntable.png){: .center-image }
 
 ### Measure and cursors
 
-Side panels are **Control, Measure, Source, Tools**.
+Side panels are **Mode, Measure, IO, Tools**.
 
 - Measure channel is **A, B, or Math** (Math only appears when Y-T math is on)
 - Readouts: **Vpp, RMS, Freq, Period, Duty, THD, Peak, Mag, Span**. With cursors on you also get **XA/XB/ΔX** and **YA/YB/ΔY**
@@ -199,7 +205,7 @@ Side panels are **Control, Measure, Source, Tools**.
 
 ### Built-in examples
 
-Chirp, 1 kHz, Harmonics, Comb, 4% THD, IMD, Crosstalk, Tape, Sweep, Lissajous, CD eye, Osci, Pink, Turntable, Hello, Aphex, Dial-up.
+Chirp, 1 kHz, Harmonics, Comb, 4% THD, IMD, Crosstalk, Tape, Azimuth, Sweep, Lissajous, CD eye, Osci, Pink, Turntable, Hello, Aphex, Dial-up.
 
 The [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) covers input level, the tone generator, which ADC I actually use, tape-head azimuth, cartridge crosstalk, wow and flutter on tape and on a turntable, frequency response, anti-skate, and channel balance.
 
