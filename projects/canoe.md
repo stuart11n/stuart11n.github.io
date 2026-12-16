@@ -53,18 +53,22 @@ You often end up with more than one file of the same show: a mix you downloaded 
 - Deck control over IR on Wi-Fi or USB (WeMos S2 blaster; Sony / NEC / RC5 profiles)
 - **Label** (license): printable J-cards from the Master artist, title, date, and track lists
 
-**Process** works on a single file: open it, read the spectrum, fix obvious damage, pick a sample rate, and listen in the same window.
-
-**Master** is for laying out audio you will actually dub to tape or disc. Set a target length (74 minutes, two hours, whatever the deck takes), split into parts with fades and track marks, and optionally fire IR at the deck when marks play. **SYNC REC** (license) sends REC, plays ten seconds of pre-roll to clear the tape header, then starts playback with marks.
-
-**Capture** records from a line input, playback loopback, or a specific app (license) into FLAC, which you can then use in Process and Master. Preview shows spectrum only; nothing is written until you hit REC. Windows and macOS.
-
 Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44.1 kHz export and most browsing features are free; a **$20** permanent license on PayPal unlocks the rest. Use the email you paid with and the key you receive. See [License](#license).
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/canoe-latest/canoe.exe">Download for Windows</a>
   <a class="btn btn--ghost" href="#macos">macOS ARM</a>
 </div>
+
+<div class="tabs" data-tabs>
+  <div class="tabs__list" role="tablist" aria-label="Canoe features">
+    <button type="button" class="tabs__tab" role="tab" id="cn-tab-process" aria-controls="cn-panel-process" aria-selected="true">Process</button>
+    <button type="button" class="tabs__tab" role="tab" id="cn-tab-master" aria-controls="cn-panel-master" aria-selected="false">Master</button>
+    <button type="button" class="tabs__tab" role="tab" id="cn-tab-capture" aria-controls="cn-panel-capture" aria-selected="false">Capture</button>
+    <button type="button" class="tabs__tab" role="tab" id="cn-tab-label" aria-controls="cn-panel-label" aria-selected="false">Label</button>
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-process" aria-labelledby="cn-tab-process" markdown="1">
 
 ### How it works
 
@@ -80,19 +84,20 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
 - **19 kHz** FM pilot; one pilot anywhere in the set enables **FM mode**
 - Spectral holes; bitrate estimated from file size and duration (header bitrate can lie)
 - ID3v2 and LAME/Xing: encoder string, declared low-pass, source sample rate
-- Re-encodes often show Lavf in tags, a mismatched source rate, or a wall well below where LAME usually cuts
+- A prior codec in the audio (not an FFmpeg tag alone) marks a re-encode; a rolled-off low band is scored as a high-pass
 
 ### Reading a card
 
-Expand a card to see the full report. The spectrogram is the main view; rows below are measurements. Use the expand chip in the corner to fill the wells area (and enlarge the spectrogram); click again to restore the grid.
+Expand a card to see the full report. The spectrogram is the main view; the frequency plot stays under it; rows below are measurements. Use the expand chip in the corner to fill the wells area (and enlarge the spectrogram); click again to restore the grid.
 
 ![Expanded card for 1998-03-08-air-1.mp3 with Gen, Src, Rate, Ceil, Wall, Flick, Holes, Clip, TP, Drop, Pilot, Enc, and tag rows](/assets/images/canoe/stats.png){: .center-image }
 
-- **Header:** Name, rank, generation (`#2 Gen 0`), score, short codec line (e.g. `Lavf`). The spectrum under the spectrogram can mark 19 kHz for the pilot.
+- **Header:** Letter (**A**–**D**), name, rank, generation (`#2 Gen 0`), score, short codec line. Well borders and the score share a rank color (green best, then yellow, orange, red). The spectrum under the spectrogram can mark 19 kHz for the pilot.
 - **GEN:** Generation, or *re-encode*, or *different recording*.
 - **SRC:** Suspected signal path (`MP3`, `FM`, `DAT`, `FM → AAC`, etc.) and why (`LAME tag`, `MP3 container`, …).
 - **RATE:** Container, sample rate, average bitrate, CBR / ABR / VBR, duration.
 - **CEILING:** Highest frequency with energy, and how steep the drop is over 500 Hz on each side.
+- **LOW:** How far 20–80 Hz sits below 300–600 Hz; a large positive deficit is a high-pass.
 - **WALL:** Hard low-pass when the edge falls at least 20 dB across 500 Hz; *2nd* marks a second drop lower down.
 - **FLICKER:** Standard deviation of level in the 15–16 kHz band (0 if ceiling is already below 15 kHz).
 - **HOLES:** Bins silent while both neighbors have energy.
@@ -101,7 +106,7 @@ Expand a card to see the full report. The spectrogram is the main view; rows bel
 - **BALANCE:** Broadband L/R difference; positive means left is louder; red at ≥1 dB; dash for mono or silence.
 - **DROPOUTS:** Very short digital silence after program (hop peak below −60 dBFS, under 0.25 s). Long quiet sections and file tails are not counted.
 - **PILOT:** 19 kHz FM stereo pilot when the tone is ≥6 dB above neighbors and stable.
-- **ENCODER:** Tag encoder string; **Lavf** in red means FFmpeg rewrapped or re-encoded.
+- **ENCODER:** Tag encoder string; **Lavf** means the tag was written by FFmpeg.
 - **LAME LOWPASS:** Low-pass claimed in the LAME tag (not the measured ceiling).
 - **SOURCE RATE:** Rate the LAME tag says audio was encoded from; *Mismatch* if it does not match this file.
 - **TITLE / ALBUM / TRACK / ENCODED:** Tags.
@@ -109,13 +114,13 @@ Expand a card to see the full report. The spectrogram is the main view; rows bel
 - **ACOUSTID:** Fingerprint id from tags.
 - **COVER ART:** Whether embedded art is present.
 
-Red highlights mean re-encode, clipped runs, or true peak over 0 dBTP.
+Red highlights mean a prior-codec re-encode, clipped runs, high-pass, or true peak over 0 dBTP.
 
 ### Same-recording matching
 
 Rough alignment uses the loudness envelope; fine alignment cross-correlates the waveforms. Spectrum comparison stops at 12 kHz on purpose.
 
-Within a cluster, ranking prefers: not a re-encode, then not clipped, then higher ceiling, then less flicker. A worse copy is never treated as the parent of a better one. Lavf re-encodes sometimes show more highs than the FM source they came from; those highs are artifacts and do not make the file generation 0.
+Within a cluster, ranking prefers: not a re-encode (prior codec in the audio), then not clipped, then no high-pass, then higher ceiling, then less flicker. A worse copy is never treated as the parent of a better one.
 
 If nothing aligns, the card reads **different recording**.
 
@@ -164,7 +169,7 @@ FM mode turns on automatically when any file has the 19 kHz pilot, enabling **No
 - **Length** in `H:MM:SS`; presets **120**, **90**, **60** minutes; **Clear** means full file with no fade.
 - **Fade:** last 1–30 seconds (default 10 s) when length is set and the render reaches that point.
 - **Create:** **32 kHz**, **44.1 kHz**, **48 kHz** (license; 32 and 44.1 on by default; without a license you get 44.1 only).
-- **Process** renders each enabled rate on its own thread and keeps processed audio in memory so FLAC writing does not rerun the chain.
+- **PROCESS** turns into **STOP** while a render or analysis is running.
 - 32 kHz exports always get the DAT long-play mask (14.5 kHz passband, 16 kHz stopband).
 - Resampler is windowed sinc, linear phase, ~130 dB target.
 - Output is FLAC with processing steps recorded in Vorbis comments.
@@ -175,11 +180,15 @@ FM mode turns on automatically when any file has the 19 kHz pilot, enabling **No
 ![Monitor bar with the spectrogram jog strip: Output, Exclusive, A / 32 / 44.1 / 48, Stop, Match, and a playhead at 00:13:00](/assets/images/canoe/monitor.png){: .center-image }
 
 - **Output** selects the playback device. **Exclusive** is WASAPI bit-perfect on Windows (license required); otherwise **Shared**. **Awake** (license) prevents sleep during playback.
-- **CANDIDATE** is the source file; **32**, **44.1**, **48** are rendered FLACs when they exist. Stale renders stay selectable; hover explains why.
+- Well chips **A**–**D** switch source playback to that well at the selected rate; the candidate well has a thicker border. **32**, **44.1**, **48** are rendered FLACs when they exist. Stale renders stay selectable; hover explains why.
 - **Match** adjusts source level to match the render’s peak; otherwise listen at whichever is louder.
 - **Jog strip:** full-file spectrogram with draggable playhead.
 - **Stop**, VFD clock, and *stopped* / *playing* state.
 - Exporting the jog spectrogram to PNG requires a license.
+
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-master" aria-labelledby="cn-tab-master" hidden markdown="1">
 
 ### Master
 
@@ -209,19 +218,9 @@ Master drives tape or MiniDisc decks over infrared through a **canoe-ir** board 
 
 Full build notes (1 W IR module or discrete LED, TSOP receiver, firmware, and protocol): **[Canoe IR blaster]({{ '/projects/canoe/ir/' | relative_url }})**.
 
-### Label
+  </div>
 
-**Label** (license) builds a printable J-card from the Master artist, title, date, and track lists. The preview fills the window and scales to fit. **SAVE PDF** writes the card, named from the artist, title, and date. **PRINT** opens the print dialog. Label stays available while Process, Master, or Capture is busy, and you can return to the busy tab without stopping playback or capture.
-
-![Example cassette J-card with a dark spine, artist and title, and track lists for both sides](/assets/images/canoe/cassette-jcard.png){: .center-image }
-
-- **Artist**, **Title**, and **Date** match Master and Capture. Editing any copy updates the others.
-- The spine reads artist, title, and date, with the date aligned to the right.
-- The card follows the Master medium: DAT, MiniDisc, cassette, or CD. A CD card is the tray card plus a 120 × 120 mm front insert.
-- **Theme:** Air, Dawn, Goa, Night, Navy, or Slate. Choosing a different theme resets Background, Ink, Accent 1, and Accent 2 to that theme's colors.
-- **Motif:** Theme, Sweep, Disc, Ring, Wave, Ridge, Mandala, or None.
-- **Contrast spine** fills the spine with the ink color and prints the spine text in the background color.
-- Theme artwork keeps its gradients. A changed background color uses a vertical gradient based on that color.
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-capture" aria-labelledby="cn-tab-capture" hidden markdown="1">
 
 ### Capture
 
@@ -241,6 +240,27 @@ A live Capture from a streaming service. The frequency response looks good. No c
 - **AWAKE** (license) prevents idle sleep during preview or capture.
 - Leading silence is trimmed; 20 s of trailing silence ends the take (trimmed). Empty takes are discarded.
 - **STOP** ends early and keeps the file if any audio was captured.
+
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-label" aria-labelledby="cn-tab-label" hidden markdown="1">
+
+### Label
+
+**Label** (license) builds a printable J-card from the Master artist, title, date, and track lists. The preview fills the window and scales to fit. **SAVE PDF** writes the card, named from the artist, title, and date. **PRINT** opens the print dialog. Label stays available while Process, Master, or Capture is busy, and you can return to the busy tab without stopping playback or capture.
+
+![Example cassette J-card with a dark spine, artist and title, and track lists for both sides](/assets/images/canoe/cassette-jcard.png){: .center-image }
+
+- **Artist**, **Title**, and **Date** match Master and Capture. Editing any copy updates the others.
+- The spine reads artist, title, and date, with the date aligned to the right.
+- The card follows the Master medium: DAT, MiniDisc, cassette, or CD. A CD card is the tray card plus a 120 × 120 mm front insert.
+- **Theme:** Air, Dawn, Goa, Night, Navy, or Slate. Choosing a different theme resets Background, Ink, Accent 1, and Accent 2 to that theme's colors.
+- **Motif:** Theme, Sweep, Disc, Ring, Wave, Ridge, Mandala, or None.
+- **Contrast spine** fills the spine with the ink color and prints the spine text in the background color.
+- Theme artwork keeps its gradients. A changed background color uses a vertical gradient based on that color.
+
+  </div>
+</div>
 
 ### Status
 
