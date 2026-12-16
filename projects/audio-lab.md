@@ -81,6 +81,24 @@ The desktop license is a **$20** permanent license through PayPal. Enter the ema
 
 The default window is about 1280×800 and will not go narrower than 1280.
 
+<div class="tabs" data-tabs>
+  <div class="tabs__list" role="tablist" aria-label="Audio Lab features">
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-overview" aria-controls="al-panel-overview" aria-selected="true">Overview</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-yt" aria-controls="al-panel-yt" aria-selected="false">Y-T</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-xy" aria-controls="al-panel-xy" aria-selected="false">X-Y</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-fft" aria-controls="al-panel-fft" aria-selected="false">FFT</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-sg" aria-controls="al-panel-sg" aria-selected="false">Spectrograph</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-wf" aria-controls="al-panel-wf" aria-selected="false">W&amp;F</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-analyzer" aria-controls="al-panel-analyzer" aria-selected="false">Analyzer</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-awg" aria-controls="al-panel-awg" aria-selected="false">AWG</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-measure" aria-controls="al-panel-measure" aria-selected="false">Measure</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-scpi" aria-controls="al-panel-scpi" aria-selected="false">SCPI</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-mcp" aria-controls="al-panel-mcp" aria-selected="false">MCP</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-examples" aria-controls="al-panel-examples" aria-selected="false">Examples</button>
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-overview" aria-labelledby="al-tab-overview" markdown="1">
+
 ### Display modes
 
 - **Y-T** — amplitude vs time, dual channel
@@ -112,35 +130,9 @@ The default window is about 1280×800 and will not go narrower than 1280.
 - **Save PNG** of the visible plot crop (Ctrl / Cmd+S)
 - **Save Video** writes WebM (AV1) of that same region for as long as you let it run
 
-### SCPI scope
+  </div>
 
-Optional parallel path to a **Rigol DHO** on the LAN. Set the scope IP under **Tools → SCPI scope** (host, port, channels). Leave the IP blank and the SCPI controls stay hidden.
-
-When configured, **Analyzer**, **FFT**, and **Measure** show a **Start** that talks to the Rigol over TCP: bandwidth limit, Normal acquire, scale, timebase, and memory, then RAW WORD on both channels. SCPI spectra paint beside Live (CH1→1, CH2→2; hues shifted from A/B). Dynamic Range uses **100k** memory so the audio band is not oversampled. Measure tabs **1** / **2** read the Rigol `:MEASure:ITEM?` engine (Vpp, VRMS, Freq, Period, duty) rather than PC estimates from RAW WORD. **SCPI Save** / **SCPI Copy** under the plot grab the Rigol display. USB audio capture keeps running.
-
-### MCP server
-
-Off until you turn on **Tools → MCP → SERVER ON**. The app itself is the MCP server. Cursor, Claude, or any HTTP client on localhost can drive the lab.
-
-- Localhost only (`127.0.0.1`), port **18766** unless you change it (`S16N_LAB_CONTROL_PORT`; **18765** is used by s16n-hud)
-- Streamable HTTP MCP at `/mcp`, plus REST under `/v1/*`
-- Read live state, including spectrograph peak labels, Analyzer numbers, and the `scpi` snapshot
-- Change mode, triggers, scales, filters, `analyzer_*`, and `scpi_*` settings
-- Switch **Source** between live, a demo, or a WAV/FLAC/MP3 file; start, stop, or retune the MCP tone (`lab_tone`); run or stop the Analyzer stimulus
-- Drive the Rigol path with **`lab_scpi`** (analyzer / FFT / measure / display shot)
-- Capture the plot as **PNG**, or the live input as **CSV** / **WAV**
-- Tools: `lab_get`, `lab_set`, `lab_measure`, `lab_source`, `lab_tone`, `lab_analyzer`, `lab_scpi`, `lab_capture`, `lab_help`
-- Hosts that only spawn a command can use `s16n-audio-lab --mcp` (stdio bridge that forwards to the running app)
-
-### AWG
-
-Dual-channel generator on the selected playback device (about **0.1 Hz–20 kHz**). CH1 and CH2 each get a full control column; the CRT shows a Y-T or X-Y preview of the programmed waves.
-
-- **Wave:** Sine, square, triangle, ramp up/down, pulse, noise, pink, DC, sinc, exp rise/fall, Gaussian, ECG
-- **Mode per channel:** Continuous, Modulation (AM / FM / PM / PWM / FSK), Sweep (lin or log), Burst (N-cycle or infinite)
-- Amp (Vpp), offset, phase, duty / symmetry where the wave needs them
-- **Coupling / route:** frequency and amplitude couple with ½× / 1× / 2× ratio; route L/R, CH1, CH2, or Mix; master level; Align phase; Copy CH2 from CH1
-- **Start** / **Stop** on the IO output device. Output keeps running when you change display mode; Analyzer Start, MCP tone start, or Monitor on will take the DAC instead
+  <div class="tabs__panel" role="tabpanel" id="al-panel-yt" aria-labelledby="al-tab-yt" hidden markdown="1">
 
 ### Y-T
 
@@ -153,6 +145,10 @@ Dual-channel generator on the selected playback device (about **0.1 Hz–20 kHz*
 
 ![Audio Lab Y-T with Time / div, A/B Y, Auto scale, and the Control panel](/assets/images/turntable-audio/howto-controls-yt.png){: .center-image }
 
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-xy" aria-labelledby="al-tab-xy" hidden markdown="1">
+
 ### X-Y
 
 - Its own time window
@@ -160,6 +156,10 @@ Dual-channel generator on the selected playback device (about **0.1 Hz–20 kHz*
 - **Phase Aid** draws a line through the figure and tints it (one color in phase, another out of phase)
 
 ![Audio Lab X-Y with Phase Aid on a fat azimuth ellipse](/assets/images/turntable-audio/howto-azimuth-xy.png){: .center-image }
+
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-fft" aria-labelledby="al-tab-fft" hidden markdown="1">
 
 ### FFT
 
@@ -176,18 +176,9 @@ Dual-channel generator on the selected playback device (about **0.1 Hz–20 kHz*
 
 ![Audio Lab FFT with Magnitude dB, Log X, and Average Off](/assets/images/turntable-audio/howto-controls-fft.png){: .center-image }
 
-### Analyzer
+  </div>
 
-AES17-style numbers with a live spectrum. The app generates the test tone; loop that output into the USB ADC or into whatever you are measuring. The **4% THD**, **IMD**, and **Crosstalk** examples open this mode with nothing plugged in.
-
-- **THD** splits the view into **THD** and **THD+N** from 1 kHz at −1 dBFS (unweighted or A-weighted)
-- **IMD** is **SMPTE** (60 Hz + 7 kHz, 4:1) or **CCIF** (19 and 20 kHz; CCIF wants 44.1 kHz or higher)
-- **Crosstalk:** 1 kHz on one side; drive **L→R** or **R→L**; quiet channel vs driven channel in dB at 1 kHz
-- **Dynamic Range** (AES17): 1 kHz at −60 dBFS, notched, A-weighted noise against digital full scale
-
-![Audio Lab Analyzer THD / THD+N](/assets/images/turntable-audio/howto-analyzer-thd.png){: .center-image }
-
-![Audio Lab Analyzer Crosstalk L→R](/assets/images/turntable-audio/howto-analyzer-xtalk.png){: .center-image }
+  <div class="tabs__panel" role="tabpanel" id="al-panel-sg" aria-labelledby="al-tab-sg" hidden markdown="1">
 
 ### Spectrograph
 
@@ -202,6 +193,10 @@ AES17-style numbers with a live spectrum. The app generates the test tone; loop 
 
 ![Audio Lab Spectrograph with Y axis, Channel, Sharp, and the scrub overview](/assets/images/turntable-audio/howto-controls-sg.png){: .center-image }
 
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-wf" aria-labelledby="al-tab-wf" hidden markdown="1">
+
 ### Wow and flutter
 
 - Standards: **DIN, JIS, NAB, CCIR, AES 2σ, Unweighted**
@@ -212,6 +207,41 @@ AES17-style numbers with a live spectrum. The app generates the test tone; loop 
 
 ![Audio Lab W&amp;F on DIN, 3150 Hz, eccentricity 33](/assets/images/turntable-audio/howto-wf-turntable.png){: .center-image }
 
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-analyzer" aria-labelledby="al-tab-analyzer" hidden markdown="1">
+
+### Analyzer
+
+AES17-style numbers with a live spectrum. The app generates the test tone; loop that output into the USB ADC or into whatever you are measuring. The **4% THD**, **IMD**, and **Crosstalk** examples open this mode with nothing plugged in.
+
+- **THD** splits the view into **THD** and **THD+N** from 1 kHz at −1 dBFS (unweighted or A-weighted)
+- **IMD** is **SMPTE** (60 Hz + 7 kHz, 4:1) or **CCIF** (19 and 20 kHz; CCIF wants 44.1 kHz or higher)
+- **Crosstalk:** 1 kHz on one side; drive **L→R** or **R→L**; quiet channel vs driven channel in dB at 1 kHz
+- **Dynamic Range** (AES17): 1 kHz at −60 dBFS, notched, A-weighted noise against digital full scale
+
+![Audio Lab Analyzer THD / THD+N](/assets/images/turntable-audio/howto-analyzer-thd.png){: .center-image }
+
+![Audio Lab Analyzer Crosstalk L→R](/assets/images/turntable-audio/howto-analyzer-xtalk.png){: .center-image }
+
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-awg" aria-labelledby="al-tab-awg" hidden markdown="1">
+
+### AWG
+
+Dual-channel generator on the selected playback device (about **0.1 Hz–20 kHz**). CH1 and CH2 each get a full control column; the CRT shows a Y-T or X-Y preview of the programmed waves.
+
+- **Wave:** Sine, square, triangle, ramp up/down, pulse, noise, pink, DC, sinc, exp rise/fall, Gaussian, ECG
+- **Mode per channel:** Continuous, Modulation (AM / FM / PM / PWM / FSK), Sweep (lin or log), Burst (N-cycle or infinite)
+- Amp (Vpp), offset, phase, duty / symmetry where the wave needs them
+- **Coupling / route:** frequency and amplitude couple with ½× / 1× / 2× ratio; route L/R, CH1, CH2, or Mix; master level; Align phase; Copy CH2 from CH1
+- **Start** / **Stop** on the IO output device. Output keeps running when you change display mode; Analyzer Start, MCP tone start, or Monitor on will take the DAC instead
+
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-measure" aria-labelledby="al-tab-measure" hidden markdown="1">
+
 ### Measure and cursors
 
 Side panels are **Control, Measure, Source, Tools**.
@@ -221,6 +251,38 @@ Side panels are **Control, Measure, Source, Tools**.
 - Cursors work on Y-T, FFT, and Spectrograph. Drag A and B; Y-T also has a Y pair. Units follow the mode
 
 ![Audio Lab Y-T with Cursors on and Measure showing Δt and ΔV](/assets/images/turntable-audio/howto-controls-cursors.png){: .center-image }
+
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-scpi" aria-labelledby="al-tab-scpi" hidden markdown="1">
+
+### SCPI scope
+
+Optional parallel path to a **Rigol DHO** on the LAN. Set the scope IP under **Tools → SCPI scope** (host, port, channels). Leave the IP blank and the SCPI controls stay hidden.
+
+When configured, **Analyzer**, **FFT**, and **Measure** show a **Start** that talks to the Rigol over TCP: bandwidth limit, Normal acquire, scale, timebase, and memory, then RAW WORD on both channels. SCPI spectra paint beside Live (CH1→1, CH2→2; hues shifted from A/B). Dynamic Range uses **100k** memory so the audio band is not oversampled. Measure tabs **1** / **2** read the Rigol `:MEASure:ITEM?` engine (Vpp, VRMS, Freq, Period, duty) rather than PC estimates from RAW WORD. **SCPI Save** / **SCPI Copy** under the plot grab the Rigol display. USB audio capture keeps running.
+
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-mcp" aria-labelledby="al-tab-mcp" hidden markdown="1">
+
+### MCP server
+
+Off until you turn on **Tools → MCP → SERVER ON**. The app itself is the MCP server. Cursor, Claude, or any HTTP client on localhost can drive the lab.
+
+- Localhost only (`127.0.0.1`), port **18766** unless you change it (`S16N_LAB_CONTROL_PORT`; **18765** is used by s16n-hud)
+- Streamable HTTP MCP at `/mcp`, plus REST under `/v1/*`
+- Read live state, including spectrograph peak labels, Analyzer numbers, and the `scpi` snapshot
+- Change mode, triggers, scales, filters, `analyzer_*`, and `scpi_*` settings
+- Switch **Source** between live, a demo, or a WAV/FLAC/MP3 file; start, stop, or retune the MCP tone (`lab_tone`); run or stop the Analyzer stimulus
+- Drive the Rigol path with **`lab_scpi`** (analyzer / FFT / measure / display shot)
+- Capture the plot as **PNG**, or the live input as **CSV** / **WAV**
+- Tools: `lab_get`, `lab_set`, `lab_measure`, `lab_source`, `lab_tone`, `lab_analyzer`, `lab_scpi`, `lab_capture`, `lab_help`
+- Hosts that only spawn a command can use `s16n-audio-lab --mcp` (stdio bridge that forwards to the running app)
+
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-examples" aria-labelledby="al-tab-examples" hidden markdown="1">
 
 ### Built-in examples
 
@@ -254,7 +316,11 @@ The handshake, then the carrier. Probe tones show up as bars, then the data burs
 <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-dialup.webm' | relative_url }}">
 </video>
 
+  </div>
+</div>
+
 ### Linux
+{:#linux}
 
 x86_64. Needs **glibc 2.35** or newer (Ubuntu 22.04, Debian 12, Fedora 36, and similar).
 
@@ -275,6 +341,7 @@ sudo apt install libasound2 libgtk-3-0 libxkbcommon0 libxcb-shape0 libxcb-xfixes
 </div>
 
 ### macOS
+{:#macos}
 
 Apple Silicon `.dmg`. Not notarized, so Gatekeeper will stop the first launch.
 

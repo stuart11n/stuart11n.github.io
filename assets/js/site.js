@@ -125,4 +125,51 @@
       link.classList.toggle("is-active", link.getAttribute("data-filter") === filter);
     });
   }
+
+  // Underline tabs (.tabs / .tabs__list / .tabs__tab / .tabs__panel)
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs"), function (root) {
+    var list = root.querySelector(".tabs__list");
+    if (!list) return;
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (tab) {
+      return document.getElementById(tab.getAttribute("aria-controls"));
+    });
+
+    function activate(index, focusTab) {
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+        if (panels[i]) panels[i].hidden = !on;
+      });
+      if (focusTab) tabs[index].focus();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () {
+        activate(i, false);
+      });
+      tab.addEventListener("keydown", function (event) {
+        var next = i;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+          next = (i + 1) % tabs.length;
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+          next = (i - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          next = 0;
+        } else if (event.key === "End") {
+          next = tabs.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        activate(next, true);
+      });
+    });
+
+    var selected = tabs.findIndex(function (tab) {
+      return tab.getAttribute("aria-selected") === "true";
+    });
+    activate(selected >= 0 ? selected : 0, false);
+  });
 })();
