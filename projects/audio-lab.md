@@ -1,9 +1,9 @@
 ---
 layout: post
 title: Audio Lab
-subtitle: "A desktop scope, spectrum analyzer, wow & flutter meter, and AES17-style distortion meter for USB line-in."
+subtitle: "A desktop scope, spectrum analyzer, dual-channel AWG, wow & flutter meter, and AES17-style distortion meter for USB line-in."
 description: >-
-  Desktop audio lab for USB line-in: Y-T and X-Y scopes, FFT, spectrograph, wow & flutter, and an AES17-style analyzer (THD, IMD, crosstalk, dynamic range). Optional Rigol SCPI parallel path. Windows, Linux, and macOS. Triggers, cursors, notch filtering, PNG/WebM export, file sources, and a local MCP server.
+  Desktop audio lab for USB line-in: Y-T and X-Y scopes, FFT, spectrograph, dual-channel AWG (waveforms, mod, sweep, burst), wow & flutter, and an AES17-style analyzer (THD, IMD, crosstalk, dynamic range). Optional Rigol SCPI parallel path. Windows, Linux, and macOS. Triggers, cursors, notch filtering, PNG/WebM export, file sources, and a local MCP server.
 image: /assets/images/turntable-audio/scope-hero.jpg
 permalink: /projects/audio-lab/
 homepage: true
@@ -56,13 +56,16 @@ keywords:
   - SCPI
   - Rigol
   - automation
-card_desc: "Desktop scope, spectrum, wow & flutter, and distortion meter for USB line-in."
+  - AWG
+  - function generator
+  - arbitrary waveform
+card_desc: "Desktop scope, spectrum, dual-channel AWG, wow & flutter, and distortion meter for USB line-in."
 card_wide: true
 ---
 
 ![Audio Lab FFT color grade on the Comb demo](/assets/images/turntable-audio/scope-hero.jpg){: .center-image }
 
-Plug a tape deck or phono stage into a USB line input and Audio Lab shows what that signal is doing. You get a normal scope trace, an X-Y view (I use that for head azimuth), a spectrum, a scrolling spectrograph, wow and flutter, and an AES17-style distortion meter covering THD, IMD, crosstalk, and dynamic range. It is audio-band only; the top of the plot is half the sample rate the ADC actually opened at.
+Plug a tape deck or phono stage into a USB line input and Audio Lab shows what that signal is doing. You get a normal scope trace, an X-Y view (I use that for head azimuth), a spectrum, a scrolling spectrograph, a dual-channel AWG on the same CRT, wow and flutter, and an AES17-style distortion meter covering THD, IMD, crosstalk, and dynamic range. It is audio-band only; the top of the plot is half the sample rate the ADC actually opened at.
 
 I use it on the turntable and the cassette deck for azimuth, anti-skate, and figuring out whether a wow number is the belt or a record with an off-center hole. Built-in examples run with no gear attached, and the [web version](https://scope.s16n.com) is the same idea in a browser. Step-by-step procedures for a test tape or test record are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
 
@@ -86,12 +89,13 @@ The default window is about 1280×800 and will not go narrower than 1280.
 - **Spectrograph** — waterfall (time across, frequency up)
 - **W&amp;F** — wow and flutter, plus the demodulated wobble
 - **Analyzer** — THD / THD+N, IMD, crosstalk, dynamic range
+- **AWG** — dual-channel arbitrary waveform generator with a CRT preview
 
 ### Input and monitoring
 
 - **Source:** Live, Example, or **FILE** (loops a mono or stereo WAV, FLAC, or MP3 from disk), the device list, **Max Input Level** (dBV at 0 dBFS, remembered per device), and **Channel B sample trim** from −10 to +10
-- **Tools:** a tone generator on the default playback device (level, a few frequencies, Start / Stop), plus optional **SCPI scope** settings for a Rigol on the LAN
-- **Audio** plays the analyzed signal through the speakers (off unless you enable it)
+- **IO / Tools:** playback device and digital **Level** for Analyzer / MCP tone; optional **SCPI scope** settings for a Rigol on the LAN. Everyday stimulus lives in **AWG** mode
+- **Audio** (Monitor) plays the analyzed signal through the speakers (off unless you enable it)
 - **AC** or **DC** coupling
 - Notch filter: on/off, frequency, Q, and invert so it passes a band instead of cutting one (the plot marks S or P)
 - The frequency ceiling follows the device’s Nyquist when the sample rate changes
@@ -122,11 +126,21 @@ Off until you turn on **Tools → MCP → SERVER ON**. The app itself is the MCP
 - Streamable HTTP MCP at `/mcp`, plus REST under `/v1/*`
 - Read live state, including spectrograph peak labels, Analyzer numbers, and the `scpi` snapshot
 - Change mode, triggers, scales, filters, `analyzer_*`, and `scpi_*` settings
-- Switch **Source** between live, a demo, or a WAV/FLAC/MP3 file; start, stop, or retune the Tools tone; run or stop the Analyzer stimulus
+- Switch **Source** between live, a demo, or a WAV/FLAC/MP3 file; start, stop, or retune the MCP tone (`lab_tone`); run or stop the Analyzer stimulus
 - Drive the Rigol path with **`lab_scpi`** (analyzer / FFT / measure / display shot)
 - Capture the plot as **PNG**, or the live input as **CSV** / **WAV**
 - Tools: `lab_get`, `lab_set`, `lab_measure`, `lab_source`, `lab_tone`, `lab_analyzer`, `lab_scpi`, `lab_capture`, `lab_help`
 - Hosts that only spawn a command can use `s16n-audio-lab --mcp` (stdio bridge that forwards to the running app)
+
+### AWG
+
+Dual-channel generator on the selected playback device (about **0.1 Hz–20 kHz**). CH1 and CH2 each get a full control column; the CRT shows a Y-T or X-Y preview of the programmed waves.
+
+- **Wave:** Sine, square, triangle, ramp up/down, pulse, noise, pink, DC, sinc, exp rise/fall, Gaussian, ECG
+- **Mode per channel:** Continuous, Modulation (AM / FM / PM / PWM / FSK), Sweep (lin or log), Burst (N-cycle or infinite)
+- Amp (Vpp), offset, phase, duty / symmetry where the wave needs them
+- **Coupling / route:** frequency and amplitude couple with ½× / 1× / 2× ratio; route L/R, CH1, CH2, or Mix; master level; Align phase; Copy CH2 from CH1
+- **Start** / **Stop** on the IO output device. Output keeps running when you change display mode; Analyzer Start, MCP tone start, or Monitor on will take the DAC instead
 
 ### Y-T
 
@@ -212,7 +226,7 @@ Side panels are **Control, Measure, Source, Tools**.
 
 Chirp, 1 kHz, Harmonics, Comb, 4% THD, IMD, Crosstalk, Tape, Sweep, Lissajous, CD eye, Osci, Pink, Turntable, Hello, Aphex, Dial-up.
 
-The [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) covers input level, the tone generator, which ADC I actually use, tape-head azimuth, cartridge crosstalk, wow and flutter on tape and on a turntable, frequency response, anti-skate, and channel balance.
+The [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) covers input level, the AWG, which ADC I actually use, tape-head azimuth, cartridge crosstalk, wow and flutter on tape and on a turntable, frequency response, anti-skate, and channel balance.
 
 ### Example: Lissajous
 

@@ -2,7 +2,7 @@
 layout: post
 title: Audio Lab How to
 description: >-
-  How I use Audio Lab with a USB ADC and a test tape or test record. Level, the tone generator, azimuth, wow and flutter, frequency response, anti-skate, channel balance, Rigol SCPI, and driving it from MCP.
+  How I use Audio Lab with a USB ADC and a test tape or test record. Level, the AWG, azimuth, wow and flutter, frequency response, anti-skate, channel balance, Rigol SCPI, and driving it from MCP.
 image: /assets/images/turntable-audio/scope-hero.jpg
 permalink: /projects/audio-lab/how-to/
 tags:
@@ -34,6 +34,8 @@ keywords:
   - SCPI
   - Rigol
   - automation
+  - AWG
+  - function generator
 ---
 
 These notes explain how to use [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) when you have a real deck in front of you. You need a USB line input and a reference tape or test record. By itself, the app only plays the built-in demos.
@@ -59,7 +61,7 @@ Audio Lab reads whatever stereo device the operating system provides. Choose a c
 - **Behringer UCA202 / UCA222.** Inexpensive RCA line-in, with no mic preamp in the path. They work well after a tape deck or phono stage. Some units need **−1 sample** on **Channel B trim** (Source tab). They can also disappear from the device list without an obvious reason. Verify yours by splitting a single output into both inputs: **X-Y** should show a straight line, not an ellipse.
 - A **Focusrite Scarlett 2i2**, or any other two-input interface with a LINE pad, is fine as long as the inputs are actually switched to line.
 - **48 kHz** is enough for most work. Maximum analyzable frequency follows that device’s Nyquist limit.
-- On **Windows**, Playback and Recording for the same interface must use one sample rate when both Live input and Tools / Analyzer output are open. See [Matched sample rates (Windows)](#matched-sample-rates-windows).
+- On **Windows**, Playback and Recording for the same interface must use one sample rate when both Live input and AWG / Analyzer output are open. See [Matched sample rates (Windows)](#matched-sample-rates-windows).
 - A cartridge still needs a phono stage. Line-in will not apply RIAA equalization for you.
 
 ### Set input level
@@ -70,7 +72,7 @@ A real **2 dBV** calibration is worth doing if you care about the volt numbers. 
 
 ### Controls
 
-Tabs on the right are **Control, Measure, Source, and Tools**. Knobs and channel buttons sit in the middle. Mode buttons are on the right under Control. What you see depends on the active mode: **Y-T**, **X-Y**, **W&amp;F**, **FFT**, **Spectrograph**, or **Analyzer**.
+Tabs on the right are **Control, Measure, Source, and Tools**. Knobs and channel buttons sit in the middle. Mode buttons are on the right under Control. What you see depends on the active mode: **Y-T**, **X-Y**, **W&amp;F**, **FFT**, **Spectrograph**, **Analyzer**, or **AWG**.
 
 ![Audio Lab Y-T with Time / div, A/B Y, Auto scale, Measure, and the Y-T panel](/assets/images/turntable-audio/howto-controls-yt.png){: .center-image }
 
@@ -255,7 +257,7 @@ The built-in **Crosstalk** example shows a fixed **−40 dB** L→R leak. Run it
 ![Audio Lab Analyzer Crosstalk at −40.0 dB L→R on the Crosstalk demo](/assets/images/turntable-audio/howto-analyzer-xtalk.png){: .center-image }
 
 1. Connect the phono stage to the ADC. On **Source → Live**, select that device. Enable **A** and **B** (A left, B right if the leads match).
-2. Open **Analyzer** and set **Test** to **Crosstalk**. For vinyl the **record** is the drive; do not loop the app’s tone into the ADC. Keep Tools output away from the inputs, or mute it in the room.
+2. Open **Analyzer** and set **Test** to **Crosstalk**. For vinyl the **record** is the drive; do not loop the app’s stimulus into the ADC. Keep AWG / Analyzer output away from the inputs, or mute it in the room.
 3. Play the **left-only** band. Set **Drive** to **L→R**. The large number is quiet-over-driven at 1 kHz (right against left). Let it settle.
 4. Nudge azimuth a fraction at a time. You want the **most negative** reading (−25 dB beats −15 dB). With too little twist the quiet channel climbs; past the null it climbs again.
 5. Play the **right-only** band with **Drive** = **R→L** and repeat. A good setup matches in both directions; optimizing one side alone usually hurts the other.
@@ -285,16 +287,19 @@ Use a **1 kHz** or other midband band through the phono stage. A lateral / L+R t
 
 Pink-noise FFT (Pink EQ, **Log** X, Average High) shows the same imbalance across the band when you do not have a dedicated 1 kHz cut.
 
-### Tools
+### AWG
 
-**Tools** is a tone generator on the **default playback** device. Use it as a known signal into loopback, a tape deck’s record path, or another ADC. It does not change live input gain.
+**AWG** mode is the dual-channel generator on the **IO playback** device. Use it as a known signal into loopback, a tape deck’s record path, or another ADC. It does not change live input gain. Output keeps running if you switch to Y-T / FFT / etc.; Analyzer Start, MCP `lab_tone`, or Monitor on will take the DAC instead.
 
-- **Level.** Digital level relative to DAC full scale: **0 dB**, **−10 dB**, or **−20 dB**. The readout is peak dBFS.
-- **Frequency.** **Off**, **3 kHz**, **3150 Hz**, **10 kHz**, **1 kHz**, **Sweep** (20 Hz to 20 kHz and back, logarithmic, 10 s each way), **Pink** (forces Level to −20 dB), or **Custom** (drag the Hz control).
-- **Start** / **Stop.** Begins or ends tone output on the default device.
-- **SCPI scope.** Optional Rigol DHO host / port / channels. Leave the IP blank to hide SCPI controls elsewhere in the app.
+- **CH1 / CH2** side by side: wave, frequency, amplitude (Vpp), offset, phase, Cont / Mod / Sweep / Burst, OUT On, and invert.
+- Waves include sine, square, triangle, ramps, pulse, noise, pink, DC, sinc, exponentials, Gaussian, and ECG.
+- Shared **coupling / route** (freq and amp couple, L/R / CH1 / CH2 / Mix), master level, Align phase, and Copy CH2.
+- CRT preview is **Y-T** or **X-Y**.
+- **Start** / **Stop** on the selected output device.
 
-I use **−10 dB** or **−20 dB** into anything that clips near line level. **0 dB** is for full-scale checks or the [Calibration](#calibration) steps.
+For a simple 1 kHz loopback tone: AWG → CH1 **Sine**, **1000 Hz**, Amp near **2.0 Vpp** for full scale (or lower for headroom), **OUT On**, **Start**. Analyzer still uses the Source/IO **Level** chips (**0 / −10 / −20 dB**) for its own stimulus.
+
+**Tools** holds demos, MCP, and **SCPI scope** (optional Rigol DHO host / port / channels; leave the IP blank to hide SCPI controls elsewhere).
 
 ### SCPI scope
 
@@ -310,7 +315,7 @@ Agents can set `scpi_host` / `scpi_port` / channels with **`lab_set`**, then cal
 
 #### Matched sample rates (Windows)
 
-A UMC202HD (and most USB interfaces) run capture and playback from **one clock**. Windows maintains separate shared formats for Recording and Playback. If they disagree, for example Recording at **192 kHz** and Playback at **44.1 kHz**, Live input may open fine and then **Tools → Start** or **Analyzer → Start** fails with `0x88890008`, because the hardware cannot run two rates at once.
+A UMC202HD (and most USB interfaces) run capture and playback from **one clock**. Windows maintains separate shared formats for Recording and Playback. If they disagree, for example Recording at **192 kHz** and Playback at **44.1 kHz**, Live input may open fine and then **AWG → Start** or **Analyzer → Start** fails with `0x88890008`, because the hardware cannot run two rates at once.
 
 Set both sides to the **same** rate before loopback, sending a tone into a deck, or using the Analyzer stimulus.
 
@@ -336,30 +341,30 @@ This path gives a usable **2 dBV** calibration without an extra meter:
 3. On each device (**Playback** and **Recording**, **Properties**, **Advanced**), choose **2 channels, 24 bit, 192000 Hz**. Use the same settings on both. See [Matched sample rates](#matched-sample-rates-windows).
 
    ![Windows shared format 24 bit, 192000 Hz](/assets/images/turntable-audio/howto-umc-format.png){: .center-image }
-4. In Audio Lab, open **Tools**, set the tone generator to **1 kHz**, and press **Start**.
+4. In Audio Lab, open **AWG**, set CH1 to **Sine** at **1 kHz**, Amp **2.0 Vpp**, master **100%**, **OUT On**, and press **Start**.
 5. On the UMC202HD, set **output** gain to maximum. Set **input** gain around 12 o’clock, just short of clipping.
-6. In Audio Lab, set **Max Input Level** to **2 dBV** and **Output Level** to **0 dB**.
+6. In Audio Lab, set **Max Input Level** to **2 dBV**.
 
-Leave those hardware gains fixed afterward. For everyday tones, drop Tools **Level** to **−10 dB** or **−20 dB**. If you have a true-RMS voltmeter, the two sections below are a more rigorous check.
+Leave those hardware gains fixed afterward. For everyday tones, drop AWG Amp (or master) so you are not slamming the deck. If you have a true-RMS voltmeter, the two sections below are a more rigorous check.
 
 #### Calibrate output to 2 dBV
 
-**Level** is digital only: **0 dB** means 0 dBFS at the DAC. Analog level still depends on the interface knob. Measure the line output with an RMS meter. At **Level** **0 dB**, aim for **+2 dBV** on the meter.
+AWG Amp **2.0 Vpp** at master **100%** is digital full scale at the DAC. Analog level still depends on the interface knob. Measure the line output with an RMS meter and aim for **+2 dBV**.
 
 1. Set interface **output gain to max**, or to the fixed line-out level you will always use.
-2. In **Tools**, set **Level** to **0 dB**, **Frequency** to **1 kHz**, and press **Start**.
+2. In **AWG**, CH1 **Sine**, **1 kHz**, Amp **2.0 Vpp**, master **100%**, **OUT On**, **Start**.
 3. Measure the analog output. **+2 dBV** is **1.259 Vrms**, about **1.26 V**.
-4. If the meter already reads ~1.26 Vrms, you are done. Otherwise trim output gain until it does, then leave that gain fixed so **Level** **0 dB** always means +2 dBV.
+4. If the meter already reads ~1.26 Vrms, you are done. Otherwise trim output gain until it does, then leave that gain fixed so full-scale AWG always means +2 dBV.
 
-After calibration, use **−10 dB** or **−20 dB** for normal work. Full-scale tones into a deck are how you get flat-topped recordings on tape.
+After calibration, use a lower Amp or master for normal work. Full-scale tones into a deck are how you get flat-topped recordings on tape.
 
 #### Calibrate input to 2 dBV
 
 **Max Input Level** answers “what dBV corresponds to 0 dBFS on this ADC?” It scales Y-T and Measure volt labels. It does not move the Windows slider or the hardware input knob.
 
-1. Complete the output calibration above. Run a tone at **Level** **0 dB**, **1 kHz**, with ~1.26 Vrms on the meter.
+1. Complete the output calibration above. Run AWG at Amp **2.0 Vpp**, **1 kHz**, with ~1.26 Vrms on the meter.
 2. On **Source**, set **Max Input Level** to **2 dBV**. Select **Live** on the USB ADC.
-3. Loop the output into the input. In **Tools**, run **1 kHz** at **Level** **0 dB** and **Start**.
+3. Loop the output into the input. Keep AWG running at that full-scale 1 kHz tone.
 4. Open **Y-T** and **Measure**, and read **RMS**. In the Windows mixer, adjust that ADC’s recording level until **RMS** reads about **1.26 V** and the sine is not flat-topped. With **Max Input Level** at **2 dBV**, that means loopback sits at digital full scale and input cal matches output cal.
 
 If you cannot reach 1.26 Vrms without clipping, the pad’s full scale is below +2 dBV. Pick another **Max Input Level** preset that matches what you measured, or attenuate the loopback.
@@ -382,9 +387,9 @@ An agent (Cursor, Claude Desktop, Claude Code) or any HTTP client on localhost c
 
 1. Start the desktop app. Open **Tools**, then **MCP → SERVER ON**. The app listens on `127.0.0.1:18766` (override with `S16N_LAB_CONTROL_PORT`; **18765** is s16n-hud). MCP is at `/mcp`.
 2. Point Cursor or Claude Code at `http://127.0.0.1:18766/mcp`, or launch `s16n-audio-lab --mcp` for hosts that only speak stdio. Tools: `lab_help`, `lab_get`, `lab_measure`, `lab_set`, `lab_source`, `lab_tone`, `lab_analyzer`, `lab_scpi`, `lab_capture`.
-3. Loop the Tools tone into the ADC, or use a live, demo, or file source, so frequency measurements can lock.
+3. Loop the MCP tone or AWG into the ADC, or use a live, demo, or file source, so frequency measurements can lock. UI stimulus is **AWG**; agents still use **`lab_tone`** for a simple tone (starting it stops AWG).
 
-Custom frequencies are plain Hz strings (`"2000"`, `"2500"`). Presets work too (`1k`, `3k`, `3150`, `10k`, `sweep`, `pink`). Levels: `0`, `-10`, `-20`. For Analyzer mode use `display_mode: "analyzer"`, `analyzer_test` (`thd`, `imd`, `xtalk`, `dr`), `analyzer_imd` (`smpte`, `ccif`), and `analyzer_xtalk` (`ltor`, `rtol`), then **`lab_analyzer`** with `action: "run"` (optional `wait_ms`). File input: **`lab_source`** with `mode: "wav"` | `"flac"` | `"mp3"` | `"file"` and an absolute `path`. Rigol: set `scpi_host` via **`lab_set`**, then **`lab_scpi`**. `lab_help` lists what MCP still cannot do (video, colours, math, CRT, deep FFT/SG/W&F knobs).
+Custom frequencies are plain Hz strings (`"2000"`, `"2500"`). Presets work too (`1k`, `3k`, `3150`, `10k`, `sweep`, `pink`). Levels: `0`, `-10`, `-20`. For Analyzer mode use `display_mode: "analyzer"`, `analyzer_test` (`thd`, `imd`, `xtalk`, `dr`), `analyzer_imd` (`smpte`, `ccif`), and `analyzer_xtalk` (`ltor`, `rtol`), then **`lab_analyzer`** with `action: "run"` (optional `wait_ms`). Open AWG with `display_mode: "awg"`. File input: **`lab_source`** with `mode: "wav"` | `"flac"` | `"mp3"` | `"file"` and an absolute `path`. Rigol: set `scpi_host` via **`lab_set`**, then **`lab_scpi`**. `lab_help` lists what MCP still cannot do (video, colours, math, CRT, deep FFT/SG/W&F / AWG knobs).
 
 #### Example: Spectrograph, then a Y-T tone check
 
