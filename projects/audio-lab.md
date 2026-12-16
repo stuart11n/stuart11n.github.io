@@ -79,8 +79,6 @@ The desktop license is a **$20** permanent license through PayPal. Enter the ema
   <a class="btn btn--info" href="{{ '/projects/audio-lab/how-to/' | relative_url }}">How To</a>
 </div>
 
-The default window is about 1280×800 and will not go narrower than 1280.
-
 <div class="tabs" data-tabs>
   <div class="tabs__list" role="tablist" aria-label="Audio Lab features">
     <button type="button" class="tabs__tab" role="tab" id="al-tab-overview" aria-controls="al-panel-overview" aria-selected="true">Overview</button>
@@ -309,3 +307,5 @@ Control-click the app and choose **Open** the first time. Same result.
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab-macos-arm.dmg">Download for macOS ARM</a>
 </div>
+
+*Note: the default window is about 1280×800 and will not go narrower than 1280.*
