@@ -66,6 +66,7 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
     <button type="button" class="tabs__tab" role="tab" id="cn-tab-master" aria-controls="cn-panel-master" aria-selected="false">Master</button>
     <button type="button" class="tabs__tab" role="tab" id="cn-tab-capture" aria-controls="cn-panel-capture" aria-selected="false">Capture</button>
     <button type="button" class="tabs__tab" role="tab" id="cn-tab-label" aria-controls="cn-panel-label" aria-selected="false">Label</button>
+    <button type="button" class="tabs__tab" role="tab" id="cn-tab-ir" aria-controls="cn-panel-ir" aria-selected="false">IR blaster</button>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-process" aria-labelledby="cn-tab-process">
@@ -198,9 +199,6 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
       <li><strong>MARK</strong> (license) inserts a mark at the jog.</li>
       <li>MCP <code>canoe_program_write</code> writes <code>name-01.flac</code>, <code>name-02.flac</code>, … plus <code>.tracks</code> beside the first source.</li>
     </ul>
-    <h3>IR blaster</h3>
-    <p>Master drives tape or MiniDisc decks over infrared through a <strong>canoe-ir</strong> board (LOLIN S2 Mini). Open <strong>REMOTE</strong> with <strong>WIFI</strong> or <strong>COM</strong>; <strong>PING</strong> should return <strong>PONG</strong>. Built-in deck profiles include <strong>DTC-A7</strong>, <strong>MDS-JB930</strong>, and <strong>TC-K679ES</strong>.</p>
-    <p>Full build notes (1 W IR module or discrete LED, TSOP receiver, firmware, and protocol): <strong><a href="{{ '/projects/canoe/ir/' | relative_url }}">Canoe IR blaster</a></strong>.</p>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-capture" aria-labelledby="cn-tab-capture" hidden>
@@ -234,6 +232,12 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
       <li><strong>Contrast spine</strong> fills the spine with the ink color and prints the spine text in the background color.</li>
       <li>Theme artwork keeps its gradients. A changed background color uses a vertical gradient based on that color.</li>
     </ul>
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-ir" aria-labelledby="cn-tab-ir" hidden>
+    <h3>IR blaster</h3>
+    <p>Master drives tape or MiniDisc decks over infrared through a <strong>canoe-ir</strong> board (LOLIN S2 Mini). Open <strong>REMOTE</strong> with <strong>WIFI</strong> or <strong>COM</strong>; <strong>PING</strong> should return <strong>PONG</strong>. Built-in deck profiles include <strong>DTC-A7</strong>, <strong>MDS-JB930</strong>, and <strong>TC-K679ES</strong>.</p>
+    <p>Full build notes (1 W IR module or discrete LED, TSOP receiver, firmware, and protocol): <strong><a href="{{ '/projects/canoe/ir/' | relative_url }}">Canoe IR blaster</a></strong>.</p>
   </div>
 </div>
 
