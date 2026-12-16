@@ -68,197 +68,172 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
     <button type="button" class="tabs__tab" role="tab" id="cn-tab-label" aria-controls="cn-panel-label" aria-selected="false">Label</button>
   </div>
 
-  <div class="tabs__panel" role="tabpanel" id="cn-panel-process" aria-labelledby="cn-tab-process" markdown="1">
-
-### How it works
-
-1. **Drop in files.** Supported formats include MP3, AAC/M4A, ALAC, WAV, FLAC, Vorbis, and MKV. Each file is decoded once in a streaming pass and shown as a card with a spectrogram, average spectrum, and where the encoder ran out of highs.
-2. **Match.** Every pair is time-aligned and compared from 200 Hz to 12 kHz so a harsh low-pass does not make two copies look like unrelated recordings. Tags alone never force a match if the audio disagrees.
-3. **Fingerprint.** Older codecs leave telltales: frame rhythm, filter-bank seams, bands that gate off. A card might read *HE-AAC, 21.5 Hz frame rhythm, 2048-sample SBR frames* even when the container only says MP3.
-4. **Render.** Choose the candidate, set length and fade, toggle repair steps, and write FLAC. Analysis is cached in a `.canoe` file beside the source so reopening the file does not repeat the heavy pass.
-
-### Analysis
-
-- True peak at 4× oversampling, plus runs of flat-topped clips and gaps where level drops out
-- Spectrogram and average spectrum; **ceiling** is the last frequency with real energy; a steep drop there is a **wall** (encoder low-pass)
-- **19 kHz** FM pilot; one pilot anywhere in the set enables **FM mode**
-- Spectral holes; bitrate estimated from file size and duration (header bitrate can lie)
-- ID3v2 and LAME/Xing: encoder string, declared low-pass, source sample rate
-- A prior codec in the audio (not an FFmpeg tag alone) marks a re-encode; a rolled-off low band is scored as a high-pass
-
-### Reading a card
-
-Expand a card to see the full report. The spectrogram is the main view; the frequency plot stays under it; rows below are measurements. Use the expand chip in the corner to fill the wells area (and enlarge the spectrogram); click again to restore the grid.
-
-![Expanded card for 1998-03-08-air-1.mp3 with Gen, Src, Rate, Ceil, Wall, Flick, Holes, Clip, TP, Drop, Pilot, Enc, and tag rows](/assets/images/canoe/stats.png){: .center-image }
-
-- **Header:** Letter (**A**–**D**), name, rank, generation (`#2 Gen 0`), score, short codec line. Well borders and the score share a rank color (green best, then yellow, orange, red). The spectrum under the spectrogram can mark 19 kHz for the pilot.
-- **GEN:** Generation, or *re-encode*, or *different recording*.
-- **SRC:** Suspected signal path (`MP3`, `FM`, `DAT`, `FM → AAC`, etc.) and why (`LAME tag`, `MP3 container`, …).
-- **RATE:** Container, sample rate, average bitrate, CBR / ABR / VBR, duration.
-- **CEILING:** Highest frequency with energy, and how steep the drop is over 500 Hz on each side.
-- **LOW:** How far 20–80 Hz sits below 300–600 Hz; a large positive deficit is a high-pass.
-- **WALL:** Hard low-pass when the edge falls at least 20 dB across 500 Hz; *2nd* marks a second drop lower down.
-- **FLICKER:** Standard deviation of level in the 15–16 kHz band (0 if ceiling is already below 15 kHz).
-- **HOLES:** Bins silent while both neighbors have energy.
-- **CLIP:** Runs of three or more samples at full scale, and how many samples they span.
-- **TRUE PEAK:** Inter-sample peaks; above 0 dBTP means the reconstructed wave exceeds digital full scale.
-- **BALANCE:** Broadband L/R difference; positive means left is louder; red at ≥1 dB; dash for mono or silence.
-- **DROPOUTS:** Very short digital silence after program (hop peak below −60 dBFS, under 0.25 s). Long quiet sections and file tails are not counted.
-- **PILOT:** 19 kHz FM stereo pilot when the tone is ≥6 dB above neighbors and stable.
-- **ENCODER:** Tag encoder string; **Lavf** means the tag was written by FFmpeg.
-- **LAME LOWPASS:** Low-pass claimed in the LAME tag (not the measured ceiling).
-- **SOURCE RATE:** Rate the LAME tag says audio was encoded from; *Mismatch* if it does not match this file.
-- **TITLE / ALBUM / TRACK / ENCODED:** Tags.
-- **RECORDING:** MusicBrainz recording id (a hint only; audio still decides same recording).
-- **ACOUSTID:** Fingerprint id from tags.
-- **COVER ART:** Whether embedded art is present.
-
-Red highlights mean a prior-codec re-encode, clipped runs, high-pass, or true peak over 0 dBTP.
-
-### Same-recording matching
-
-Rough alignment uses the loudness envelope; fine alignment cross-correlates the waveforms. Spectrum comparison stops at 12 kHz on purpose.
-
-Within a cluster, ranking prefers: not a re-encode (prior codec in the audio), then not clipped, then no high-pass, then higher ceiling, then less flicker. A worse copy is never treated as the parent of a better one.
-
-If nothing aligns, the card reads **different recording**.
-
-### Codec fingerprint
-
-Best guess at what processed the audio before the file you are holding.
-
-- **MP3** granule rhythm, including an earlier MP3 at another rate
-- **AAC** and **HE-AAC**
-- **ATRAC1** (MiniDisc SP) and **ATRAC3** (MDLP LP2/LP4): frame rhythm, QMF splits, gated bands
-- **FM → codec** when the 19 kHz pilot remains; **DAT** when the source was 32 or 48 kHz
-
-Thresholds were tuned on synthetic noise, not a large labeled MiniDisc corpus. Treat labels as hints; trust the spectrogram.
-
-### Steps
-
-Step chips reflect the analysis report. The short text on each chip summarizes that line (*no flat-top runs*, *1 holes*, and so on). Disabled chips are gray. The chain order is fixed below. True peak and LUFS share one gain stage after resampling.
-
-| Step | Default | Can be enabled | Caption | What it does |
-|---|---|---|---|---|
-| HPF 5 Hz | On | Always | DC and subsonic, cheap headroom | 5 Hz high-pass removes DC and subsonic rumble. |
-| Declip | On if clip runs were found | Always | *N* flat-top runs / no flat-top runs | Replaces runs of ≥3 full-scale samples with a cubic bridge; peaks stay rebuilt, not clipped again. |
-| Repair gaps | On if gaps were found | Always | *N* gaps / no gaps | A sibling copy fills the gap with 20 ms crossfades when available; short gaps without a sibling are linear bridges; longer gaps fade to quiet noise. |
-| Stitch best segments | Off | Only if another copy is in the same cluster | 20 ms fades at quiet points across the cluster | Each second picks the least-damaged copy; 20 ms crossfades, preferring quiet points unless another copy is clearly cleaner. |
-| Fill spectral holes | On if more than 1 hole per frame | If any holes were found | *N* holes | Empty bins between active neighbors get a tone 12 dB under their geometric mean (typical low-bitrate MP3 birdies). |
-| Notch 19 kHz | On if pilot detected, or FM mode with ceiling above 19 kHz | Pilot present, or FM mode | Pilot detected / FM mode, ceiling still open / no pilot | Narrow 19 kHz notch (Q 30) above 32 kHz only. |
-| FM de-emphasis | Off | FM mode only | Off unless the tuner left pre-emphasis on | Reverses 50 µs or 75 µs FM pre-emphasis. |
-| FM tidy | On in FM mode | FM mode only | Mono below 120 Hz, stereo side LP at 6 kHz | Sums bass to mono; double low-pass on the side channel at 6 kHz to reduce tuner hash. |
-| Rebalance | Off | Stereo, channels differ by ≥0.5 dB | Attenuate the louder channel | One gain on the louder channel from whole-file level; quieter side unchanged. |
-| Extend highs | Off | Ceiling below 14.5 kHz | 44.1/48 outputs only, quiet octave copy | After resample, copies the octave below the ceiling upward toward 20 kHz (−12 dB) only in empty bands; skipped at 32 kHz (DAT mask would remove it). |
-| True peak −0.5 dBTP | **Always on, locked** | Always on | One gain after resample, no limiter | 4× oversampled peak measurement, single gain to −0.5 dBTP, no limiter. |
-| Common LUFS | Off | Always | Only if it stays under the true-peak ceiling | Second gain toward LUFS target (default −23); true-peak limit wins if they conflict. |
-
-### FM
-
-FM mode turns on automatically when any file has the 19 kHz pilot, enabling **Notch 19 kHz**, **FM de-emphasis**, and **FM tidy**. A single wall between 14 and 16.5 kHz is usually broadcast bandwidth, not another encode.
-
-- **FM tidy** mono-sums below 120 Hz and low-passes the stereo difference at 6 kHz.
-- The **FM** chip beside Steps (license) forces FM mode when the pilot is already gone (common after a render). The setting persists until you turn it off.
-- With a pilot, **SRC** shows `FM`, or `FM → AAC` (etc.) when an earlier codec is also detected.
-
-### Length, fade, and Create
-
-![Steps panel: Length 2:00:00, Fade 10 s, Create 32 kHz and 44.1 kHz selected and Process](/assets/images/canoe/steps.png){: .center-image }
-
-- **Length** in `H:MM:SS`; presets **120**, **90**, **60** minutes; **Clear** means full file with no fade.
-- **Fade:** last 1–30 seconds (default 10 s) when length is set and the render reaches that point.
-- **Create:** **32 kHz**, **44.1 kHz**, **48 kHz** (license; 32 and 44.1 on by default; without a license you get 44.1 only).
-- **PROCESS** turns into **STOP** while a render or analysis is running.
-- 32 kHz exports always get the DAT long-play mask (14.5 kHz passband, 16 kHz stopband).
-- Resampler is windowed sinc, linear phase, ~130 dB target.
-- Output is FLAC with processing steps recorded in Vorbis comments.
-- Output names follow the source, e.g. `Essential Mix - 1993-12-04 - Future Sound of London.44k.flac`.
-
-### Monitor
-
-![Monitor bar with the spectrogram jog strip: Output, Exclusive, A / 32 / 44.1 / 48, Stop, Match, and a playhead at 00:13:00](/assets/images/canoe/monitor.png){: .center-image }
-
-- **Output** selects the playback device. **Exclusive** is WASAPI bit-perfect on Windows (license required); otherwise **Shared**. **Awake** (license) prevents sleep during playback.
-- Well chips **A**–**D** switch source playback to that well at the selected rate; the candidate well has a thicker border. **32**, **44.1**, **48** are rendered FLACs when they exist. Stale renders stay selectable; hover explains why.
-- **Match** adjusts source level to match the render’s peak; otherwise listen at whichever is louder.
-- **Jog strip:** full-file spectrogram with draggable playhead.
-- **Stop**, VFD clock, and *stopped* / *playing* state.
-- Exporting the jog spectrogram to PNG requires a license.
-
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-process" aria-labelledby="cn-tab-process">
+    <h3>How it works</h3>
+    <ol>
+      <li><strong>Drop in files.</strong> Supported formats include MP3, AAC/M4A, ALAC, WAV, FLAC, Vorbis, and MKV. Each file is decoded once in a streaming pass and shown as a card with a spectrogram, average spectrum, and where the encoder ran out of highs.</li>
+      <li><strong>Match.</strong> Every pair is time-aligned and compared from 200 Hz to 12 kHz so a harsh low-pass does not make two copies look like unrelated recordings. Tags alone never force a match if the audio disagrees.</li>
+      <li><strong>Fingerprint.</strong> Older codecs leave telltales: frame rhythm, filter-bank seams, bands that gate off. A card might read <em>HE-AAC, 21.5 Hz frame rhythm, 2048-sample SBR frames</em> even when the container only says MP3.</li>
+      <li><strong>Render.</strong> Choose the candidate, set length and fade, toggle repair steps, and write FLAC. Analysis is cached in a <code>.canoe</code> file beside the source so reopening the file does not repeat the heavy pass.</li>
+    </ol>
+    <h3>Analysis</h3>
+    <ul>
+      <li>True peak at 4× oversampling, plus runs of flat-topped clips and gaps where level drops out</li>
+      <li>Spectrogram and average spectrum; <strong>ceiling</strong> is the last frequency with real energy; a steep drop there is a <strong>wall</strong> (encoder low-pass)</li>
+      <li><strong>19 kHz</strong> FM pilot; one pilot anywhere in the set enables <strong>FM mode</strong></li>
+      <li>Spectral holes; bitrate estimated from file size and duration (header bitrate can lie)</li>
+      <li>ID3v2 and LAME/Xing: encoder string, declared low-pass, source sample rate</li>
+      <li>A prior codec in the audio (not an FFmpeg tag alone) marks a re-encode; a rolled-off low band is scored as a high-pass</li>
+    </ul>
+    <h3>Reading a card</h3>
+    <p>Expand a card to see the full report. The spectrogram is the main view; the frequency plot stays under it; rows below are measurements. Use the expand chip in the corner to fill the wells area (and enlarge the spectrogram); click again to restore the grid.</p>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/stats.png' | relative_url }}" alt="Expanded card for 1998-03-08-air-1.mp3 with Gen, Src, Rate, Ceil, Wall, Flick, Holes, Clip, TP, Drop, Pilot, Enc, and tag rows"></p>
+    <ul>
+      <li><strong>Header:</strong> Letter (<strong>A</strong>–<strong>D</strong>), name, rank, generation (<code>#2 Gen 0</code>), score, short codec line. Well borders and the score share a rank color (green best, then yellow, orange, red). The spectrum under the spectrogram can mark 19 kHz for the pilot.</li>
+      <li><strong>GEN:</strong> Generation, or <em>re-encode</em>, or <em>different recording</em>.</li>
+      <li><strong>SRC:</strong> Suspected signal path (<code>MP3</code>, <code>FM</code>, <code>DAT</code>, <code>FM → AAC</code>, etc.) and why (<code>LAME tag</code>, <code>MP3 container</code>, …).</li>
+      <li><strong>RATE:</strong> Container, sample rate, average bitrate, CBR / ABR / VBR, duration.</li>
+      <li><strong>CEILING:</strong> Highest frequency with energy, and how steep the drop is over 500 Hz on each side.</li>
+      <li><strong>LOW:</strong> How far 20–80 Hz sits below 300–600 Hz; a large positive deficit is a high-pass.</li>
+      <li><strong>WALL:</strong> Hard low-pass when the edge falls at least 20 dB across 500 Hz; <em>2nd</em> marks a second drop lower down.</li>
+      <li><strong>FLICKER:</strong> Standard deviation of level in the 15–16 kHz band (0 if ceiling is already below 15 kHz).</li>
+      <li><strong>HOLES:</strong> Bins silent while both neighbors have energy.</li>
+      <li><strong>CLIP:</strong> Runs of three or more samples at full scale, and how many samples they span.</li>
+      <li><strong>TRUE PEAK:</strong> Inter-sample peaks; above 0 dBTP means the reconstructed wave exceeds digital full scale.</li>
+      <li><strong>BALANCE:</strong> Broadband L/R difference; positive means left is louder; red at ≥1 dB; dash for mono or silence.</li>
+      <li><strong>DROPOUTS:</strong> Very short digital silence after program (hop peak below −60 dBFS, under 0.25 s). Long quiet sections and file tails are not counted.</li>
+      <li><strong>PILOT:</strong> 19 kHz FM stereo pilot when the tone is ≥6 dB above neighbors and stable.</li>
+      <li><strong>ENCODER:</strong> Tag encoder string; <strong>Lavf</strong> means the tag was written by FFmpeg.</li>
+      <li><strong>LAME LOWPASS:</strong> Low-pass claimed in the LAME tag (not the measured ceiling).</li>
+      <li><strong>SOURCE RATE:</strong> Rate the LAME tag says audio was encoded from; <em>Mismatch</em> if it does not match this file.</li>
+      <li><strong>TITLE / ALBUM / TRACK / ENCODED:</strong> Tags.</li>
+      <li><strong>RECORDING:</strong> MusicBrainz recording id (a hint only; audio still decides same recording).</li>
+      <li><strong>ACOUSTID:</strong> Fingerprint id from tags.</li>
+      <li><strong>COVER ART:</strong> Whether embedded art is present.</li>
+    </ul>
+    <p>Red highlights mean a prior-codec re-encode, clipped runs, high-pass, or true peak over 0 dBTP.</p>
+    <h3>Same-recording matching</h3>
+    <p>Rough alignment uses the loudness envelope; fine alignment cross-correlates the waveforms. Spectrum comparison stops at 12 kHz on purpose.</p>
+    <p>Within a cluster, ranking prefers: not a re-encode (prior codec in the audio), then not clipped, then no high-pass, then higher ceiling, then less flicker. A worse copy is never treated as the parent of a better one.</p>
+    <p>If nothing aligns, the card reads <strong>different recording</strong>.</p>
+    <h3>Codec fingerprint</h3>
+    <p>Best guess at what processed the audio before the file you are holding.</p>
+    <ul>
+      <li><strong>MP3</strong> granule rhythm, including an earlier MP3 at another rate</li>
+      <li><strong>AAC</strong> and <strong>HE-AAC</strong></li>
+      <li><strong>ATRAC1</strong> (MiniDisc SP) and <strong>ATRAC3</strong> (MDLP LP2/LP4): frame rhythm, QMF splits, gated bands</li>
+      <li><strong>FM → codec</strong> when the 19 kHz pilot remains; <strong>DAT</strong> when the source was 32 or 48 kHz</li>
+    </ul>
+    <p>Thresholds were tuned on synthetic noise, not a large labeled MiniDisc corpus. Treat labels as hints; trust the spectrogram.</p>
+    <h3>Steps</h3>
+    <p>Step chips reflect the analysis report. The short text on each chip summarizes that line (<em>no flat-top runs</em>, <em>1 holes</em>, and so on). Disabled chips are gray. The chain order is fixed below. True peak and LUFS share one gain stage after resampling.</p>
+    <table>
+      <thead>
+        <tr><th>Step</th><th>Default</th><th>Can be enabled</th><th>Caption</th><th>What it does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>HPF 5 Hz</td><td>On</td><td>Always</td><td>DC and subsonic, cheap headroom</td><td>5 Hz high-pass removes DC and subsonic rumble.</td></tr>
+        <tr><td>Declip</td><td>On if clip runs were found</td><td>Always</td><td><em>N</em> flat-top runs / no flat-top runs</td><td>Replaces runs of ≥3 full-scale samples with a cubic bridge; peaks stay rebuilt, not clipped again.</td></tr>
+        <tr><td>Repair gaps</td><td>On if gaps were found</td><td>Always</td><td><em>N</em> gaps / no gaps</td><td>A sibling copy fills the gap with 20 ms crossfades when available; short gaps without a sibling are linear bridges; longer gaps fade to quiet noise.</td></tr>
+        <tr><td>Stitch best segments</td><td>Off</td><td>Only if another copy is in the same cluster</td><td>20 ms fades at quiet points across the cluster</td><td>Each second picks the least-damaged copy; 20 ms crossfades, preferring quiet points unless another copy is clearly cleaner.</td></tr>
+        <tr><td>Fill spectral holes</td><td>On if more than 1 hole per frame</td><td>If any holes were found</td><td><em>N</em> holes</td><td>Empty bins between active neighbors get a tone 12 dB under their geometric mean (typical low-bitrate MP3 birdies).</td></tr>
+        <tr><td>Notch 19 kHz</td><td>On if pilot detected, or FM mode with ceiling above 19 kHz</td><td>Pilot present, or FM mode</td><td>Pilot detected / FM mode, ceiling still open / no pilot</td><td>Narrow 19 kHz notch (Q 30) above 32 kHz only.</td></tr>
+        <tr><td>FM de-emphasis</td><td>Off</td><td>FM mode only</td><td>Off unless the tuner left pre-emphasis on</td><td>Reverses 50 µs or 75 µs FM pre-emphasis.</td></tr>
+        <tr><td>FM tidy</td><td>On in FM mode</td><td>FM mode only</td><td>Mono below 120 Hz, stereo side LP at 6 kHz</td><td>Sums bass to mono; double low-pass on the side channel at 6 kHz to reduce tuner hash.</td></tr>
+        <tr><td>Rebalance</td><td>Off</td><td>Stereo, channels differ by ≥0.5 dB</td><td>Attenuate the louder channel</td><td>One gain on the louder channel from whole-file level; quieter side unchanged.</td></tr>
+        <tr><td>Extend highs</td><td>Off</td><td>Ceiling below 14.5 kHz</td><td>44.1/48 outputs only, quiet octave copy</td><td>After resample, copies the octave below the ceiling upward toward 20 kHz (−12 dB) only in empty bands; skipped at 32 kHz (DAT mask would remove it).</td></tr>
+        <tr><td>True peak −0.5 dBTP</td><td><strong>Always on, locked</strong></td><td>Always on</td><td>One gain after resample, no limiter</td><td>4× oversampled peak measurement, single gain to −0.5 dBTP, no limiter.</td></tr>
+        <tr><td>Common LUFS</td><td>Off</td><td>Always</td><td>Only if it stays under the true-peak ceiling</td><td>Second gain toward LUFS target (default −23); true-peak limit wins if they conflict.</td></tr>
+      </tbody>
+    </table>
+    <h3>FM</h3>
+    <p>FM mode turns on automatically when any file has the 19 kHz pilot, enabling <strong>Notch 19 kHz</strong>, <strong>FM de-emphasis</strong>, and <strong>FM tidy</strong>. A single wall between 14 and 16.5 kHz is usually broadcast bandwidth, not another encode.</p>
+    <ul>
+      <li><strong>FM tidy</strong> mono-sums below 120 Hz and low-passes the stereo difference at 6 kHz.</li>
+      <li>The <strong>FM</strong> chip beside Steps (license) forces FM mode when the pilot is already gone (common after a render). The setting persists until you turn it off.</li>
+      <li>With a pilot, <strong>SRC</strong> shows <code>FM</code>, or <code>FM → AAC</code> (etc.) when an earlier codec is also detected.</li>
+    </ul>
+    <h3>Length, fade, and Create</h3>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/steps.png' | relative_url }}" alt="Steps panel: Length 2:00:00, Fade 10 s, Create 32 kHz and 44.1 kHz selected and Process"></p>
+    <ul>
+      <li><strong>Length</strong> in <code>H:MM:SS</code>; presets <strong>120</strong>, <strong>90</strong>, <strong>60</strong> minutes; <strong>Clear</strong> means full file with no fade.</li>
+      <li><strong>Fade:</strong> last 1–30 seconds (default 10 s) when length is set and the render reaches that point.</li>
+      <li><strong>Create:</strong> <strong>32 kHz</strong>, <strong>44.1 kHz</strong>, <strong>48 kHz</strong> (license; 32 and 44.1 on by default; without a license you get 44.1 only).</li>
+      <li><strong>PROCESS</strong> turns into <strong>STOP</strong> while a render or analysis is running.</li>
+      <li>32 kHz exports always get the DAT long-play mask (14.5 kHz passband, 16 kHz stopband).</li>
+      <li>Resampler is windowed sinc, linear phase, ~130 dB target.</li>
+      <li>Output is FLAC with processing steps recorded in Vorbis comments.</li>
+      <li>Output names follow the source, e.g. <code>Essential Mix - 1993-12-04 - Future Sound of London.44k.flac</code>.</li>
+    </ul>
+    <h3>Monitor</h3>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/monitor.png' | relative_url }}" alt="Monitor bar with the spectrogram jog strip: Output, Exclusive, A / 32 / 44.1 / 48, Stop, Match, and a playhead at 00:13:00"></p>
+    <ul>
+      <li><strong>Output</strong> selects the playback device. <strong>Exclusive</strong> is WASAPI bit-perfect on Windows (license required); otherwise <strong>Shared</strong>. <strong>Awake</strong> (license) prevents sleep during playback.</li>
+      <li>Well chips <strong>A</strong>–<strong>D</strong> switch source playback to that well at the selected rate; the candidate well has a thicker border. <strong>32</strong>, <strong>44.1</strong>, <strong>48</strong> are rendered FLACs when they exist. Stale renders stay selectable; hover explains why.</li>
+      <li><strong>Match</strong> adjusts source level to match the render’s peak; otherwise listen at whichever is louder.</li>
+      <li><strong>Jog strip:</strong> full-file spectrogram with draggable playhead.</li>
+      <li><strong>Stop</strong>, VFD clock, and <em>stopped</em> / <em>playing</em> state.</li>
+      <li>Exporting the jog spectrogram to PNG requires a license.</li>
+    </ul>
   </div>
 
-  <div class="tabs__panel" role="tabpanel" id="cn-panel-master" aria-labelledby="cn-tab-master" hidden markdown="1">
-
-### Master
-
-Lay out WAV or FLAC files in play order. A file splits only when it crosses the target length. Changing the list, target, or fade rebuilds the plan. Parts can play live from sources (with fades) before anything is written to disk.
-
-![Canoe Program with a file list, a 74 minute target, two planned parts, and the monitor jog](/assets/images/canoe/program.png){: .center-image }
-
-- **Artist**, **Title**, and **Date** sit above the file list. Title follows the first file name until edited. Date follows a date in that name until edited. The same fields appear on Label and Capture.
-- **ADD FILE** / **CLEAR**; each row has **CUE**, **UP**, **DOWN**, and trash (confirm before remove). **CUE** imports a cue sheet or `H:MM:SS title` list; times past a file continue on later files. Marks save beside the source.
-- Each mark has play and delete (both confirm). The active mark highlights and the list follows the jog unless you scroll manually. Long titles abbreviate vowels so rows stay readable (e.g. “Th Ftr Snd of Lndn”).
-- **Medium:** DAT, MiniDisc, cassette, or CD. Target chips follow the medium. DAT uses **60**, **120**, and **180** minutes, or **120**, **240**, and **360** when the first file is 32 kHz long-play. MiniDisc uses **74** and **80**. Cassette chips **60**, **80**, and **90** set one side to half that length. CD uses **74** and **90**. The size shown is at the file’s native rate (74 minutes of that Essential Mix was about 783 MB).
-- DAT shows **SP** or **LP** beside the medium. **LP** means the first file is 32 kHz.
-- **Fixed** cuts on the clock with fades across joins. **Adaptive** (license) searches backward for quiet spots or mix points inside a window. Fade 1–30 s.
-- **Parts** lists length, size, cut reason (*cut at the target*, *end*, *quiet, 12s early*, …), and mark count. Numbered chips on the Master bar play a part live.
-- Closing a well on Process asks for confirmation; disk files are not deleted.
-- **REMOTE** (collapsible): green dot when linked. **WIFI** (**Host**, **Port** **9750**) or **COM** (**SCAN**, port, **9600** / **115200**). **OPEN**, **PING**, **Deck** profile. Deck keys send IR only. **Log** shows traffic; timestamps reset during **SYNC REC**. Hardware and wiring: [Canoe IR blaster]({{ '/projects/canoe/ir/' | relative_url }}).
-- **SYNC REC** (license) when REC is available on the profile and the link is open. Unarmed, **SELECTED** and part chips are monitor-only. Armed, the next play sends **REC**, ten seconds of pre-roll to clear the tape header, then audio with marks. Master stays locked until **END ID** → **STOP** on the link completes or you click **STOP** on the Master bar three times.
-- After **SYNC REC**, **AUTO ID** flashes yellow until the next button. On a long-play DAT source, **LP** flashes beside it.
-- While a part plays, the readout shows the part, the current mark number, and the current track name.
-- When the next timed IR command is more than 1 second and less than 10 seconds away, the REMOTE strip flashes yellow. The blaster warning LED on GPIO 13 flashes with it.
-- **MARK** (license) inserts a mark at the jog.
-- MCP `canoe_program_write` writes `name-01.flac`, `name-02.flac`, … plus `.tracks` beside the first source.
-
-### IR blaster
-
-Master drives tape or MiniDisc decks over infrared through a **canoe-ir** board (LOLIN S2 Mini). Open **REMOTE** with **WIFI** or **COM**; **PING** should return **PONG**. Built-in deck profiles include **DTC-A7**, **MDS-JB930**, and **TC-K679ES**.
-
-Full build notes (1 W IR module or discrete LED, TSOP receiver, firmware, and protocol): **[Canoe IR blaster]({{ '/projects/canoe/ir/' | relative_url }})**.
-
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-master" aria-labelledby="cn-tab-master" hidden>
+    <h3>Master</h3>
+    <p>Lay out WAV or FLAC files in play order. A file splits only when it crosses the target length. Changing the list, target, or fade rebuilds the plan. Parts can play live from sources (with fades) before anything is written to disk.</p>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/program.png' | relative_url }}" alt="Canoe Program with a file list, a 74 minute target, two planned parts, and the monitor jog"></p>
+    <ul>
+      <li><strong>Artist</strong>, <strong>Title</strong>, and <strong>Date</strong> sit above the file list. Title follows the first file name until edited. Date follows a date in that name until edited. The same fields appear on Label and Capture.</li>
+      <li><strong>ADD FILE</strong> / <strong>CLEAR</strong>; each row has <strong>CUE</strong>, <strong>UP</strong>, <strong>DOWN</strong>, and trash (confirm before remove). <strong>CUE</strong> imports a cue sheet or <code>H:MM:SS title</code> list; times past a file continue on later files. Marks save beside the source.</li>
+      <li>Each mark has play and delete (both confirm). The active mark highlights and the list follows the jog unless you scroll manually. Long titles abbreviate vowels so rows stay readable (e.g. “Th Ftr Snd of Lndn”).</li>
+      <li><strong>Medium:</strong> DAT, MiniDisc, cassette, or CD. Target chips follow the medium. DAT uses <strong>60</strong>, <strong>120</strong>, and <strong>180</strong> minutes, or <strong>120</strong>, <strong>240</strong>, and <strong>360</strong> when the first file is 32 kHz long-play. MiniDisc uses <strong>74</strong> and <strong>80</strong>. Cassette chips <strong>60</strong>, <strong>80</strong>, and <strong>90</strong> set one side to half that length. CD uses <strong>74</strong> and <strong>90</strong>. The size shown is at the file’s native rate (74 minutes of that Essential Mix was about 783 MB).</li>
+      <li>DAT shows <strong>SP</strong> or <strong>LP</strong> beside the medium. <strong>LP</strong> means the first file is 32 kHz.</li>
+      <li><strong>Fixed</strong> cuts on the clock with fades across joins. <strong>Adaptive</strong> (license) searches backward for quiet spots or mix points inside a window. Fade 1–30 s.</li>
+      <li><strong>Parts</strong> lists length, size, cut reason (<em>cut at the target</em>, <em>end</em>, <em>quiet, 12s early</em>, …), and mark count. Numbered chips on the Master bar play a part live.</li>
+      <li>Closing a well on Process asks for confirmation; disk files are not deleted.</li>
+      <li><strong>REMOTE</strong> (collapsible): green dot when linked. <strong>WIFI</strong> (<strong>Host</strong>, <strong>Port</strong> <strong>9750</strong>) or <strong>COM</strong> (<strong>SCAN</strong>, port, <strong>9600</strong> / <strong>115200</strong>). <strong>OPEN</strong>, <strong>PING</strong>, <strong>Deck</strong> profile. Deck keys send IR only. <strong>Log</strong> shows traffic; timestamps reset during <strong>SYNC REC</strong>. Hardware and wiring: <a href="{{ '/projects/canoe/ir/' | relative_url }}">Canoe IR blaster</a>.</li>
+      <li><strong>SYNC REC</strong> (license) when REC is available on the profile and the link is open. Unarmed, <strong>SELECTED</strong> and part chips are monitor-only. Armed, the next play sends <strong>REC</strong>, ten seconds of pre-roll to clear the tape header, then audio with marks. Master stays locked until <strong>END ID</strong> → <strong>STOP</strong> on the link completes or you click <strong>STOP</strong> on the Master bar three times.</li>
+      <li>After <strong>SYNC REC</strong>, <strong>AUTO ID</strong> flashes yellow until the next button. On a long-play DAT source, <strong>LP</strong> flashes beside it.</li>
+      <li>While a part plays, the readout shows the part, the current mark number, and the current track name.</li>
+      <li>When the next timed IR command is more than 1 second and less than 10 seconds away, the REMOTE strip flashes yellow. The blaster warning LED on GPIO 13 flashes with it.</li>
+      <li><strong>MARK</strong> (license) inserts a mark at the jog.</li>
+      <li>MCP <code>canoe_program_write</code> writes <code>name-01.flac</code>, <code>name-02.flac</code>, … plus <code>.tracks</code> beside the first source.</li>
+    </ul>
+    <h3>IR blaster</h3>
+    <p>Master drives tape or MiniDisc decks over infrared through a <strong>canoe-ir</strong> board (LOLIN S2 Mini). Open <strong>REMOTE</strong> with <strong>WIFI</strong> or <strong>COM</strong>; <strong>PING</strong> should return <strong>PONG</strong>. Built-in deck profiles include <strong>DTC-A7</strong>, <strong>MDS-JB930</strong>, and <strong>TC-K679ES</strong>.</p>
+    <p>Full build notes (1 W IR module or discrete LED, TSOP receiver, firmware, and protocol): <strong><a href="{{ '/projects/canoe/ir/' | relative_url }}">Canoe IR blaster</a></strong>.</p>
   </div>
 
-  <div class="tabs__panel" role="tabpanel" id="cn-panel-capture" aria-labelledby="cn-tab-capture" hidden markdown="1">
-
-### Capture
-
-Windows records in WASAPI shared mode. macOS records Core Audio inputs, a loopback of each output device, and **Capture from app** (license). Both write FLAC. The source list shows physical inputs, **Loopback** devices for each playback endpoint, and applications that can be recorded.
-
-macOS system and application capture need macOS 14.2 or later. The first capture asks for microphone access, and loopback or app capture also asks for system audio recording.
-
-A live Capture from a streaming service. The frequency response looks good. No cutoff. A good source.
-
-![Capture recording a stream: spectrum flat out past 16 kHz, rolling FFT underneath, name and paths blurred](/assets/images/canoe/capture.png){: .center-image }
-
-- **Artist**, **Title**, and **Date** match Master and Label. The file name is those values joined with ` - `, leaving out any that are empty. The FLAC is tagged with ARTIST, TITLE, and DATE.
-- **Device** and **REFRESH** when no session is open.
-- **Folder** defaults to `Music\Canoe Capture` on Windows and `Music/Canoe Capture` on macOS; **FOLDER** changes it.
-- **PREVIEW** opens the device and draws **Spectrum** and **Rolling FFT** without writing.
-- **REC** writes FLAC. Clock shows `00:00:00` and flashes until the first audible frame, then counts captured time; band meter beside the clock.
-- **AWAKE** (license) prevents idle sleep during preview or capture.
-- Leading silence is trimmed; 20 s of trailing silence ends the take (trimmed). Empty takes are discarded.
-- **STOP** ends early and keeps the file if any audio was captured.
-
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-capture" aria-labelledby="cn-tab-capture" hidden>
+    <h3>Capture</h3>
+    <p>Windows records in WASAPI shared mode. macOS records Core Audio inputs, a loopback of each output device, and <strong>Capture from app</strong> (license). Both write FLAC. The source list shows physical inputs, <strong>Loopback</strong> devices for each playback endpoint, and applications that can be recorded.</p>
+    <p>macOS system and application capture need macOS 14.2 or later. The first capture asks for microphone access, and loopback or app capture also asks for system audio recording.</p>
+    <p>A live Capture from a streaming service. The frequency response looks good. No cutoff. A good source.</p>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/capture.png' | relative_url }}" alt="Capture recording a stream: spectrum flat out past 16 kHz, rolling FFT underneath, name and paths blurred"></p>
+    <ul>
+      <li><strong>Artist</strong>, <strong>Title</strong>, and <strong>Date</strong> match Master and Label. The file name is those values joined with <code> - </code>, leaving out any that are empty. The FLAC is tagged with ARTIST, TITLE, and DATE.</li>
+      <li><strong>Device</strong> and <strong>REFRESH</strong> when no session is open.</li>
+      <li><strong>Folder</strong> defaults to <code>Music\Canoe Capture</code> on Windows and <code>Music/Canoe Capture</code> on macOS; <strong>FOLDER</strong> changes it.</li>
+      <li><strong>PREVIEW</strong> opens the device and draws <strong>Spectrum</strong> and <strong>Rolling FFT</strong> without writing.</li>
+      <li><strong>REC</strong> writes FLAC. Clock shows <code>00:00:00</code> and flashes until the first audible frame, then counts captured time; band meter beside the clock.</li>
+      <li><strong>AWAKE</strong> (license) prevents idle sleep during preview or capture.</li>
+      <li>Leading silence is trimmed; 20 s of trailing silence ends the take (trimmed). Empty takes are discarded.</li>
+      <li><strong>STOP</strong> ends early and keeps the file if any audio was captured.</li>
+    </ul>
   </div>
 
-  <div class="tabs__panel" role="tabpanel" id="cn-panel-label" aria-labelledby="cn-tab-label" hidden markdown="1">
-
-### Label
-
-**Label** (license) builds a printable J-card from the Master artist, title, date, and track lists. The preview fills the window and scales to fit. **SAVE PDF** writes the card, named from the artist, title, and date. **PRINT** opens the print dialog. Label stays available while Process, Master, or Capture is busy, and you can return to the busy tab without stopping playback or capture.
-
-![Example cassette J-card with a dark spine, artist and title, and track lists for both sides](/assets/images/canoe/cassette-jcard.png){: .center-image }
-
-- **Artist**, **Title**, and **Date** match Master and Capture. Editing any copy updates the others.
-- The spine reads artist, title, and date, with the date aligned to the right.
-- The card follows the Master medium: DAT, MiniDisc, cassette, or CD. A CD card is the tray card plus a 120 × 120 mm front insert.
-- **Theme:** Air, Dawn, Goa, Night, Navy, or Slate. Choosing a different theme resets Background, Ink, Accent 1, and Accent 2 to that theme's colors.
-- **Motif:** Theme, Sweep, Disc, Ring, Wave, Ridge, Mandala, or None.
-- **Contrast spine** fills the spine with the ink color and prints the spine text in the background color.
-- Theme artwork keeps its gradients. A changed background color uses a vertical gradient based on that color.
-
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-label" aria-labelledby="cn-tab-label" hidden>
+    <h3>Label</h3>
+    <p><strong>Label</strong> (license) builds a printable J-card from the Master artist, title, date, and track lists. The preview fills the window and scales to fit. <strong>SAVE PDF</strong> writes the card, named from the artist, title, and date. <strong>PRINT</strong> opens the print dialog. Label stays available while Process, Master, or Capture is busy, and you can return to the busy tab without stopping playback or capture.</p>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/cassette-jcard.png' | relative_url }}" alt="Example cassette J-card with a dark spine, artist and title, and track lists for both sides"></p>
+    <ul>
+      <li><strong>Artist</strong>, <strong>Title</strong>, and <strong>Date</strong> match Master and Capture. Editing any copy updates the others.</li>
+      <li>The spine reads artist, title, and date, with the date aligned to the right.</li>
+      <li>The card follows the Master medium: DAT, MiniDisc, cassette, or CD. A CD card is the tray card plus a 120 × 120 mm front insert.</li>
+      <li><strong>Theme:</strong> Air, Dawn, Goa, Night, Navy, or Slate. Choosing a different theme resets Background, Ink, Accent 1, and Accent 2 to that theme's colors.</li>
+      <li><strong>Motif:</strong> Theme, Sweep, Disc, Ring, Wave, Ridge, Mandala, or None.</li>
+      <li><strong>Contrast spine</strong> fills the spine with the ink color and prints the spine text in the background color.</li>
+      <li>Theme artwork keeps its gradients. A changed background color uses a vertical gradient based on that color.</li>
+    </ul>
   </div>
 </div>
 
