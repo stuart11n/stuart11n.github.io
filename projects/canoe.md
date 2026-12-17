@@ -40,9 +40,11 @@ card_desc: "Master DJ sets and live recordings for tape or disc — analyze copi
 card_wide: true
 ---
 
-![Canoe comparing two copies of the same mix, a Gen 1 re-encode next to the Gen 0 earliest copy marked Candidate](/assets/images/canoe/screenshot.png){: .center-image }
+![Canoe Process tab showing the CAPTURE, PROCESS, MASTER, and LABEL header and card A for 1998-03-08-air-1.mp3 with spectrogram, average spectrum showing a 19 kHz pilot, and GEN, SRC, and RATE rows](/assets/images/canoe/screenshot.png){: .center-image }
 
 You often end up with more than one file of the same show: a mix you downloaded twice, a radio capture, or a tape you ripped again because the first MP3 looked wrong. Canoe aligns copies by sound (not by filename), decides which ones are really the same recording, ranks generations, and renders the best copy to FLAC at 32, 44.1, or 48 kHz. I usually pick 32 kHz when I want long-play DAT.
+
+![Canoe Master bar with SYNC REC, STOP, part buttons 01 and 02, SELECTED, MARK, VFD clock, and spectrogram jog strip showing track marks](/assets/images/canoe/master-jog.png){: .center-image }
 
 - Match copies by audio, rank generations, and pick the earliest good one
 - Spectrogram, codec fingerprint, true peak, clips, dropouts, FM pilot
@@ -56,6 +58,8 @@ You often end up with more than one file of the same show: a mix you downloaded 
 ![Example 5-panel Compact Cassette J-card rendered by Canoe in the Sunset theme with City motif, cover on the front panel, and Side A and Side B track lists](/assets/images/canoe/cassette-sunset-city.png){: .center-image }
 
 Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44.1 kHz export and most browsing features are free; a **$20** permanent license on PayPal unlocks the rest. Use the email you paid with and the key you receive. See [License](#license).
+
+![Canoe medium selector bar showing DAT (selected), MiniDisc, Compact Cassette, and Compact Disc logos, SP and LP lamps, and target-length chips 46, 60, 65, 90, and 120](/assets/images/canoe/media-bar.png){: .center-image }
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/canoe-latest/canoe.exe">Download for Windows</a>
