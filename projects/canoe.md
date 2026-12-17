@@ -76,7 +76,7 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-process" aria-labelledby="cn-tab-process">
-    <h3>How it works</h3>
+    <h3>Process</h3>
     <ol>
       <li><strong>Drop in files.</strong> Supported formats include MP3, AAC/M4A, ALAC, WAV, FLAC, Vorbis, and MKV. Each file is decoded once in a streaming pass and shown as a card with a spectrogram, average spectrum, and where the encoder ran out of highs.</li>
       <li><strong>Match.</strong> Every pair is time-aligned and compared from 200 Hz to 12 kHz so a harsh low-pass does not make two copies look like unrelated recordings. Tags alone never force a match if the audio disagrees.</li>
