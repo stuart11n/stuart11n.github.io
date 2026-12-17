@@ -40,7 +40,7 @@ card_desc: "Master DJ sets and live recordings for tape or disc — analyze copi
 card_wide: true
 ---
 
-![Canoe Process tab showing the CAPTURE, PROCESS, MASTER, and LABEL header and card A for 1998-03-08-air-1.mp3 with spectrogram, average spectrum showing a 19 kHz pilot, and GEN, SRC, and RATE rows](/assets/images/canoe/screenshot.png){: .center-image }
+![Canoe comparing two copies of the same mix: card A (1998-03-08-air-1.mp3, #2 Gen 0, score -1.8) next to card B (Essential Mix - 1998-03-08 - Air.mp3, #1 Gen 0, score 14.9)](/assets/images/canoe/screenshot.png){: .center-image }
 
 You often end up with more than one file of the same show: a mix you downloaded twice, a radio capture, or a tape you ripped again because the first MP3 looked wrong. Canoe aligns copies by sound (not by filename), decides which ones are really the same recording, ranks generations, and renders the best copy to FLAC at 32, 44.1, or 48 kHz. I usually pick 32 kHz when I want long-play DAT.
 

@@ -197,7 +197,29 @@
       });
     }
 
-    function go(i) {
+    var timer = null;
+    var paused = false;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var intervalMs = parseInt(root.getAttribute("data-carousel-interval"), 10) || 3000;
+
+    function stopAuto() {
+      if (timer !== null) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (paused || reduceMotion || slides.length < 2) return;
+      timer = setInterval(function () {
+        if (!document.hidden && root.offsetParent !== null) {
+          go(index + 1, false);
+        }
+      }, intervalMs);
+    }
+
+    function go(i, resetTimer) {
       index = ((i % slides.length) + slides.length) % slides.length;
       track.style.transform = "translateX(-" + (index * 100) + "%)";
       slides.forEach(function (slide, si) {
@@ -210,7 +232,18 @@
       if (caption) {
         caption.textContent = slides[index].getAttribute("data-caption") || "";
       }
+      if (resetTimer !== false) startAuto();
     }
+
+    root.addEventListener("mouseenter", function () { paused = true; stopAuto(); });
+    root.addEventListener("mouseleave", function () { paused = false; startAuto(); });
+    root.addEventListener("focusin", function () { paused = true; stopAuto(); });
+    root.addEventListener("focusout", function (event) {
+      if (!root.contains(event.relatedTarget)) {
+        paused = false;
+        startAuto();
+      }
+    });
 
     if (prev) prev.addEventListener("click", function () { go(index - 1); });
     if (next) next.addEventListener("click", function () { go(index + 1); });
