@@ -50,8 +50,8 @@ You often end up with more than one file of the same show: a mix you downloaded 
 - **Master:** target length, track marks, live parts with fades; **Adaptive** (license) can cut on quiet spots or mix points
 - **SYNC REC** (license): record on the deck, 10 s of pre-roll to clear the tape header, then play with IR marks
 - **Capture**: loopback, line-in, or per-app capture (license) to FLAC on Windows and macOS, with spectrum and rolling FFT, leading silence trimmed, and auto-stop after 20 s of quiet
-- Deck control over IR on Wi-Fi or USB (WeMos S2 blaster; Sony / NEC / RC5 profiles)
-- **Label** (license): printable J-cards from the Master artist, title, date, and track lists
+- Deck control over IR on Wi-Fi or USB (LOLIN S3 Mini blaster; Sony / NEC / RC5 profiles)
+- **Label**: printable J-cards, CD bi-fold booklets, and adhesive shell/cartridge sticker sheets from Master or a standalone track list
 
 Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44.1 kHz export and most browsing features are free; a **$20** permanent license on PayPal unlocks the rest. Use the email you paid with and the key you receive. See [License](#license).
 
@@ -87,7 +87,7 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
       <li>A prior codec in the audio (not an FFmpeg tag alone) marks a re-encode; a rolled-off low band is scored as a high-pass</li>
     </ul>
     <h3>Reading a card</h3>
-    <p>Expand a card to see the full report. The spectrogram is the main view; the frequency plot stays under it; rows below are measurements. Use the expand chip in the corner to fill the wells area (and enlarge the spectrogram); click again to restore the grid.</p>
+    <p>Expand a card to see the full report. The spectrogram is the main view; the frequency plot stays under it; rows below are measurements. Top-right icon buttons let you <strong>re-analyze</strong> (skipping the <code>.canoe</code> cache), export the spectrogram to <strong>PNG</strong>, <strong>expand</strong> the card to fill the wells area, or <strong>close</strong> it.</p>
     <p><img class="center-image" src="{{ '/assets/images/canoe/stats.png' | relative_url }}" alt="Expanded card for 1998-03-08-air-1.mp3 with Gen, Src, Rate, Ceil, Wall, Flick, Holes, Clip, TP, Drop, Pilot, Enc, and tag rows"></p>
     <ul>
       <li><strong>Header:</strong> Letter (<strong>A</strong>–<strong>D</strong>), name, rank, generation (<code>#2 Gen 0</code>), score, short codec line. Well borders and the score share a rank color (green best, then yellow, orange, red). The spectrum under the spectrogram can mark 19 kHz for the pilot.</li>
@@ -154,9 +154,10 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
       <li>The <strong>FM</strong> chip beside Steps (license) forces FM mode when the pilot is already gone (common after a render). The setting persists until you turn it off.</li>
       <li>With a pilot, <strong>SRC</strong> shows <code>FM</code>, or <code>FM → AAC</code> (etc.) when an earlier codec is also detected.</li>
     </ul>
-    <h3>Length, fade, and Create</h3>
-    <p><img class="center-image" src="{{ '/assets/images/canoe/steps.png' | relative_url }}" alt="Steps panel: Length 2:00:00, Fade 10 s, Create 32 kHz and 44.1 kHz selected and Process"></p>
+    <h3>Marks, length, fade, and Create</h3>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/steps.png' | relative_url }}" alt="Steps panel: Candidate, Mark In and Mark Out buttons, Length, Fade 10 s, Steps with FM toggle, Create sample rates, and Process"></p>
     <ul>
+      <li><strong>Marks (<code>MARK IN</code> / <code>MARK OUT</code>)</strong> (license): Set trim points at the playhead to drop audio before Mark In (with fade-in) or after Mark Out (with fade-out). Click again to clear.</li>
       <li><strong>Length</strong> in <code>H:MM:SS</code>; presets <strong>120</strong>, <strong>90</strong>, <strong>60</strong> minutes; <strong>Clear</strong> means full file with no fade.</li>
       <li><strong>Fade:</strong> last 1–30 seconds (default 10 s) when length is set and the render reaches that point.</li>
       <li><strong>Create:</strong> <strong>32 kHz</strong>, <strong>44.1 kHz</strong>, <strong>48 kHz</strong> (license; 32 and 44.1 on by default; without a license you get 44.1 only).</li>
@@ -171,6 +172,7 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
     <ul>
       <li><strong>Output</strong> selects the playback device. <strong>Exclusive</strong> is WASAPI bit-perfect on Windows (license required); otherwise <strong>Shared</strong>. <strong>Awake</strong> (license) prevents sleep during playback.</li>
       <li>Well chips <strong>A</strong>–<strong>D</strong> switch source playback to that well at the selected rate; the candidate well has a thicker border. <strong>32</strong>, <strong>44.1</strong>, <strong>48</strong> are rendered FLACs when they exist. Stale renders stay selectable; hover explains why.</li>
+      <li><strong>MASTER</strong> sends the currently selected render straight into the Master file list.</li>
       <li><strong>Match</strong> adjusts source level to match the render’s peak; otherwise listen at whichever is louder.</li>
       <li><strong>Jog strip:</strong> full-file spectrogram with draggable playhead.</li>
       <li><strong>Stop</strong>, VFD clock, and <em>stopped</em> / <em>playing</em> state.</li>
@@ -181,11 +183,11 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
   <div class="tabs__panel" role="tabpanel" id="cn-panel-master" aria-labelledby="cn-tab-master" hidden>
     <h3>Master</h3>
     <p>Lay out WAV or FLAC files in play order. A file splits only when it crosses the target length. Changing the list, target, or fade rebuilds the plan. Parts can play live from sources (with fades) before anything is written to disk.</p>
-    <p><img class="center-image" src="{{ '/assets/images/canoe/program.png' | relative_url }}" alt="Canoe Program with a file list, a 74 minute target, two planned parts, and the monitor jog"></p>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/program.png' | relative_url }}" alt="Canoe Master with Artist/Title/Date, file list, Track List, medium target logos, planned parts, REMOTE strip, and monitor jog"></p>
     <ul>
       <li><strong>Artist</strong>, <strong>Title</strong>, and <strong>Date</strong> sit above the file list. Title follows the first file name until edited. Date follows a date in that name until edited. The same fields appear on Label and Capture.</li>
-      <li><strong>ADD FILE</strong> / <strong>CLEAR</strong>; each row has <strong>CUE</strong>, <strong>UP</strong>, <strong>DOWN</strong>, and trash (confirm before remove). <strong>CUE</strong> imports a cue sheet or <code>H:MM:SS title</code> list; times past a file continue on later files. Marks save beside the source.</li>
-      <li>Each mark has play and delete (both confirm). The active mark highlights and the list follows the jog unless you scroll manually. Long titles abbreviate vowels so rows stay readable (e.g. “Th Ftr Snd of Lndn”).</li>
+      <li><strong>ADD FILE</strong> / <strong>ADD RENDER</strong> / <strong>CLEAR</strong>, or drag and drop audio files directly onto the file list. Each row has <strong>CUE</strong>, <strong>UP</strong>, <strong>DOWN</strong>, and trash (confirm before remove). <strong>CUE</strong> imports a cue sheet (combining <code>PERFORMER</code> and <code>TITLE</code>) or plain-text timestamp list; times past a file continue on later files. Marks save beside the source.</li>
+      <li><strong>Track List:</strong> Each entry has play and delete (both confirm). The active track highlights and the list follows the jog unless you scroll manually. Long titles abbreviate vowels so rows stay readable (e.g. “Th Ftr Snd of Lndn”).</li>
       <li><strong>Medium:</strong> DAT, MiniDisc, cassette, or CD. Target chips follow the medium. DAT uses <strong>60</strong>, <strong>120</strong>, and <strong>180</strong> minutes, or <strong>120</strong>, <strong>240</strong>, and <strong>360</strong> when the first file is 32 kHz long-play. MiniDisc uses <strong>74</strong> and <strong>80</strong>. Cassette chips <strong>60</strong>, <strong>80</strong>, and <strong>90</strong> set one side to half that length. CD uses <strong>74</strong> and <strong>90</strong>. The size shown is at the file’s native rate (74 minutes of that Essential Mix was about 783 MB).</li>
       <li>DAT shows <strong>SP</strong> or <strong>LP</strong> beside the medium. <strong>LP</strong> means the first file is 32 kHz.</li>
       <li><strong>Fixed</strong> cuts on the clock with fades across joins. <strong>Adaptive</strong> (license) searches backward for quiet spots or mix points inside a window. Fade 1–30 s.</li>
@@ -195,7 +197,7 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
       <li><strong>SYNC REC</strong> (license) when REC is available on the profile and the link is open. Unarmed, <strong>SELECTED</strong> and part chips are monitor-only. Armed, the next play sends <strong>REC</strong>, ten seconds of pre-roll to clear the tape header, then audio with marks. Master stays locked until <strong>END ID</strong> → <strong>STOP</strong> on the link completes or you click <strong>STOP</strong> on the Master bar three times.</li>
       <li>After <strong>SYNC REC</strong>, <strong>AUTO ID</strong> flashes yellow until the next button. On a long-play DAT source, <strong>LP</strong> flashes beside it.</li>
       <li>While a part plays, the readout shows the part, the current mark number, and the current track name.</li>
-      <li>When the next timed IR command is more than 1 second and less than 10 seconds away, the REMOTE strip flashes yellow. The blaster warning LED on GPIO 13 flashes with it.</li>
+      <li>When the next timed IR command is more than 1 second and less than 10 seconds away, the REMOTE strip flashes yellow. The blaster’s onboard RGB LED flashes amber with it.</li>
       <li><strong>MARK</strong> (license) inserts a mark at the jog.</li>
       <li>MCP <code>canoe_program_write</code> writes <code>name-01.flac</code>, <code>name-02.flac</code>, … plus <code>.tracks</code> beside the first source.</li>
     </ul>
@@ -221,23 +223,33 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-label" aria-labelledby="cn-tab-label" hidden>
     <h3>Label</h3>
-    <p><strong>Label</strong> (license) builds a printable J-card from the Master artist, title, date, and track lists. The preview fills the window and scales to fit. <strong>SAVE PDF</strong> writes the card, named from the artist, title, and date. <strong>PRINT</strong> opens the print dialog. Label stays available while Process, Master, or Capture is busy, and you can return to the busy tab without stopping playback or capture.</p>
-    <p><img class="center-image" src="{{ '/assets/images/canoe/cassette-jcard.png' | relative_url }}" alt="Example cassette J-card with a dark spine, artist and title, and track lists for both sides"></p>
+    <p><strong>Label</strong> builds printable multi-page PDFs from Master’s artist, title, date, and track lists — or from a standalone track list file. Use the scroll wheel or pinch to zoom the preview (<strong>1×–6×</strong> anchored under the cursor), drag to pan, and double-click or use the top-right <strong>−</strong> / fit / <strong>+</strong> buttons to reset. <strong>SAVE PDF</strong> names the file from artist, title, and date; <strong>PRINT</strong> opens the print dialog. Label stays available while Process, Master, or Capture is busy, and you can return to the busy tab without stopping playback or capture.</p>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/label.png' | relative_url }}" alt="Canoe Label tab showing the medium selector, Sunset theme, motif options, Contrast Spine, Spread Tracks, Track List toggle, zoom controls, and a 5-panel Compact Cassette J-card with Side A and Side B shell labels"></p>
     <ul>
-      <li><strong>Artist</strong>, <strong>Title</strong>, and <strong>Date</strong> match Master and Capture. Editing any copy updates the others.</li>
-      <li>The spine reads artist, title, and date, with the date aligned to the right.</li>
-      <li>The card follows the Master medium: DAT, MiniDisc, cassette, or CD. A CD card is the tray card plus a 120 × 120 mm front insert.</li>
-      <li><strong>Theme:</strong> Air, Dawn, Goa, Night, Navy, or Slate. Choosing a different theme resets Background, Ink, Accent 1, and Accent 2 to that theme's colors.</li>
-      <li><strong>Motif:</strong> Theme, Sweep, Disc, Ring, Wave, Ridge, Mandala, or None.</li>
+      <li><strong>Medium selector:</strong> Pick <strong>DAT</strong>, <strong>MiniDisc</strong>, <strong>Compact Cassette</strong>, or <strong>CD</strong> right at the top of the Label panel (synced with Master).</li>
+      <li><strong>Artist</strong>, <strong>Title</strong>, and <strong>Date</strong> match Master and Capture. Editing any copy updates the others. The back flap prints artist, title, and date without track counts; the spine reads artist, title, and date (right-aligned) with tighter scaling on narrow spines.</li>
+      <li><strong>Formats and extra sticker/insert pages:</strong>
+        <ul>
+          <li><strong>DAT:</strong> J-card on page 1; cassette adhesive labels (<strong>62 × 43 mm</strong> face and <strong>62 × 8.5 mm</strong> spine) on page 2.</li>
+          <li><strong>MiniDisc:</strong> J-card on page 1 (cover on the visible <strong>68 mm</strong> front panel, tracks on the fold-out); cartridge labels (<strong>36 × 53 mm</strong> face and <strong>60 × 3 mm</strong> spine) on page 2; slide case labels (<strong>72 × 54 mm</strong> front and rear) on page 3.</li>
+          <li><strong>Compact Cassette:</strong> J-card on page 1 (cover on the visible <strong>65.1 mm</strong> front panel, tracks on the fold-out); <strong>Side A</strong> and <strong>Side B</strong> shell labels (<strong>88.9 × 40.919 mm</strong>, NAC CL12 stock, with a <strong>58.2 × 16.2 mm</strong> white stadium tape-window cutout) on page 2.</li>
+          <li><strong>CD:</strong> Tray card on page 1; <strong>240 × 120 mm</strong> bi-fold front insert (cover + full track list with dashed center fold ticks) on landscape page 2.</li>
+        </ul>
+      </li>
+      <li><strong>Spread tracks:</strong> Splits a long track list evenly across panels. On <strong>Compact Cassette</strong> and <strong>MiniDisc</strong>, it appends a second slightly narrower fold-out (<strong>62 mm</strong> / <strong>64 mm</strong>, turning the card into a 5-panel fold-out) so the cover stays on the front panel. On <strong>CD</strong>, it lays the track list out in two columns.</li>
+      <li><strong>Track list (<code>TRACK LIST</code> + <code>OPEN</code>):</strong> When enabled, Master’s track list is ignored and you can open a standalone <code>.cue</code> (including <code>PERFORMER</code> + <code>TITLE</code>), <code>.txt</code>, or <code>.tracks</code> file — including plain <code>M:SS Artist - Title</code> lines such as <code>10:40 Artist - Title</code>. The toggle and last file path persist between sessions.</li>
+      <li><strong>Theme:</strong> Air, Dawn, Sunset, Goa, GOK, Night, Navy, or Slate. Choosing a theme resets Background, Ink, Accent 1, and Accent 2 to that theme’s colors.</li>
+      <li><strong>Motif:</strong> Theme, Sweep, Disc, Ring, Wave, Ridge (angular polygonal ridges), Mandala, City, Stars (seeded starfield with 4-point sparkles), or None.</li>
       <li><strong>Contrast spine</strong> fills the spine with the ink color and prints the spine text in the background color.</li>
       <li>Theme artwork keeps its gradients. A changed background color uses a vertical gradient based on that color.</li>
     </ul>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/cassette-jcard.png' | relative_url }}" alt="Example 5-panel Compact Cassette J-card in the Sunset theme with contrast spine, cover on the front panel, and track list split across two fold-out panels"></p>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-ir" aria-labelledby="cn-tab-ir" hidden>
     <h3>IR blaster</h3>
-    <p>Master drives tape or MiniDisc decks over infrared through a <strong>canoe-ir</strong> board (LOLIN S2 Mini). Open <strong>REMOTE</strong> with <strong>WIFI</strong> or <strong>COM</strong>; <strong>PING</strong> should return <strong>PONG</strong>. Built-in deck profiles include <strong>DTC-A7</strong>, <strong>MDS-JB930</strong>, and <strong>TC-K679ES</strong>.</p>
-    <p>Full build notes (1 W IR module or discrete LED, TSOP receiver, firmware, and protocol): <strong><a href="{{ '/projects/canoe/ir/' | relative_url }}">Canoe IR blaster</a></strong>.</p>
+    <p>Master drives tape or MiniDisc decks over infrared through a <strong>canoe-ir</strong> board (LOLIN S3 Mini). Open <strong>REMOTE</strong> with <strong>WIFI</strong> or <strong>COM</strong>; <strong>PING</strong> should return <strong>PONG</strong>. IR transmission runs on a dedicated FreeRTOS task pinned to core 1, and the onboard WS2812B RGB LED glows green for activity and flashes amber at 2 Hz during the 10-second mark warning. Built-in deck profiles include <strong>DTC-A7</strong>, <strong>MDS-JB930</strong>, and <strong>TC-K679ES</strong>.</p>
+    <p>Full build notes (3-pin 5 V IR TX module, TSOP receiver, firmware, and protocol): <strong><a href="{{ '/projects/canoe/ir/' | relative_url }}">Canoe IR blaster</a></strong>.</p>
   </div>
 </div>
 
@@ -264,7 +276,7 @@ Licensed features:
 - **Capture from app**
 - Manual **marks** on the jog
 - **Awake** during monitor or Capture
-- **J-card labels** from the Master artist, title, date, and track lists
+- **Mark In / Mark Out** trim cuts on Process
 
 ### Windows
 

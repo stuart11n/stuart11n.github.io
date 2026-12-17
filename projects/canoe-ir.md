@@ -2,7 +2,7 @@
 layout: post
 title: Canoe IR blaster
 description: >-
-  Build a canoe-ir Wi-Fi or USB infrared blaster on a LOLIN S2 Mini: high-power 940 nm transmitter, 38 kHz TSOP receiver, wiring, and how Canoe Master and Soft Remote use it.
+  Build a canoe-ir Wi-Fi or USB infrared blaster on a LOLIN S3 Mini: 3-pin 940 nm transmitter module, 38 kHz TSOP receiver, wiring, and how Canoe Master and Soft Remote use it.
 image: /assets/images/canoe/screenshot.png
 permalink: /projects/canoe/ir/
 tags:
@@ -17,7 +17,7 @@ keywords:
   - MiniDisc
   - Sony SIRC
   - TSOP
-  - ESP32-S2
+  - ESP32-S3
   - Soft Remote
 ---
 
@@ -34,45 +34,31 @@ The **canoe-ir** blaster sits between your PC and a vintage deck. [Canoe](/proje
 - Accepts line-oriented commands such as `PING` and `IR sirc12 40000 5 45 28 62`.
 - Drives a **940 nm** IR LED through a transistor or a **1 W IR module** (see below).
 - Optionally decodes incoming IR with a **38 kHz TSOP** module and reports `RX …` lines back to the host (useful for testing aim and crosstalk).
-- Queues bursts so overlapping commands from Canoe or Soft Remote do not pile up on the LED.
+- Queues bursts onto a FreeRTOS task pinned to **core 1** (keeping Wi-Fi/TCP/USB on `loop`) so overlapping commands from Canoe or Soft Remote do not collide or suffer Wi-Fi jitter.
 
-Wi-Fi and USB use the same protocol. On the S2 sketch, **USB connection disables Wi-Fi** so the host talks over **COM** instead.
+Wi-Fi and USB use the same protocol. On the S3 sketch, **USB connection disables Wi-Fi** so the host talks over **COM** instead. Wi-Fi TX power is set to **11 dBm**.
 
 ### Firmware
 
-Flash **`dat-ir-s2`** from the Canoe / essential-remixer tree (`firmware/dat-ir-s2`).
+Flash **`dat-ir-s3`** from the Canoe / essential-remixer tree (`firmware/dat-ir-s3`).
 
-1. In the Arduino IDE, board **LOLIN S2 Mini** (`esp32:esp32:lolin_s2_mini`). USB CDC on boot enabled (default).
+1. In the Arduino IDE, board **LOLIN S3 Mini** (`esp32:esp32:lolin_s3_mini`). USB CDC on boot enabled (default).
 2. Copy `wifi_secrets.h.example` to `wifi_secrets.h` (or use `wifi_config.h`) and set **WIFI_SSID** / **WIFI_PASS**.
 3. Upload. On serial at **115200** you should see the DHCP address if `.local` does not resolve.
 
 On Canoe **Master**, open **REMOTE**, choose **WIFI** (**Host**, **Port** **9750**) or **COM**, then **OPEN**. **PING** should answer **PONG**.
 
-### IR transmitter: discrete LED or 1 W module
+### IR transmitter: 3-pin 5 V module
 
-Deck remotes use a **940 nm** LED, modulated at roughly **36–40 kHz** depending on protocol. The ESP32-S2 pin cannot supply the LED current directly, so you either switch a discrete LED with an NPN transistor or use a **1 W (or 3 W) 940 nm IR transmitter module** with an onboard MOSFET driver.
+Deck remotes use a **940 nm** LED modulated at roughly **36–40 kHz** depending on protocol. The **S3** sketch targets an active-high **3-pin 940 nm IR transmitter module** with an onboard MOSFET driver (no discrete NPN transistor required).
 
-#### Option A — discrete LED (sketch default)
-
-Matches the comment in `dat-ir-s2.ino`:
-
-| Connection | |
+| Module pin | S3 Mini |
 | --- | --- |
-| **GPIO 16** | Through **1 kΩ** to NPN **base** |
-| **5 V** | Through **100–150 Ω** to IR LED **anode** |
-| IR LED **cathode** | NPN **collector** |
-| NPN **emitter** | **GND** |
-| ESP32 **GND** | Common with LED driver **GND** |
+| **IN** | **GPIO 16** (active-high) |
+| **VCC** | **5 V** (not the 3.3 V rail) |
+| **GND** | **GND** |
 
-Aim the LED at the deck’s **IR window** (usually next to the display). Sony decks often need a clear line of sight within a few metres.
-
-#### Option B — 1 W high-power module
-
-Typical **1 W 940 nm** boards expose **GND**, **+5 V**, and **IN**. Wire **GND** to the S2 ground, **+5 V** to a **5 V supply** (not the S2’s 3.3 V rail), and **IN** to **GPIO 16**. **3.3 V logic on IN is fine** on most modules.
-
-The **1 W** module runs about **350 mA** at 5 V; **3 W** is roughly **700 mA**. A dedicated 5 V adapter is safer than leaning on USB power for the whole shelf. Keep grounds tied together.
-
-IRremoteESP8266 still modulates **GPIO 16**; the module only amplifies current. You do not change the sketch for Option B.
+**3.3 V logic on IN is fine** on typical 3-pin modules. A **1 W** module draws about **350 mA** at 5 V (a **3 W** module roughly **700 mA**), so a dedicated 5 V supply with common ground is safer than leaning on USB power for the whole shelf. Aim the LED at the deck’s **IR window** (usually next to the display).
 
 ### TSOP receiver (optional but recommended)
 
@@ -80,30 +66,29 @@ A **38 kHz** demodulating receiver (TSOP38238, TSOP4838, VS1838B, or similar **3
 
 **Pin order** (flat lens toward you, pins pointing down on common boards): **OUT · GND · VCC** — confirm your part’s datasheet.
 
-| TSOP pin | S2 Mini |
+| TSOP pin | S3 Mini |
 | --- | --- |
 | **OUT** | **GPIO 11** |
 | **GND** | **GND** |
 | **VCC** | **3.3 V** |
 
-Use **3.3 V**, not 5 V, on **VCC** for this board. Mount the TSOP where it can see the deck window but is **shielded from the blaster LED** (offset angle, black shrink tube, or a short hood) so the transmitter does not deafen the receiver. The firmware **mutes RX for ~200 ms** after each transmit because TSOP AGC rings after a bright flash.
+Use **3.3 V**, not 5 V, on **VCC** for this board. Mount the TSOP where it can see the deck window but is **shielded from the blaster LED** (offset angle, black shrink tube, or a short hood) so the transmitter does not deafen the receiver. The receiver stays **always on** (post-TX mute is disabled, and `RX RAW` dumps are suppressed so the IR log stays clean).
 
 Decoded frames are reported to the host as `RX <protocol> <address> <command>` (or `RX UNKNOWN …`).
 
-### Status LED
+### Status & warning LED
 
-**GPIO 15** drives a blue LED (active high): blinks while joining Wi-Fi, then flashes on each IR command.
+No external LEDs are needed. Both functions share the board’s **onboard WS2812B RGB LED** (`RGB_BUILTIN` / **GPIO 47**):
 
-### Warning LED
-
-**GPIO 13** drives a warning LED (active high). Wire GPIO 13 through **220–470 Ω** to the LED anode, and the cathode to **GND**. The LED flashes at 2 Hz while Canoe is inside the 10 second mark warning, and turns off when that warning ends.
+- **Green:** blinks while joining Wi-Fi, flashes on each IR command, and indicates USB activity.
+- **Amber (2 Hz):** flashes while Canoe is inside the 10-second mark warning (`WARN 1` / `WARN ON`), and turns off when the warning ends.
 
 ### Using it from Canoe
 
 - **REMOTE** on Master: **WIFI** or **COM**, pick a **Deck** profile (**DTC-A7**, **MDS-JB930**, **TC-K679ES**, …).
 - Manual deck keys on the card send one burst each and do not disturb monitor playback.
 - During part playback or **SYNC REC**, marks and part boundaries fire timed IR from the profile JSON.
-- While the next timed IR command is inside the 10 second warning, Canoe sends **WARN ON** and the GPIO 13 LED flashes at 2 Hz. Any later command other than **PING** turns the flash off.
+- While the next timed IR command is inside the 10 second warning, Canoe sends **WARN ON** and the onboard RGB LED flashes amber at 2 Hz. Any later command other than **PING** turns the flash off.
 - Profiles can delay **STOP** after **END ID** so the deck finishes writing a track.
 - Up to **four** Canoe instances may stay connected on Wi-Fi; the blaster queues bursts.
 
