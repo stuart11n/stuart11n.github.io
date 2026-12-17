@@ -53,6 +53,8 @@ You often end up with more than one file of the same show: a mix you downloaded 
 - Deck control over IR on Wi-Fi or USB (LOLIN S3 Mini blaster; Sony / NEC / RC5 profiles)
 - **Label**: printable J-cards, CD bi-fold booklets, and adhesive shell/cartridge sticker sheets from Master or a standalone track list
 
+![Example 5-panel Compact Cassette J-card rendered by Canoe in the Sunset theme with City motif, cover on the front panel, and Side A and Side B track lists](/assets/images/canoe/cassette-sunset-city.png){: .center-image }
+
 Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44.1 kHz export and most browsing features are free; a **$20** permanent license on PayPal unlocks the rest. Use the email you paid with and the key you receive. See [License](#license).
 
 <div class="cta-row">
@@ -225,24 +227,31 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
     <h3>Label</h3>
     <p><strong>Label</strong> builds printable multi-page PDFs from Master’s artist, title, date, and track lists — or from a standalone track list file. Use the scroll wheel or pinch to zoom the preview (<strong>1×–6×</strong> anchored under the cursor), drag to pan, and double-click or use the top-right <strong>−</strong> / fit / <strong>+</strong> buttons to reset. <strong>SAVE PDF</strong> names the file from artist, title, and date; <strong>PRINT</strong> opens the print dialog. Label stays available while Process, Master, or Capture is busy, and you can return to the busy tab without stopping playback or capture.</p>
     <p><img class="center-image" src="{{ '/assets/images/canoe/label.png' | relative_url }}" alt="Canoe Label tab showing the medium selector, Sunset theme, motif options, Contrast Spine, Spread Tracks, Track List toggle, zoom controls, and a 5-panel Compact Cassette J-card with Side A and Side B shell labels"></p>
-    <ul>
-      <li><strong>Medium selector:</strong> Pick <strong>DAT</strong>, <strong>MiniDisc</strong>, <strong>Compact Cassette</strong>, or <strong>CD</strong> right at the top of the Label panel (synced with Master).</li>
-      <li><strong>Artist</strong>, <strong>Title</strong>, and <strong>Date</strong> match Master and Capture. Editing any copy updates the others. The back flap prints artist, title, and date without track counts; the spine reads artist, title, and date (right-aligned) with tighter scaling on narrow spines.</li>
-      <li><strong>Formats and extra sticker/insert pages:</strong>
+    <div class="media-split">
+      <div class="media-split__media">
+        <img src="{{ '/assets/images/canoe/label-controls.png' | relative_url }}" alt="Canoe Label controls sidebar showing medium logos (MiniDisc selected), clickable SP/LP2/LP4 lamps, 74 and 80 minute presets, Artist/Title/Date, Theme and Motif chips, Contrast Spine, Spread Tracks, Track List toggle, four color swatches, Save PDF, and Print">
+      </div>
+      <div class="media-split__body">
         <ul>
-          <li><strong>DAT:</strong> J-card on page 1; cassette adhesive labels (<strong>62 × 43 mm</strong> face and <strong>62 × 8.5 mm</strong> spine) on page 2.</li>
-          <li><strong>MiniDisc:</strong> J-card on page 1 (cover on the visible <strong>68 mm</strong> front panel, tracks on the fold-out); cartridge labels (<strong>36 × 53 mm</strong> face and <strong>60 × 3 mm</strong> spine) on page 2; slide case labels (<strong>72 × 54 mm</strong> front and rear) on page 3.</li>
-          <li><strong>Compact Cassette:</strong> J-card on page 1 (cover on the visible <strong>65.1 mm</strong> front panel, tracks on the fold-out); <strong>Side A</strong> and <strong>Side B</strong> shell labels (<strong>88.9 × 40.919 mm</strong>, NAC CL12 stock, with a <strong>58.2 × 16.2 mm</strong> white stadium tape-window cutout) on page 2.</li>
-          <li><strong>CD:</strong> Tray card on page 1; <strong>240 × 120 mm</strong> bi-fold front insert (cover + full track list with dashed center fold ticks) on landscape page 2.</li>
+          <li><strong>Medium selector:</strong> Pick <strong>DAT</strong>, <strong>MiniDisc</strong>, <strong>Compact Cassette</strong>, or <strong>CD</strong> right at the top of the Label panel (synced with Master).</li>
+          <li><strong>Artist</strong>, <strong>Title</strong>, and <strong>Date</strong> match Master and Capture. Editing any copy updates the others. The back flap prints artist, title, and date without track counts; the spine reads artist, title, and date (right-aligned) with tighter scaling on narrow spines.</li>
+          <li><strong>Formats and extra sticker/insert pages:</strong>
+            <ul>
+              <li><strong>DAT:</strong> J-card on page 1; cassette adhesive labels (<strong>62 × 43 mm</strong> face and <strong>62 × 6.5 mm</strong> spine) on page 2.</li>
+              <li><strong>MiniDisc:</strong> J-card on page 1 (cover on the visible <strong>68 mm</strong> front panel, tracks on the fold-out); cartridge labels (<strong>36 × 53 mm</strong> face and <strong>60 × 3 mm</strong> spine) on page 2; slide case labels (<strong>72 × 54 mm</strong> front and rear) on page 3.</li>
+              <li><strong>Compact Cassette:</strong> J-card on page 1 (cover on the visible <strong>65.1 mm</strong> front panel, tracks on the fold-out); <strong>Side A</strong> and <strong>Side B</strong> shell labels (<strong>88.9 × 40.919 mm</strong>, NAC CL12 stock, with a <strong>58.2 × 16.2 mm</strong> white stadium tape-window cutout) on page 2.</li>
+              <li><strong>CD:</strong> Tray card on page 1; <strong>240 × 120 mm</strong> bi-fold front insert (cover + full track list with dashed center fold ticks) on landscape page 2.</li>
+            </ul>
+          </li>
+          <li><strong>Spread tracks:</strong> Splits a long track list evenly across panels. On <strong>Compact Cassette</strong> and <strong>MiniDisc</strong>, it appends a second slightly narrower fold-out (<strong>62 mm</strong> / <strong>64 mm</strong>, turning the card into a 5-panel fold-out) so the cover stays on the front panel. On <strong>CD</strong>, it lays the track list out in two columns.</li>
+          <li><strong>Track list (<code>TRACK LIST</code> + <code>OPEN</code>):</strong> When enabled, Master’s track list is ignored and you can open a standalone <code>.cue</code> (including <code>PERFORMER</code> + <code>TITLE</code>), <code>.txt</code>, or <code>.tracks</code> file — including plain <code>M:SS Artist - Title</code> lines such as <code>10:40 Artist - Title</code>. The toggle and last file path persist between sessions.</li>
+          <li><strong>Theme:</strong> Air, Dawn, Sunset, Goa, GOK, Night, Navy, or Slate. Choosing a theme resets Background, Ink, Accent 1, and Accent 2 to that theme’s colors.</li>
+          <li><strong>Motif:</strong> Theme, Sweep, Disc, Ring, Wave, Ridge (angular polygonal ridges), Mandala, City, Stars (seeded starfield with 4-point sparkles), or None.</li>
+          <li><strong>Contrast spine</strong> fills the spine with the ink color and prints the spine text in the background color.</li>
+          <li>Theme artwork keeps its gradients. A changed background color uses a vertical gradient based on that color.</li>
         </ul>
-      </li>
-      <li><strong>Spread tracks:</strong> Splits a long track list evenly across panels. On <strong>Compact Cassette</strong> and <strong>MiniDisc</strong>, it appends a second slightly narrower fold-out (<strong>62 mm</strong> / <strong>64 mm</strong>, turning the card into a 5-panel fold-out) so the cover stays on the front panel. On <strong>CD</strong>, it lays the track list out in two columns.</li>
-      <li><strong>Track list (<code>TRACK LIST</code> + <code>OPEN</code>):</strong> When enabled, Master’s track list is ignored and you can open a standalone <code>.cue</code> (including <code>PERFORMER</code> + <code>TITLE</code>), <code>.txt</code>, or <code>.tracks</code> file — including plain <code>M:SS Artist - Title</code> lines such as <code>10:40 Artist - Title</code>. The toggle and last file path persist between sessions.</li>
-      <li><strong>Theme:</strong> Air, Dawn, Sunset, Goa, GOK, Night, Navy, or Slate. Choosing a theme resets Background, Ink, Accent 1, and Accent 2 to that theme’s colors.</li>
-      <li><strong>Motif:</strong> Theme, Sweep, Disc, Ring, Wave, Ridge (angular polygonal ridges), Mandala, City, Stars (seeded starfield with 4-point sparkles), or None.</li>
-      <li><strong>Contrast spine</strong> fills the spine with the ink color and prints the spine text in the background color.</li>
-      <li>Theme artwork keeps its gradients. A changed background color uses a vertical gradient based on that color.</li>
-    </ul>
+      </div>
+    </div>
     <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Compact Cassette J-card examples" tabindex="0">
       <div class="carousel__viewport">
         <div class="carousel__track">

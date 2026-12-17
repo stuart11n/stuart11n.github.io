@@ -1000,6 +1000,45 @@ body:not(.home) .page-content {
   transform: scale(1.2);
 }
 
+.media-split {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin: 1rem 0;
+}
+
+.media-split__media {
+  flex: 0 0 240px;
+}
+
+.post-content .media-split__media img,
+.media-split__media img {
+  margin: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.media-split__body {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.media-split__body > :first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 720px) {
+  .media-split {
+    flex-direction: column;
+  }
+  .media-split__media {
+    flex: none;
+    width: min(100%, 260px);
+    margin: 0 auto;
+  }
+}
+
 .post-content table {
   display: block;
   overflow-x: auto;
