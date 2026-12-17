@@ -172,4 +172,70 @@
     });
     activate(selected >= 0 ? selected : 0, false);
   });
+
+  // Image carousels (.carousel / .carousel__track / .carousel__slide)
+  Array.prototype.forEach.call(document.querySelectorAll("[data-carousel]"), function (root) {
+    var track = root.querySelector(".carousel__track");
+    var slides = Array.prototype.slice.call(root.querySelectorAll(".carousel__slide"));
+    var prev = root.querySelector("[data-carousel-prev]");
+    var next = root.querySelector("[data-carousel-next]");
+    var dotsWrap = root.querySelector(".carousel__dots");
+    var caption = root.querySelector(".carousel__caption");
+    if (!track || slides.length === 0) return;
+
+    var index = 0;
+    var dots = [];
+    if (dotsWrap) {
+      slides.forEach(function (_, i) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel__dot";
+        dot.setAttribute("aria-label", "Show slide " + (i + 1) + " of " + slides.length);
+        dot.addEventListener("click", function () { go(i); });
+        dotsWrap.appendChild(dot);
+        dots.push(dot);
+      });
+    }
+
+    function go(i) {
+      index = ((i % slides.length) + slides.length) % slides.length;
+      track.style.transform = "translateX(-" + (index * 100) + "%)";
+      slides.forEach(function (slide, si) {
+        slide.setAttribute("aria-hidden", si === index ? "false" : "true");
+      });
+      dots.forEach(function (dot, di) {
+        if (di === index) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      if (caption) {
+        caption.textContent = slides[index].getAttribute("data-caption") || "";
+      }
+    }
+
+    if (prev) prev.addEventListener("click", function () { go(index - 1); });
+    if (next) next.addEventListener("click", function () { go(index + 1); });
+
+    root.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        go(index - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        go(index + 1);
+      }
+    });
+
+    var touchStartX = null;
+    track.addEventListener("touchstart", function (event) {
+      if (event.touches.length === 1) touchStartX = event.touches[0].clientX;
+    }, { passive: true });
+    track.addEventListener("touchend", function (event) {
+      if (touchStartX === null || !event.changedTouches.length) return;
+      var dx = event.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? index + 1 : index - 1);
+    }, { passive: true });
+
+    go(0);
+  });
 })();

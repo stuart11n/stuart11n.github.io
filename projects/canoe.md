@@ -243,7 +243,32 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
       <li><strong>Contrast spine</strong> fills the spine with the ink color and prints the spine text in the background color.</li>
       <li>Theme artwork keeps its gradients. A changed background color uses a vertical gradient based on that color.</li>
     </ul>
-    <p><img class="center-image" src="{{ '/assets/images/canoe/cassette-jcard.png' | relative_url }}" alt="Example 5-panel Compact Cassette J-card in the Sunset theme with contrast spine, cover on the front panel, and track list split across two fold-out panels"></p>
+    <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Compact Cassette J-card examples" tabindex="0">
+      <div class="carousel__viewport">
+        <div class="carousel__track">
+          <figure class="carousel__slide" data-caption="Sunset theme (City motif) — 5-panel Compact Cassette J-card, tape 1/2 (Side A &amp; Side B)">
+            <img src="{{ '/assets/images/canoe/cassette-sunset-city.png' | relative_url }}" alt="Example 5-panel Compact Cassette J-card (1/2) in the Sunset theme with City motif, cover on the front panel, and Side A and Side B track lists on the two fold-out panels">
+          </figure>
+          <figure class="carousel__slide" data-caption="Air theme (Sweep motif) — 5-panel Compact Cassette J-card, tape 1/2 (Side A &amp; Side B)">
+            <img src="{{ '/assets/images/canoe/cassette-air-sweep.png' | relative_url }}" alt="Example 5-panel Compact Cassette J-card (1/2) in the Air theme with Sweep motif, cover on the front panel, and Side A and Side B track lists on the two fold-out panels">
+          </figure>
+          <figure class="carousel__slide" data-caption="Goa theme (Mandala motif) — 5-panel Compact Cassette J-card, tape 1/2 (Side A &amp; Side B)">
+            <img src="{{ '/assets/images/canoe/cassette-goa-mandala.png' | relative_url }}" alt="Example 5-panel Compact Cassette J-card (1/2) in the Goa theme with Mandala motif, cover on the front panel, and Side A and Side B track lists on the two fold-out panels">
+          </figure>
+          <figure class="carousel__slide" data-caption="Navy theme (Stars motif) — 5-panel Compact Cassette J-card, tape 1/2 (Side A &amp; Side B)">
+            <img src="{{ '/assets/images/canoe/cassette-navy-stars.png' | relative_url }}" alt="Example 5-panel Compact Cassette J-card (1/2) in the Navy theme with Stars motif, contrast spine, cover on the front panel, and Side A and Side B track lists on the two fold-out panels">
+          </figure>
+        </div>
+      </div>
+      <div class="carousel__controls">
+        <button type="button" class="carousel__btn" data-carousel-prev aria-label="Previous example">&#8249;</button>
+        <div class="carousel__meta">
+          <span class="carousel__caption" aria-live="polite"></span>
+          <div class="carousel__dots"></div>
+        </div>
+        <button type="button" class="carousel__btn" data-carousel-next aria-label="Next example">&#8250;</button>
+      </div>
+    </div>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-ir" aria-labelledby="cn-tab-ir" hidden>

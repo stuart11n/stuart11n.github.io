@@ -884,6 +884,122 @@ body:not(.home) .page-content {
   display: none !important;
 }
 
+/* Image carousel (.carousel / .carousel__track / .carousel__slide) */
+.carousel {
+  margin: 1.25rem auto;
+}
+
+.carousel__viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.carousel__track {
+  display: flex;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__track {
+    transition: none;
+  }
+}
+
+.carousel__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.post-content .carousel__slide img,
+.carousel__slide img {
+  margin: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0;
+}
+
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.carousel__btn:hover {
+  border-color: var(--ink);
+}
+
+.carousel__btn:focus-visible,
+.carousel__dot:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+.carousel__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  text-align: center;
+}
+
+.carousel__caption {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.carousel__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.carousel__dot:hover {
+  background: var(--ink-muted);
+}
+
+.carousel__dot[aria-current="true"] {
+  background: var(--ink);
+  transform: scale(1.2);
+}
+
 .post-content table {
   display: block;
   overflow-x: auto;
