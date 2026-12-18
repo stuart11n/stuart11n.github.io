@@ -391,6 +391,10 @@ An agent (Cursor, Claude Desktop, Claude Code) or any HTTP client on localhost c
 
 Custom frequencies are plain Hz strings (`"2000"`, `"2500"`). Presets work too (`1k`, `3k`, `3150`, `10k`, `sweep`, `pink`). Levels: `0`, `-10`, `-20`. For Analyzer mode use `display_mode: "analyzer"`, `analyzer_test` (`thd`, `imd`, `xtalk`, `dr`), `analyzer_imd` (`smpte`, `ccif`), and `analyzer_xtalk` (`ltor`, `rtol`), then **`lab_analyzer`** with `action: "run"` (optional `wait_ms`). Open AWG with `display_mode: "awg"`. File input: **`lab_source`** with `mode: "wav"` | `"flac"` | `"mp3"` | `"file"` and an absolute `path`. Rigol: set `scpi_host` via **`lab_set`**, then **`lab_scpi`**. `lab_help` lists what MCP still cannot do (video, colours, math, CRT, deep FFT/SG/W&F / AWG knobs).
 
+#### Example: MCP-driven measurement report
+
+An agent can run a full AES17-style session over MCP — switch Analyzer tests, start the tone or AWG, call `lab_measure` / `lab_analyzer` / `lab_capture`, and write the numbers up as a PDF. [Cambridge Audio Azur DacMagic · measurement report · 18 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-measurement-report-18-dec.pdf' | relative_url }}) is one such report: DacMagic digital out into a Behringer UMC202HD, with THD / THD+N, SMPTE and CCIF IMD, crosstalk, AES17 dynamic range, idle noise, hum, and frequency response, mixing Audio Lab’s Analyzer figures with offline calculations from raw captures.
+
 #### Example: Spectrograph, then a Y-T tone check
 
 Something you can hand an agent:
