@@ -42,7 +42,7 @@ Wi-Fi and USB use the same protocol. On the S3 sketch, **USB connection disables
 
 Flash **`dat-ir-s3`** from the Canoe / essential-remixer tree (`firmware/dat-ir-s3`).
 
-1. In the Arduino IDE, board **LOLIN S3 Mini** (`esp32:esp32:lolin_s3_mini`). USB CDC on boot enabled (default).
+1. In the Arduino IDE, board **LOLIN S3 Mini** (`esp32:esp32:lolin_s3_mini:USBMode=hwcdc,CDCOnBoot=cdc`): **USB Mode: Hardware CDC and JTAG**, **USB CDC On Boot: Enabled**.
 2. Copy `wifi_secrets.h.example` to `wifi_secrets.h` (or use `wifi_config.h`) and set **WIFI_SSID** / **WIFI_PASS**.
 3. Upload. On serial at **115200** you should see the DHCP address if `.local` does not resolve.
 
@@ -54,7 +54,7 @@ Deck remotes use a **940 nm** LED modulated at roughly **36–40 kHz** depending
 
 | Module pin | S3 Mini |
 | --- | --- |
-| **IN** | **GPIO 16** (active-high) |
+| **IN** | **GPIO 1** (active-high) |
 | **VCC** | **5 V** (not the 3.3 V rail) |
 | **GND** | **GND** |
 
@@ -78,7 +78,7 @@ Decoded frames are reported to the host as `RX <protocol> <address> <command>` (
 
 ### Status & warning LED
 
-No external LEDs are needed. Both functions share the board’s **onboard WS2812B RGB LED** (`RGB_BUILTIN` / **GPIO 47**):
+No external LEDs are needed. Both functions share the board’s **onboard WS2812B RGB LED** (**GPIO 48**):
 
 - **Green:** blinks while joining Wi-Fi, flashes on each IR command, and indicates USB activity.
 - **Amber (2 Hz):** flashes while Canoe is inside the 10-second mark warning (`WARN 1` / `WARN ON`), and turns off when the warning ends.

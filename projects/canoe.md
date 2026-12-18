@@ -293,7 +293,7 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
 
 ### Status
 
-**STATUS** opens a read-only page with the current mode, state, and clocks. On the same network, a phone can open `http://canoe.local:47832/` on Windows, or the LAN address shown beside the chip.
+**STATUS** opens a read-only page with the current mode, state, and clocks. On the same network, a phone can open `http://canoe.local:47832/` or the LAN address shown beside the chip.
 
 ### MCP
 
