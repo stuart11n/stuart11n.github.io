@@ -200,6 +200,14 @@
       <svg class="canoe-tab__bg" aria-hidden="true"><polygon class="canoe-tab__poly"/></svg>
       <span class="canoe-tab__label">IR BLASTER</span>
     </button>
+    <button type="button" class="tabs__tab canoe-tab" role="tab" id="cn-tab-mcp" aria-controls="cn-panel-mcp" aria-selected="false">
+      <svg class="canoe-tab__bg" aria-hidden="true"><polygon class="canoe-tab__poly"/></svg>
+      <span class="canoe-tab__label">MCP</span>
+    </button>
+    <button type="button" class="tabs__tab canoe-tab" role="tab" id="cn-tab-license" aria-controls="cn-panel-license" aria-selected="false">
+      <svg class="canoe-tab__bg" aria-hidden="true"><polygon class="canoe-tab__poly"/></svg>
+      <span class="canoe-tab__label">LICENSE</span>
+    </button>
   </div>
 
   <canvas class="canoe-hdr__fx" id="canoe-hdr-fx" aria-hidden="true"></canvas>
@@ -454,6 +462,8 @@
   }
   layoutShapes();
 
+  var stopCycle = function () {};
+
   if (!reducedMotion && tabs.length > 1) {
     var CYCLE_MS = 5000;
     var cycleTimer = 0;
@@ -466,10 +476,10 @@
       cycleTimer = setTimeout(stepCycle, CYCLE_MS);
     }
 
-    function stopCycle() {
+    stopCycle = function () {
       tabTouched = true;
       clearTimeout(cycleTimer);
-    }
+    };
 
     function stepCycle() {
       if (tabTouched) return;
@@ -508,5 +518,20 @@
 
     scheduleCycle();
   }
+
+  function activateByHash() {
+    var hash = (location.hash || "").replace(/^#/, "").toLowerCase();
+    if (!hash) return;
+    var map = { license: "cn-tab-license", mcp: "cn-tab-mcp" };
+    var id = map[hash];
+    if (!id) return;
+    var btn = document.getElementById(id);
+    if (btn) {
+      stopCycle();
+      btn.click();
+    }
+  }
+  activateByHash();
+  window.addEventListener("hashchange", activateByHash);
 })();
 </script>

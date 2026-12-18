@@ -283,46 +283,43 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
     <p><img class="center-image" src="{{ '/assets/images/canoe/ir-board.png' | relative_url }}" alt="ESP32-S3 mini board used for the Canoe IR blaster" style="max-width: 240px;"></p>
     <p>Full build notes (3-pin 5 V IR TX module, TSOP receiver, firmware, and protocol): <strong><a href="{{ '/projects/canoe/ir/' | relative_url }}">Canoe IR blaster</a></strong>.</p>
   </div>
+
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-mcp" aria-labelledby="cn-tab-mcp" hidden>
+    <h3 id="mcp">MCP</h3>
+    <p>While running, the app serves <code>http://127.0.0.1:47831/mcp</code>: load wells, select, monitor, seek, exclusive mode, render; on Master add/reorder files, set targets, marks, playback, write parts, IR link. Same behavior as the UI. If the port is taken (often a second Canoe instance), that copy runs without MCP.</p>
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-license" aria-labelledby="cn-tab-license" hidden>
+    <h3 id="license">License</h3>
+    <p>Most day-to-day use is free. A <strong>$20</strong> permanent license via PayPal. Enter the paying email and key once; the signature is verified locally. No account.</p>
+    <p>Licensed features:</p>
+    <ul>
+      <li><strong>FM override</strong> when the 19 kHz pilot is gone</li>
+      <li><strong>32 kHz and 48 kHz</strong> export (44.1 kHz stays free)</li>
+      <li><strong>Exclusive</strong> playback</li>
+      <li>Spectrogram <strong>PNG</strong> export</li>
+      <li><strong>Adaptive</strong> splitting in Master</li>
+      <li><strong>SYNC REC</strong> on Master</li>
+      <li><strong>Capture from app</strong></li>
+      <li>Manual <strong>marks</strong> on the jog</li>
+      <li><strong>Awake</strong> during monitor or Capture</li>
+      <li><strong>Mark In / Mark Out</strong> trim cuts on Process</li>
+    </ul>
+    <h3>Windows</h3>
+    <p><code>canoe.exe</code> is Authenticode-signed.</p>
+    <h3>macOS</h3>
+    <p>Apple Silicon <code>.dmg</code>, ad-hoc signed (not notarized). Gatekeeper may block the first launch. Capture asks for microphone access, and for system audio recording when loopback or an application is the source.</p>
+    <ol>
+      <li>Open the DMG and drag <strong>Canoe</strong> to Applications.</li>
+      <li>Right-click <strong>Open</strong> the first time and confirm.</li>
+    </ol>
+    <p>If macOS still blocks it: <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</p>
+    <div class="cta-row">
+      <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/canoe-latest/canoe-macos-arm.dmg">Download for macOS ARM</a>
+    </div>
+  </div>
 </div>
 
 ### Status
 
 **STATUS** opens a read-only page with the current mode, state, and clocks. On the same network, a phone can open `http://canoe.local:47832/` or the LAN address shown beside the chip.
-
-### MCP
-
-While running, the app serves `http://127.0.0.1:47831/mcp`: load wells, select, monitor, seek, exclusive mode, render; on Master add/reorder files, set targets, marks, playback, write parts, IR link. Same behavior as the UI. If the port is taken (often a second Canoe instance), that copy runs without MCP.
-
-### License
-
-Most day-to-day use is free. A **$20** permanent license via PayPal. Enter the paying email and key once; the signature is verified locally. No account.
-
-Licensed features:
-
-- **FM override** when the 19 kHz pilot is gone
-- **32 kHz and 48 kHz** export (44.1 kHz stays free)
-- **Exclusive** playback
-- Spectrogram **PNG** export
-- **Adaptive** splitting in Master
-- **SYNC REC** on Master
-- **Capture from app**
-- Manual **marks** on the jog
-- **Awake** during monitor or Capture
-- **Mark In / Mark Out** trim cuts on Process
-
-### Windows
-
-`canoe.exe` is Authenticode-signed.
-
-### macOS
-
-Apple Silicon `.dmg`, ad-hoc signed (not notarized). Gatekeeper may block the first launch. Capture asks for microphone access, and for system audio recording when loopback or an application is the source.
-
-1. Open the DMG and drag **Canoe** to Applications.
-2. Right-click **Open** the first time and confirm.
-
-If macOS still blocks it: **System Settings → Privacy &amp; Security → Open Anyway**.
-
-<div class="cta-row">
-  <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/canoe-latest/canoe-macos-arm.dmg">Download for macOS ARM</a>
-</div>
