@@ -61,12 +61,12 @@ Audio Lab reads whatever stereo device the operating system provides. Choose a c
 - **Behringer UCA202 / UCA222.** Inexpensive RCA line-in, with no mic preamp in the path. They work well after a tape deck or phono stage. Some units need **−1 sample** on **Channel B trim** (Source tab). They can also disappear from the device list without an obvious reason. Verify yours by splitting a single output into both inputs: **X-Y** should show a straight line, not an ellipse.
 - A **Focusrite Scarlett 2i2**, or any other two-input interface with a LINE pad, is fine as long as the inputs are actually switched to line.
 - **48 kHz** is enough for most work. Maximum analyzable frequency follows that device’s Nyquist limit.
-- On **Windows**, Playback and Recording for the same interface must use one sample rate when both Live input and AWG / Analyzer output are open. See [Matched sample rates (Windows)](#matched-sample-rates-windows).
+- On **Windows**, Audio Lab opens the interface in **WASAPI exclusive** mode. Pick the sample rate in **Source**; the app sets the device clock. You do not need to match Playback / Recording formats in the Sound Control Panel for duplex. See [Sample rate (Windows exclusive)](#sample-rate-windows-exclusive).
 - A cartridge still needs a phono stage. Line-in will not apply RIAA equalization for you.
 
 ### Set input level
 
-On **Source**, set **Max Input Level** for your interface. **2 dBV** is the usual default, **1.8 dBV** for some Pro-class inputs, **+17.8 dBV** on the UMC202HD, and **+19.8 dBV** on a Scarlett 2i2. That control only affects the volt labels on screen; actual gain comes from the knob on the interface or the Windows mixer. Aim for a healthy signal with no flat-topped clipping.
+On **Source**, set **Max Input Level** for your interface. **2 dBV** is the usual default, **1.8 dBV** for some Pro-class inputs, **+17.8 dBV** on the UMC202HD, and **+19.8 dBV** on a Scarlett 2i2. That control only affects the volt labels on screen; actual gain comes from the knob on the interface. Exclusive mode bypasses the Windows mixer, so Speakers / Microphone volume sliders are not in the path. Aim for a healthy signal with no flat-topped clipping.
 
 A real **2 dBV** calibration is worth doing if you care about the volt numbers. Many of the adjustments below do not require it. See [Calibration](#calibration). On a UMC202HD, start with [Easy UMC202HD Setup](#easy-umc202hd-setup).
 
@@ -313,43 +313,35 @@ Use this when you want the Rigol on the bench to run the same Analyzer / FFT / M
 
 Agents can set `scpi_host` / `scpi_port` / channels with **`lab_set`**, then call **`lab_scpi`** (`action: "start"`, `kind: "analyzer"` | `"fft"` | `"measure"` | `"shot"`).
 
-#### Matched sample rates (Windows)
+#### Sample rate (Windows exclusive)
 
-A UMC202HD (and most USB interfaces) run capture and playback from **one clock**. Windows maintains separate shared formats for Recording and Playback. If they disagree, for example Recording at **192 kHz** and Playback at **44.1 kHz**, Live input may open fine and then **AWG → Start** or **Analyzer → Start** fails with `0x88890008`, because the hardware cannot run two rates at once.
+On Windows, Live capture and AWG / Analyzer / Monitor output open in **WASAPI exclusive** mode. Exclusive mode sets the endpoint clock to the rate you pick in **Source** (preferred rate). Capture and playback on the same USB box therefore share one clock without hand-editing **Playback** and **Recording → Advanced** in the Sound Control Panel.
 
-Set both sides to the **same** rate before loopback, sending a tone into a deck, or using the Analyzer stimulus.
+1. In Audio Lab, open **Source**, select the USB interface, and choose a preferred rate (**48 kHz** covers almost everything on this page; use 96 or 192 only if you need the bandwidth).
+2. Click **Live** (or restart Live) so capture reopens at that rate. Status should show something like `live · exclusive · …`.
+3. Start AWG or Analyzer. Output opens exclusive at the same rate as capture.
 
-1. Right-click the speaker icon, choose **Open Sound settings**, then **Sound Control Panel**. Or run `mmsys.cpl`.
-2. Under **Playback**, open your interface (for example **Speakers (UMC202HD 192k)**), **Properties**, **Advanced**, and pick a rate such as **24 bit, 48000 Hz** or **24 bit, 192000 Hz**. Apply.
-3. Under **Recording**, open the same interface (**Microphone (UMC202HD 192k)**), **Properties**, **Advanced**, and choose the **same** rate and bit depth. Apply.
-4. Restart Audio Lab, or click **Live** again, so it reopens on the new format.
-
-**48 kHz** on both sides covers almost everything on this page. Use 96 or 192 only if you need the bandwidth, and they must still match.
+Windows shared-format matching still matters for other apps that use shared mode, and for Linux / macOS hosts that follow the device mix rate. It is not part of the Audio Lab duplex path on Windows.
 
 ### Calibration
 
-A **2 dBV** calibration makes volt and dBV labels match a known line level. Do it when you are setting gains or verifying a meter. You can skip it for azimuth and anti-skate work.
+A **2 dBV** calibration makes volt and dBV labels match a known line level. Do it when you are setting gains or verifying a meter. You can skip it for azimuth and anti-skate work. Exclusive mode already puts digital full scale at the DAC and ADC; the remaining work is the **hardware gain knobs** and Audio Lab’s **Max Input Level** (volt labels).
 
 #### Easy UMC202HD Setup
 
-This path gives a usable **2 dBV** calibration without an extra meter:
+This path gives a usable **2 dBV** calibration without an extra meter. Skip Windows Speakers / Microphone volume and the Sound Control Panel shared format — exclusive mode bypasses both.
 
 1. Patch the UMC202HD **inputs** to its **outputs**.
-2. Set Windows volume for the UMC202HD **Speakers** and **Microphone** to **100**.
-
-   ![Windows volume at 100 for the interface](/assets/images/turntable-audio/howto-umc-volume.png){: .center-image }
-3. On each device (**Playback** and **Recording**, **Properties**, **Advanced**), choose **2 channels, 24 bit, 192000 Hz**. Use the same settings on both. See [Matched sample rates](#matched-sample-rates-windows).
-
-   ![Windows shared format 24 bit, 192000 Hz](/assets/images/turntable-audio/howto-umc-format.png){: .center-image }
-4. In Audio Lab, open **AWG**, set CH1 to **Sine** at **1 kHz**, Amp **2.0 Vpp**, master **100%**, **OUT On**, and press **Start**.
-5. On the UMC202HD, set **output** gain to maximum. Set **input** gain around 12 o’clock, just short of clipping.
-6. In Audio Lab, set **Max Input Level** to **2 dBV**.
+2. In Audio Lab, select the UMC on **Source**, pick a preferred rate (48 or 192 kHz), and click **Live**.
+3. Open **AWG**, set CH1 to **Sine** at **1 kHz**, Amp **2.0 Vpp**, master **100%**, **OUT On**, and press **Start**.
+4. On the UMC202HD, set **output** gain to maximum. Set **input** gain around 12 o’clock, just short of clipping.
+5. In Audio Lab, set **Max Input Level** to **2 dBV**.
 
 Leave those hardware gains fixed afterward. For everyday tones, drop AWG Amp (or master) so you are not slamming the deck. If you have a true-RMS voltmeter, the two sections below are a more rigorous check.
 
 #### Calibrate output to 2 dBV
 
-AWG Amp **2.0 Vpp** at master **100%** is digital full scale at the DAC. Analog level still depends on the interface knob. Measure the line output with an RMS meter and aim for **+2 dBV**.
+AWG Amp **2.0 Vpp** at master **100%** is digital full scale at the DAC (exclusive mode; no Windows mixer in the path). Analog level still depends on the interface knob. Measure the line output with an RMS meter and aim for **+2 dBV**.
 
 1. Set interface **output gain to max**, or to the fixed line-out level you will always use.
 2. In **AWG**, CH1 **Sine**, **1 kHz**, Amp **2.0 Vpp**, master **100%**, **OUT On**, **Start**.
@@ -360,12 +352,12 @@ After calibration, use a lower Amp or master for normal work. Full-scale tones i
 
 #### Calibrate input to 2 dBV
 
-**Max Input Level** answers “what dBV corresponds to 0 dBFS on this ADC?” It scales Y-T and Measure volt labels. It does not move the Windows slider or the hardware input knob.
+**Max Input Level** answers “what dBV corresponds to 0 dBFS on this ADC?” It scales Y-T and Measure volt labels. It does not move the hardware input knob, and exclusive mode ignores the Windows recording slider.
 
 1. Complete the output calibration above. Run AWG at Amp **2.0 Vpp**, **1 kHz**, with ~1.26 Vrms on the meter.
 2. On **Source**, set **Max Input Level** to **2 dBV**. Select **Live** on the USB ADC.
 3. Loop the output into the input. Keep AWG running at that full-scale 1 kHz tone.
-4. Open **Y-T** and **Measure**, and read **RMS**. In the Windows mixer, adjust that ADC’s recording level until **RMS** reads about **1.26 V** and the sine is not flat-topped. With **Max Input Level** at **2 dBV**, that means loopback sits at digital full scale and input cal matches output cal.
+4. Open **Y-T** and **Measure**, and read **RMS**. Trim the **hardware input gain** until **RMS** reads about **1.26 V** and the sine is not flat-topped. With **Max Input Level** at **2 dBV**, that means loopback sits at digital full scale and input cal matches output cal.
 
 If you cannot reach 1.26 Vrms without clipping, the pad’s full scale is below +2 dBV. Pick another **Max Input Level** preset that matches what you measured, or attenuate the loopback.
 
@@ -393,7 +385,7 @@ Custom frequencies are plain Hz strings (`"2000"`, `"2500"`). Presets work too (
 
 #### Example: MCP-driven measurement report
 
-An agent can run a full AES17-style session over MCP — switch Analyzer tests, start the tone or AWG, call `lab_measure` / `lab_analyzer` / `lab_capture`, and write the numbers up as a PDF. [Cambridge Audio Azur DacMagic · measurement report · 18 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-measurement-report-18-dec.pdf' | relative_url }}) is one such report: DacMagic digital out into a Behringer UMC202HD, with THD / THD+N, SMPTE and CCIF IMD, crosstalk, AES17 dynamic range, idle noise, hum, and frequency response, mixing Audio Lab’s Analyzer figures with offline calculations from raw captures.
+An agent can run a full AES17-style session over MCP — switch Analyzer tests, start the tone or AWG, call `lab_measure` / `lab_analyzer` / `lab_capture`, and write the numbers up as a PDF. [Cambridge Audio Azur DacMagic · measurement report · 18 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-measurement-report-18-dec.pdf' | relative_url }}) is one such report: DacMagic digital out into a Behringer UMC202HD, with THD / THD+N, SMPTE and CCIF IMD, crosstalk, AES17 dynamic range, idle noise, hum, and frequency response, mixing Audio Lab’s Analyzer figures with offline calculations from raw captures. Report generation is provided by the LLM, not by Audio Lab.
 
 #### Example: Spectrograph, then a Y-T tone check
 

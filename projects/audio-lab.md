@@ -69,7 +69,7 @@ Plug a tape deck or phono stage into a USB line input and Audio Lab shows what t
 
 I use it on the turntable and the cassette deck for azimuth, anti-skate, and figuring out whether a wow number is the belt or a record with an off-center hole. Built-in examples run with no gear attached, and the [web version](https://scope.s16n.com) is the same idea in a browser. Step-by-step procedures for a test tape or test record are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
 
-Agents can drive the same Analyzer and capture tools over MCP and write the session up as a report. [Cambridge Audio Azur DacMagic · measurement report · 18 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-measurement-report-18-dec.pdf' | relative_url }}) is one example: DacMagic digital out into a Behringer UMC202HD, with THD / THD+N, IMD, crosstalk, AES17 dynamic range, noise, hum, and frequency response.
+Agents can drive the same Analyzer and capture tools over MCP and write the session up as a report. [Cambridge Audio Azur DacMagic · measurement report · 18 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-measurement-report-18-dec.pdf' | relative_url }}) is one example: DacMagic digital out into a Behringer UMC202HD, with THD / THD+N, IMD, crosstalk, AES17 dynamic range, noise, hum, and frequency response. The PDF itself is written by the LLM; Audio Lab supplies the measurements and captures, not the report layout.
 
 The desktop license is a **$20** permanent license through PayPal. Enter the email you paid with and the key in the app. Settings stay on the machine. Windows, Linux, and macOS (Apple Silicon) are supported.
 
