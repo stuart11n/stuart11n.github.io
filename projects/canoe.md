@@ -68,14 +68,33 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
 
 <div class="tabs" data-tabs>
   <div class="tabs__list" role="tablist" aria-label="Canoe features">
-    <button type="button" class="tabs__tab" role="tab" id="cn-tab-process" aria-controls="cn-panel-process" aria-selected="true">Process</button>
+    <button type="button" class="tabs__tab" role="tab" id="cn-tab-capture" aria-controls="cn-panel-capture" aria-selected="true">Capture</button>
+    <button type="button" class="tabs__tab" role="tab" id="cn-tab-process" aria-controls="cn-panel-process" aria-selected="false">Process</button>
     <button type="button" class="tabs__tab" role="tab" id="cn-tab-master" aria-controls="cn-panel-master" aria-selected="false">Master</button>
-    <button type="button" class="tabs__tab" role="tab" id="cn-tab-capture" aria-controls="cn-panel-capture" aria-selected="false">Capture</button>
     <button type="button" class="tabs__tab" role="tab" id="cn-tab-label" aria-controls="cn-panel-label" aria-selected="false">Label</button>
     <button type="button" class="tabs__tab" role="tab" id="cn-tab-ir" aria-controls="cn-panel-ir" aria-selected="false">IR blaster</button>
   </div>
 
-  <div class="tabs__panel" role="tabpanel" id="cn-panel-process" aria-labelledby="cn-tab-process">
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-capture" aria-labelledby="cn-tab-capture">
+    <p><img class="center-image" src="{{ '/assets/images/canoe/nav-capture.png' | relative_url }}" alt="Canoe top navigation bar with the CAPTURE tab highlighted"></p>
+    <h3>Capture</h3>
+    <p>Windows records in WASAPI shared mode. macOS records Core Audio inputs, a loopback of each output device, and <strong>Capture from app</strong> (license). Both write FLAC. The source list shows physical inputs, <strong>Loopback</strong> devices for each playback endpoint, and applications that can be recorded.</p>
+    <p>macOS system and application capture need macOS 14.2 or later. The first capture asks for microphone access, and loopback or app capture also asks for system audio recording.</p>
+    <p>A live Capture from a streaming service. The frequency response looks good. No cutoff. A good source.</p>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/capture.png' | relative_url }}" alt="Capture recording a stream: spectrum flat out past 16 kHz, rolling FFT underneath, name and paths blurred"></p>
+    <ul>
+      <li><strong>Artist</strong>, <strong>Title</strong>, and <strong>Date</strong> match Master and Label. The file name is those values joined with <code> - </code>, leaving out any that are empty. The FLAC is tagged with ARTIST, TITLE, and DATE.</li>
+      <li><strong>Device</strong> and <strong>REFRESH</strong> when no session is open.</li>
+      <li><strong>Folder</strong> defaults to <code>Music\Canoe Capture</code> on Windows and <code>Music/Canoe Capture</code> on macOS; <strong>FOLDER</strong> changes it.</li>
+      <li><strong>PREVIEW</strong> opens the device and draws <strong>Spectrum</strong> and <strong>Rolling FFT</strong> without writing.</li>
+      <li><strong>REC</strong> writes FLAC. Clock shows <code>00:00:00</code> and flashes until the first audible frame, then counts captured time; band meter beside the clock.</li>
+      <li><strong>AWAKE</strong> (license) prevents idle sleep during preview or capture.</li>
+      <li>Leading silence is trimmed; 20 s of trailing silence ends the take (trimmed). Empty takes are discarded.</li>
+      <li><strong>STOP</strong> ends early and keeps the file if any audio was captured.</li>
+    </ul>
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="cn-panel-process" aria-labelledby="cn-tab-process" hidden>
     <p><img class="center-image" src="{{ '/assets/images/canoe/nav-process.png' | relative_url }}" alt="Canoe top navigation bar with the PROCESS tab highlighted"></p>
     <h3>Process</h3>
     <ol>
@@ -211,25 +230,6 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
     </ul>
   </div>
 
-  <div class="tabs__panel" role="tabpanel" id="cn-panel-capture" aria-labelledby="cn-tab-capture" hidden>
-    <p><img class="center-image" src="{{ '/assets/images/canoe/nav-capture.png' | relative_url }}" alt="Canoe top navigation bar with the CAPTURE tab highlighted"></p>
-    <h3>Capture</h3>
-    <p>Windows records in WASAPI shared mode. macOS records Core Audio inputs, a loopback of each output device, and <strong>Capture from app</strong> (license). Both write FLAC. The source list shows physical inputs, <strong>Loopback</strong> devices for each playback endpoint, and applications that can be recorded.</p>
-    <p>macOS system and application capture need macOS 14.2 or later. The first capture asks for microphone access, and loopback or app capture also asks for system audio recording.</p>
-    <p>A live Capture from a streaming service. The frequency response looks good. No cutoff. A good source.</p>
-    <p><img class="center-image" src="{{ '/assets/images/canoe/capture.png' | relative_url }}" alt="Capture recording a stream: spectrum flat out past 16 kHz, rolling FFT underneath, name and paths blurred"></p>
-    <ul>
-      <li><strong>Artist</strong>, <strong>Title</strong>, and <strong>Date</strong> match Master and Label. The file name is those values joined with <code> - </code>, leaving out any that are empty. The FLAC is tagged with ARTIST, TITLE, and DATE.</li>
-      <li><strong>Device</strong> and <strong>REFRESH</strong> when no session is open.</li>
-      <li><strong>Folder</strong> defaults to <code>Music\Canoe Capture</code> on Windows and <code>Music/Canoe Capture</code> on macOS; <strong>FOLDER</strong> changes it.</li>
-      <li><strong>PREVIEW</strong> opens the device and draws <strong>Spectrum</strong> and <strong>Rolling FFT</strong> without writing.</li>
-      <li><strong>REC</strong> writes FLAC. Clock shows <code>00:00:00</code> and flashes until the first audible frame, then counts captured time; band meter beside the clock.</li>
-      <li><strong>AWAKE</strong> (license) prevents idle sleep during preview or capture.</li>
-      <li>Leading silence is trimmed; 20 s of trailing silence ends the take (trimmed). Empty takes are discarded.</li>
-      <li><strong>STOP</strong> ends early and keeps the file if any audio was captured.</li>
-    </ul>
-  </div>
-
   <div class="tabs__panel" role="tabpanel" id="cn-panel-label" aria-labelledby="cn-tab-label" hidden>
     <p><img class="center-image" src="{{ '/assets/images/canoe/nav-label.png' | relative_url }}" alt="Canoe top navigation bar with the LABEL tab highlighted"></p>
     <h3>Label</h3>
@@ -291,6 +291,7 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
   <div class="tabs__panel" role="tabpanel" id="cn-panel-ir" aria-labelledby="cn-tab-ir" hidden>
     <h3>IR blaster</h3>
     <p>Master drives tape or MiniDisc decks over infrared through a <strong>canoe-ir</strong> board (LOLIN S3 Mini). Open <strong>REMOTE</strong> with <strong>WIFI</strong> or <strong>COM</strong>; <strong>PING</strong> should return <strong>PONG</strong>. IR transmission runs on a dedicated FreeRTOS task pinned to core 1, and the onboard WS2812B RGB LED glows green for activity and flashes amber at 2 Hz during the 10-second mark warning. Built-in deck profiles include <strong>DTC-A7</strong>, <strong>MDS-JB930</strong>, and <strong>TC-K679ES</strong>.</p>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/ir-board.png' | relative_url }}" alt="ESP32-S3 mini board used for the Canoe IR blaster" style="max-width: 240px;"></p>
     <p>Full build notes (3-pin 5 V IR TX module, TSOP receiver, firmware, and protocol): <strong><a href="{{ '/projects/canoe/ir/' | relative_url }}">Canoe IR blaster</a></strong>.</p>
   </div>
 </div>
