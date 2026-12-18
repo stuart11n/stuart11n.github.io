@@ -2,7 +2,7 @@
 layout: post
 title: Canoe IR blaster
 description: >-
-  Build a canoe-ir Wi-Fi or USB infrared blaster on a LOLIN S3 Mini: 3-pin 940 nm transmitter module, 38 kHz TSOP receiver, wiring, and how Canoe Master and Soft Remote use it.
+  Build a canoe-ir Wi-Fi and USB infrared blaster on an ESP32-S3 Mini (LOLIN S3 Mini): 3-pin 940 nm IR transmitter, optional 38 kHz TSOP receiver for learning codes and TX confirmation, wiring, and protocol.
 image: /assets/images/canoe/screenshot.png
 permalink: /projects/canoe/ir/
 tags:
@@ -21,97 +21,112 @@ keywords:
   - Soft Remote
 ---
 
-The **canoe-ir** blaster sits between your PC and a vintage deck. [Canoe](/projects/canoe/) Master (or [Soft Remote](/projects/soft-remote/) on a phone) sends short text commands over **Wi-Fi** or **USB**. The board turns them into real infrared bursts in Sony **SIRC**, **NEC**, or **RC5** so a DAT, MiniDisc, or cassette deck behaves as if you pressed the original remote.
+The **canoe-ir** blaster turns line-oriented commands from [Canoe](/projects/canoe/) Master (or [Soft Remote](/projects/soft-remote/)) into infrared bursts for a DAT, MiniDisc, or cassette deck. It speaks Sony **SIRC** (`sirc12`, `sirc15`, `sirc20`), **NEC**, and **RC5**, and runs on both **Wi-Fi** (TCP port **9750**, mDNS **`canoe-ir.local`**) and **USB CDC** (**115200** baud) at the same time.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="{{ '/projects/canoe/' | relative_url }}">Back to Canoe</a>
   <a class="btn btn--ghost" href="{{ '/projects/soft-remote/' | relative_url }}">Soft Remote</a>
 </div>
 
-### What the board does
+### How it works
 
-- Listens on **TCP port 9750** (mDNS **`canoe-ir.local`**) and on the **USB CDC** serial port when plugged in.
-- Accepts line-oriented commands such as `PING` and `IR sirc12 40000 5 45 28 62`.
-- Drives a **940 nm** IR LED through a transistor or a **1 W IR module** (see below).
-- Optionally decodes incoming IR with a **38 kHz TSOP** module and reports `RX …` lines back to the host (useful for testing aim and crosstalk).
-- Queues bursts onto a FreeRTOS task pinned to **core 1** (keeping Wi-Fi/TCP/USB on `loop`) so overlapping commands from Canoe or Soft Remote do not collide or suffer Wi-Fi jitter.
-
-Wi-Fi and USB use the same protocol. On the S3 sketch, **USB connection disables Wi-Fi** so the host talks over **COM** instead. Wi-Fi TX power is set to **11 dBm**.
+- **Two simultaneous links:** Accepts commands over **USB CDC** (`115200`) and up to **four** concurrent **Wi-Fi TCP** clients on port **9750** (`canoe-ir.local` or DHCP IP). Wi-Fi stays on while USB is connected (TX power is set to **11 dBm**).
+- **Dedicated TX core:** Incoming bursts queue onto a FreeRTOS task pinned to **core 1** so Wi-Fi/TCP/USB traffic does not stretch mark/space timing or cause overlapping sends.
+- **IR TX** sends remote commands to the deck.
+- **IR RX** (optional) is strictly for **learning new remote codes** and **confirming TX output** — nothing else.
 
 ### Firmware
 
-Flash **`dat-ir-s3`** from the Canoe / essential-remixer tree (`firmware/dat-ir-s3`).
+Flash **`firmware/dat-ir-s3`** from the Canoe repository.
 
-1. In the Arduino IDE, board **LOLIN S3 Mini** (`esp32:esp32:lolin_s3_mini:USBMode=hwcdc,CDCOnBoot=cdc`): **USB Mode: Hardware CDC and JTAG**, **USB CDC On Boot: Enabled**.
-2. Copy `wifi_secrets.h.example` to `wifi_secrets.h` (or use `wifi_config.h`) and set **WIFI_SSID** / **WIFI_PASS**.
-3. Upload. On serial at **115200** you should see the DHCP address if `.local` does not resolve.
+1. In the Arduino IDE, select **LOLIN S3 Mini** (`esp32:esp32:lolin_s3_mini:USBMode=hwcdc,CDCOnBoot=cdc`) with:
+   - **USB Mode:** Hardware CDC and JTAG
+   - **USB CDC On Boot:** Enabled
+   *(Hardware CDC keeps the board on one COM port across resets and flashing.)*
+2. Create `wifi_secrets.h` (or edit `wifi_config.h`) with your `WIFI_SSID` and `WIFI_PASS`.
+3. Upload. Once connected to Wi-Fi, the board prints its IP and port over USB (`IR <ip>:9750  (canoe-ir.local) tx=11`). You can also send `WIFI` over USB or TCP to query the current status, IP, and RSSI.
 
-On Canoe **Master**, open **REMOTE**, choose **WIFI** (**Host**, **Port** **9750**) or **COM**, then **OPEN**. **PING** should answer **PONG**.
+### IR transmitter (TX)
 
-### IR transmitter: 3-pin 5 V module
+Use an active-high **3-pin 940 nm IR transmitter module** with an onboard MOSFET driver (no discrete NPN transistor required).
 
-Deck remotes use a **940 nm** LED modulated at roughly **36–40 kHz** depending on protocol. The **S3** sketch targets an active-high **3-pin 940 nm IR transmitter module** with an onboard MOSFET driver (no discrete NPN transistor required).
-
-| Module pin | S3 Mini |
+| TX module pin | ESP32-S3 Mini |
 | --- | --- |
-| **IN** | **GPIO 1** (active-high) |
-| **VCC** | **5 V** (not the 3.3 V rail) |
+| **IN** | **GPIO 1** (active-high, 3.3 V logic) |
+| **VCC** | **5 V** |
 | **GND** | **GND** |
 
-**3.3 V logic on IN is fine** on typical 3-pin modules. A **1 W** module draws about **350 mA** at 5 V (a **3 W** module roughly **700 mA**), so a dedicated 5 V supply with common ground is safer than leaning on USB power for the whole shelf. Aim the LED at the deck’s **IR window** (usually next to the display).
+A **1 W** module draws roughly **350 mA** at 5 V (a **3 W** module roughly **700 mA**), so a dedicated 5 V supply sharing **GND** with the board is safer than powering high-wattage emitters directly from a weak USB port. Point the emitter LED at the deck’s IR window.
 
-### TSOP receiver (optional but recommended)
+### IR receiver (RX — optional)
 
-A **38 kHz** demodulating receiver (TSOP38238, TSOP4838, VS1838B, or similar **3-pin** module) lets the sketch log what the deck (or your own LED) is receiving and helps you aim the emitter.
+Add a **3-pin 38 kHz demodulating receiver** (such as TSOP38238, TSOP4838, or VS1838B) if you want to:
 
-**Pin order** (flat lens toward you, pins pointing down on common boards): **OUT · GND · VCC** — confirm your part’s datasheet.
+1. **Learn new codes** — point an original handheld remote at the TSOP and read the decoded line in Canoe’s REMOTE log.
+2. **Confirm TX** — the receiver stays unmuted during and after transmission (`RX_MUTE_MS = 0`), so it picks up the blaster’s own bursts when in view and prints them back to confirm the emitter is firing.
 
-| TSOP pin | S3 Mini |
+It is not used for anything else.
+
+Common pin order (flat lens facing you, pins pointing down) is **OUT · GND · VCC** — verify against your part’s datasheet.
+
+| TSOP pin | ESP32-S3 Mini |
 | --- | --- |
 | **OUT** | **GPIO 11** |
 | **GND** | **GND** |
-| **VCC** | **3.3 V** |
+| **VCC** | **3.3 V** (not 5 V; S3 GPIO is 3.3 V) |
 
-Use **3.3 V**, not 5 V, on **VCC** for this board. Mount the TSOP where it can see the deck window but is **shielded from the blaster LED** (offset angle, black shrink tube, or a short hood) so the transmitter does not deafen the receiver. The receiver stays **always on** (post-TX mute is disabled, and `RX RAW` dumps are suppressed so the IR log stays clean).
+Decoded frames are forwarded as `RX <protocol> <address> <command>` (or `RX REPEAT` / `RX UNKNOWN …`) to USB and all connected TCP clients.
 
-Decoded frames are reported to the host as `RX <protocol> <address> <command>` (or `RX UNKNOWN …`).
+### Onboard RGB status LED
 
-### Status & warning LED
+No external LEDs are required. Status uses the onboard **WS2812B RGB LED** on **GPIO 48**:
 
-No external LEDs are needed. Both functions share the board’s **onboard WS2812B RGB LED** (**GPIO 48**):
-
-- **Green:** blinks while joining Wi-Fi, flashes on each IR command, and indicates USB activity.
-- **Amber (2 Hz):** flashes while Canoe is inside the 10-second mark warning (`WARN 1` / `WARN ON`), and turns off when the warning ends.
+- **Dim cyan-green (blinking fast):** joining Wi-Fi.
+- **Dim cyan-green (blinking slow):** connected to USB.
+- **Dim cyan-green (brief flash):** IR command or RX activity (solid during `CARRIER` / `TEST`).
+- **Full-brightness amber (2 Hz):** warning state (`WARN ON`), automatically cleared by the next command other than `PING` (or by `WARN OFF`).
 
 ### Using it from Canoe
 
-- **REMOTE** on Master: **WIFI** or **COM**, pick a **Deck** profile (**DTC-A7**, **MDS-JB930**, **TC-K679ES**, …).
-- Manual deck keys on the card send one burst each and do not disturb monitor playback.
-- During part playback or **SYNC REC**, marks and part boundaries fire timed IR from the profile JSON.
-- While the next timed IR command is inside the 10 second warning, Canoe sends **WARN ON** and the onboard RGB LED flashes amber at 2 Hz. Any later command other than **PING** turns the flash off.
-- Profiles can delay **STOP** after **END ID** so the deck finishes writing a track.
-- Up to **four** Canoe instances may stay connected on Wi-Fi; the blaster queues bursts.
-
-Add more decks with JSON in a **`devices`** folder next to the Canoe app (same format as the built-ins).
+- Open **REMOTE** on the **Master** tab, choose **WIFI** (`canoe-ir.local` or the board’s IP, port **9750**) or **COM** (`115200`), and pick a **Deck** profile (**Sony DTC-A7**, **Sony MDS-JB930**, **Sony TC-K679ES**, etc.).
+- Click **OPEN**, then **PING** — the board replies **PONG**.
+- Manual deck keys send a single burst without interrupting monitor playback.
+- During part playback or **SYNC REC**, track marks and part boundaries fire timed IR commands from the active profile. Profiles can delay **STOP** after **END ID** so the deck finishes writing.
+- To add or override deck profiles, place JSON files (same format as the built-ins) in Canoe’s app-data `devices` folder:
+  - **Windows:** `%APPDATA%\Canoe\devices`
+  - **macOS:** `~/Library/Application Support/Canoe/devices`
+  - **Linux:** `~/.config/Canoe/devices` (or `$XDG_CONFIG_HOME/Canoe/devices`)
 
 ### Using it from Soft Remote
 
-[Soft Remote](/projects/soft-remote/) is a phone-sized web UI that posts button presses to the same TCP service. Configure one or more blaster hostnames or IPs in the Soft Remote server; it opens port **9750** and sends the same `IR …` lines Canoe uses.
+[Soft Remote](/projects/soft-remote/) sends the same `IR …` text lines over TCP port **9750**. Point it at `canoe-ir.local` or the board’s DHCP IP.
 
-### Protocol reference (host → blaster)
+### Protocol reference
 
-```
+All lines are LF-terminated (`\n`).
+
+**Host → blaster:**
+
+```text
 PING
+WIFI
 IR <protocol> <carrier_hz> <repeats> <frame_ms> <address> <command>
 WARN ON
 WARN OFF
+TEST
+CARRIER
+STOP
 ```
 
-**Protocols:** `sirc12`, `sirc15`, `sirc20`, `nec`, `rc5`
+- **Protocols:** `sirc12`, `sirc15`, `sirc20`, `nec`, `rc5`
+- **Replies:** `PONG`, `WIFI st=<n> ssid=<name> ip=<ip> rssi=<dBm>`, `OK`, `ERR command|protocol|range|queue|carrier`
+- **Example (Sony SIRC12):** `IR sirc12 40000 5 45 28 62`
+- **Diagnostic commands:** `TEST` holds **GPIO 1** high for 3 s (DC, no carrier); `CARRIER` outputs a continuous 38 kHz beam until `STOP`.
 
-**Replies:** `PONG`, `OK`, `ERR …`
+**Blaster → host (unsolicited RX):**
 
-**From receiver:** `RX <protocol> <address> <command>`
-
-Example (Sony SIRC record on a DTC-A7-style profile):  
-`IR sirc12 40000 5 45 28 62`
+```text
+RX <protocol> <address> <command>
+RX REPEAT
+RX UNKNOWN bits=<n> value=0x<hex>
+```
