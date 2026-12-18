@@ -72,7 +72,7 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
     <p>Windows records in WASAPI shared mode. macOS records Core Audio inputs, a loopback of each output device, and <strong>Capture from app</strong> (license). Both write FLAC. The source list shows physical inputs, <strong>Loopback</strong> devices for each playback endpoint, and applications that can be recorded.</p>
     <p>macOS system and application capture need macOS 14.2 or later. The first capture asks for microphone access, and loopback or app capture also asks for system audio recording.</p>
     <p>A live Capture from a streaming service. The frequency response looks good. No cutoff. A good source.</p>
-    <p><img class="center-image" src="{{ '/assets/images/canoe/capture.png' | relative_url }}" alt="Capture recording a stream: spectrum flat out past 16 kHz, rolling FFT underneath, name and paths blurred"></p>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/capture.png' | relative_url }}" alt="Canoe Capture tab in preview mode showing Artist, Title, Date, audio source picker, folder, STOP/PROCESS/AWAKE controls, VFD clock, live Spectrum, and Rolling FFT"></p>
     <ul>
       <li><strong>Artist</strong>, <strong>Title</strong>, and <strong>Date</strong> match Master and Label. The file name is those values joined with <code> - </code>, leaving out any that are empty. The FLAC is tagged with ARTIST, TITLE, and DATE.</li>
       <li><strong>Device</strong> and <strong>REFRESH</strong> when no session is open.</li>
@@ -87,6 +87,7 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-process" aria-labelledby="cn-tab-process" hidden>
     <h3>Process</h3>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/process.png' | relative_url }}" alt="Canoe Process tab comparing two matched copies in wells A and B with spectrograms, spectrum curves, repair steps sidebar, output/monitor strip, and spectrogram jog"></p>
     <ol>
       <li><strong>Drop in files.</strong> Supported formats include MP3, AAC/M4A, ALAC, WAV, FLAC, Vorbis, and MKV. Each file is decoded once in a streaming pass and shown as a card with a spectrogram, average spectrum, and where the encoder ran out of highs.</li>
       <li><strong>Match.</strong> Every pair is time-aligned and compared from 200 Hz to 12 kHz so a harsh low-pass does not make two copies look like unrelated recordings. Tags alone never force a match if the audio disagrees.</li>
