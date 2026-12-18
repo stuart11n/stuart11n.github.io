@@ -1,0 +1,457 @@
+<style>
+  .canoe-hdr {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    margin: 1.5rem 0 1.25rem;
+    background: #070908;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: visible;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .canoe-hdr__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .canoe-hdr__word {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: #d6ddd6;
+    line-height: 1;
+  }
+
+  .canoe-hdr__icon {
+    display: block;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+
+  .canoe-hdr .canoe-hdr__tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0;
+    margin: 0 0 0 2px;
+    padding: 0;
+    border: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .canoe-hdr .canoe-hdr__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .canoe-hdr .canoe-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    min-width: 60px;
+    padding: 0 19px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #d6ddd6;
+    font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: none;
+    transition: color 120ms ease;
+  }
+
+  .canoe-hdr .canoe-tab--first {
+    padding-left: 12px;
+    padding-right: 19px;
+  }
+
+  .canoe-hdr .canoe-tab::after,
+  .canoe-hdr .canoe-tab::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .canoe-hdr .canoe-tab__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .canoe-hdr .canoe-tab__poly {
+    fill: #1c231e;
+    stroke: rgba(255, 255, 255, 0.24);
+    stroke-width: 1;
+    stroke-linejoin: miter;
+    transition: fill 120ms ease, stroke 120ms ease;
+  }
+
+  .canoe-hdr .canoe-tab:hover .canoe-tab__poly {
+    fill: #222228;
+    stroke: #6eff9a;
+  }
+
+  .canoe-hdr .canoe-tab[aria-selected="true"] {
+    color: #6eff9a;
+    border-bottom: 0;
+    z-index: 2;
+  }
+
+  .canoe-hdr .canoe-tab[aria-selected="true"] .canoe-tab__poly {
+    fill: #223328;
+    stroke: #6eff9a;
+  }
+
+  .canoe-hdr .canoe-tab:hover {
+    z-index: 3;
+  }
+
+  .canoe-hdr .canoe-tab:focus-visible {
+    outline: 1.5px solid #6eff9a;
+    outline-offset: 2px;
+    z-index: 4;
+  }
+
+  .canoe-hdr .canoe-tab__label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .canoe-hdr__fx {
+    position: absolute;
+    left: 0;
+    top: -28px;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  @media (max-width: 560px) {
+    .canoe-hdr {
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    .canoe-hdr__word {
+      font-size: 17px;
+    }
+    .canoe-hdr__icon {
+      width: 22px;
+      height: 22px;
+    }
+  }
+</style>
+
+<div class="canoe-hdr" id="canoe-hdr">
+  <span class="canoe-hdr__brand" aria-hidden="true">
+    <span class="canoe-hdr__word">Canoe</span>
+    <svg class="canoe-hdr__icon" viewBox="0 0 64 64" width="26" height="26" focusable="false">
+      <rect x="5.75" y="30.0" width="2.5" height="4.3" rx="1.25" fill="#5ef09a" fill-opacity="0.94"/>
+      <rect x="9.75" y="24.5" width="2.5" height="12.9" rx="1.25" fill="#5ef09a" fill-opacity="0.86"/>
+      <rect x="13.75" y="28.6" width="2.5" height="11.5" rx="1.25" fill="#5ef09a" fill-opacity="0.78"/>
+      <rect x="17.75" y="25.3" width="2.5" height="17.1" rx="1.25" fill="#5ef09a" fill-opacity="0.71"/>
+      <rect x="21.75" y="27.6" width="2.5" height="16.7" rx="1.25" fill="#5ef09a" fill-opacity="0.63"/>
+      <rect x="25.75" y="26.4" width="2.5" height="19.1" rx="1.25" fill="#5ef09a" fill-opacity="0.55"/>
+      <rect x="29.75" y="27.0" width="2.5" height="19.0" rx="1.25" fill="#5ef09a" fill-opacity="0.47"/>
+      <rect x="33.75" y="27.5" width="2.5" height="18.3" rx="1.25" fill="#5ef09a" fill-opacity="0.39"/>
+      <rect x="37.75" y="26.8" width="2.5" height="18.1" rx="1.25" fill="#5ef09a" fill-opacity="0.31"/>
+      <rect x="41.75" y="28.6" width="2.5" height="14.8" rx="1.25" fill="#5ef09a" fill-opacity="0.25"/>
+      <rect x="45.75" y="26.9" width="2.5" height="14.4" rx="1.25" fill="#5ef09a" fill-opacity="0.25"/>
+      <rect x="53.25" y="12.0" width="1.5" height="40.0" rx="0.75" fill="#5ef09a" fill-opacity="0.60"/>
+    </svg>
+  </span>
+
+  <div class="tabs__list canoe-hdr__tabs" role="tablist" aria-label="Canoe features">
+    <button type="button" class="tabs__tab canoe-tab canoe-tab--first" role="tab" id="cn-tab-capture" aria-controls="cn-panel-capture" aria-selected="true" data-first="1">
+      <svg class="canoe-tab__bg" aria-hidden="true"><polygon class="canoe-tab__poly"/></svg>
+      <span class="canoe-tab__label">CAPTURE</span>
+    </button>
+    <button type="button" class="tabs__tab canoe-tab" role="tab" id="cn-tab-process" aria-controls="cn-panel-process" aria-selected="false">
+      <svg class="canoe-tab__bg" aria-hidden="true"><polygon class="canoe-tab__poly"/></svg>
+      <span class="canoe-tab__label">PROCESS</span>
+    </button>
+    <button type="button" class="tabs__tab canoe-tab" role="tab" id="cn-tab-master" aria-controls="cn-panel-master" aria-selected="false">
+      <svg class="canoe-tab__bg" aria-hidden="true"><polygon class="canoe-tab__poly"/></svg>
+      <span class="canoe-tab__label">MASTER</span>
+    </button>
+    <button type="button" class="tabs__tab canoe-tab" role="tab" id="cn-tab-label" aria-controls="cn-panel-label" aria-selected="false">
+      <svg class="canoe-tab__bg" aria-hidden="true"><polygon class="canoe-tab__poly"/></svg>
+      <span class="canoe-tab__label">LABEL</span>
+    </button>
+    <button type="button" class="tabs__tab canoe-tab" role="tab" id="cn-tab-ir" aria-controls="cn-panel-ir" aria-selected="false">
+      <svg class="canoe-tab__bg" aria-hidden="true"><polygon class="canoe-tab__poly"/></svg>
+      <span class="canoe-tab__label">IR BLASTER</span>
+    </button>
+  </div>
+
+  <canvas class="canoe-hdr__fx" id="canoe-hdr-fx" aria-hidden="true"></canvas>
+</div>
+
+<script>
+(function () {
+  var hdr = document.getElementById("canoe-hdr");
+  var canvas = document.getElementById("canoe-hdr-fx");
+  if (!hdr || !canvas) return;
+  var ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  var tabs = Array.prototype.slice.call(hdr.querySelectorAll(".canoe-tab"));
+  var TIP = 9;
+  var BLEED_X = 0;
+  var BLEED_Y = 28;
+  var LIFE_SECS = 0.48;
+  var MOTE_N = 64;
+  var CHIP_ROUND_SOFT = 6.0;
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function layoutShapes() {
+    tabs.forEach(function (btn) {
+      var w = btn.offsetWidth;
+      var h = btn.offsetHeight;
+      if (w < 4 || h < 4) return;
+      var svg = btn.querySelector(".canoe-tab__bg");
+      var poly = btn.querySelector(".canoe-tab__poly");
+      var first = btn.getAttribute("data-first") === "1";
+      var tip = Math.min(TIP, h * 0.42);
+      var l = first ? 0.5 : 0.5 + tip;
+      var r = w - 0.5 - tip;
+      var t = 0.5;
+      var b = h - 0.5;
+      var m = h * 0.5;
+      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+      var pts = first
+        ? [l + "," + t, r + "," + t, (w - 0.5) + "," + m, r + "," + b, l + "," + b]
+        : [l + "," + t, r + "," + t, (w - 0.5) + "," + m, r + "," + b, l + "," + b, "0.5," + m];
+      poly.setAttribute("points", pts.join(" "));
+    });
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cw = hdr.offsetWidth + BLEED_X * 2;
+    var ch = hdr.offsetHeight + BLEED_Y * 2;
+    canvas.style.width = cw + "px";
+    canvas.style.height = ch + "px";
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function makeRng(seed) {
+    var s = (seed >>> 0) || 1;
+    return function () {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      return s / 4294967295;
+    };
+  }
+
+  function outlinePoint(chip, t, rng) {
+    var edge = Math.floor(t * 4.0) % 4;
+    var u = rng();
+    if (edge === 0) return { x: chip.x + u * chip.w, y: chip.y + rng() * 2.0 };
+    if (edge === 1) return { x: chip.x + u * chip.w, y: chip.y + chip.h - rng() * 2.0 };
+    if (edge === 2) return { x: chip.x + rng() * 3.0, y: chip.y + u * chip.h };
+    return { x: chip.x + chip.w - 2.0 - rng() * 10.0, y: chip.y + u * chip.h };
+  }
+
+  function roundRectPath(x, y, w, h, r) {
+    var rr = Math.min(r, w * 0.5, h * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+
+  var particles = [];
+  var activeChip = null;
+  var elapsed = 0;
+  var rafId = 0;
+  var lastTs = 0;
+
+  function materialize(btn) {
+    if (reducedMotion || !btn) return;
+    layoutShapes();
+    var hr = hdr.getBoundingClientRect();
+    var br = btn.getBoundingClientRect();
+    var chip = {
+      x: br.left - hr.left + BLEED_X,
+      y: br.top - hr.top + BLEED_Y,
+      w: br.width,
+      h: br.height
+    };
+    particles = [];
+    activeChip = chip;
+    elapsed = 0;
+
+    var seed = Math.round(chip.x * 131 + chip.w * 17 + chip.y * 53 + performance.now());
+    var rng = makeRng(seed);
+    var midY = chip.y + chip.h * 0.5;
+    var bandH = chip.h * 1.6;
+    var reach = Math.max(140, Math.min(320, chip.w * 2.8));
+
+    for (var i = 0; i < MOTE_N; i++) {
+      var target = outlinePoint(chip, rng(), rng);
+      var fromLeft = rng() > 0.45;
+      var sx = fromLeft
+        ? chip.x - 12 - rng() * reach
+        : chip.x + chip.w + 12 + rng() * reach;
+      var sy = midY + (rng() - 0.5) * bandH;
+      particles.push({
+        sx: sx,
+        sy: sy,
+        tx: target.x,
+        ty: target.y,
+        age: 0,
+        maxLife: LIFE_SECS * (0.75 + rng() * 0.35),
+        delay: rng() * 0.12,
+        size: 1.0 + rng() * 2.2 + (i % 6 === 0 ? 1.2 : 0),
+        kind: i % 4 === 0 ? 0 : 1
+      });
+    }
+
+    lastTs = performance.now();
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  function tick(ts) {
+    rafId = 0;
+    var dt = Math.max(0, Math.min(1 / 30, (ts - lastTs) / 1000));
+    lastTs = ts;
+    elapsed += dt;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (activeChip) {
+      var glowT = Math.max(0, Math.min(1, elapsed / LIFE_SECS));
+      var glowA = glowT < 0.35 ? glowT / 0.35 : Math.max(0, 1 - (glowT - 0.35) / 0.65);
+      var a = (glowA * 90) / 255;
+      if (a > 0.015) {
+        var pad = 3 + glowA * 2;
+        roundRectPath(
+          activeChip.x - pad,
+          activeChip.y - pad,
+          activeChip.w + pad * 2,
+          activeChip.h + pad * 2,
+          CHIP_ROUND_SOFT
+        );
+        ctx.fillStyle = "rgba(110, 255, 154, " + (a * 0.2).toFixed(3) + ")";
+        ctx.fill();
+        ctx.lineWidth = 1.25 + glowA;
+        ctx.strokeStyle = "rgba(110, 255, 154, " + a.toFixed(3) + ")";
+        ctx.stroke();
+      }
+    }
+
+    var next = [];
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      p.age += dt;
+      if (p.age < p.delay) {
+        next.push(p);
+        continue;
+      }
+      var local = p.age - p.delay;
+      if (local >= p.maxLife) continue;
+
+      var u = Math.max(0, Math.min(1, local / p.maxLife));
+      var inv = 1 - u;
+      var ease = 1 - inv * inv * inv;
+      var px = p.sx + (p.tx - p.sx) * ease;
+      var py = p.sy + (p.ty - p.sy) * ease;
+
+      var fade = u < 0.2 ? u / 0.2 : u > 0.65 ? (1 - u) / 0.35 : 1;
+      fade = Math.max(0, Math.min(1, fade));
+      var aBase = p.kind === 0 ? 0xe8 / 255 : 0xb8 / 255;
+      var alpha = aBase * fade;
+      if (alpha < 0.015) {
+        next.push(p);
+        continue;
+      }
+
+      if (p.kind === 0) {
+        ctx.beginPath();
+        ctx.arc(px, py, p.size * 2.0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(110, 255, 154, " + (alpha * 0.28).toFixed(3) + ")";
+        ctx.fill();
+      }
+
+      var streak = (1 - ease) * 10.0;
+      if (streak > 1.5) {
+        var dir = p.tx >= p.sx ? 1 : -1;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px - dir * streak, py);
+        ctx.lineWidth = p.size * 0.55;
+        ctx.strokeStyle = "rgba(110, 255, 154, " + (alpha * 0.45).toFixed(3) + ")";
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(px, py, p.size * Math.max(0.4, fade), 0, Math.PI * 2);
+      ctx.fillStyle = p.kind === 0
+        ? "rgba(232, 255, 238, " + alpha.toFixed(3) + ")"
+        : "rgba(110, 255, 154, " + alpha.toFixed(3) + ")";
+      ctx.fill();
+      next.push(p);
+    }
+    particles = next;
+
+    if (particles.length > 0 || elapsed <= LIFE_SECS * 0.9) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      activeChip = null;
+    }
+  }
+
+  var lastActive = hdr.querySelector('.canoe-tab[aria-selected="true"]');
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(function () {
+      var cur = hdr.querySelector('.canoe-tab[aria-selected="true"]');
+      if (cur && cur !== lastActive) {
+        lastActive = cur;
+        materialize(cur);
+      }
+    });
+    tabs.forEach(function (t) {
+      mo.observe(t, { attributes: true, attributeFilter: ["aria-selected"] });
+    });
+  } else {
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () { materialize(t); });
+    });
+  }
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(layoutShapes).observe(hdr);
+  }
+  window.addEventListener("resize", layoutShapes);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(layoutShapes);
+  }
+  layoutShapes();
+})();
+</script>

@@ -67,16 +67,9 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
 </div>
 
 <div class="tabs" data-tabs>
-  <div class="tabs__list" role="tablist" aria-label="Canoe features">
-    <button type="button" class="tabs__tab" role="tab" id="cn-tab-capture" aria-controls="cn-panel-capture" aria-selected="true">Capture</button>
-    <button type="button" class="tabs__tab" role="tab" id="cn-tab-process" aria-controls="cn-panel-process" aria-selected="false">Process</button>
-    <button type="button" class="tabs__tab" role="tab" id="cn-tab-master" aria-controls="cn-panel-master" aria-selected="false">Master</button>
-    <button type="button" class="tabs__tab" role="tab" id="cn-tab-label" aria-controls="cn-panel-label" aria-selected="false">Label</button>
-    <button type="button" class="tabs__tab" role="tab" id="cn-tab-ir" aria-controls="cn-panel-ir" aria-selected="false">IR blaster</button>
-  </div>
+  {% include canoe-header.html %}
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-capture" aria-labelledby="cn-tab-capture">
-    <p><img class="center-image" src="{{ '/assets/images/canoe/nav-capture.png' | relative_url }}" alt="Canoe top navigation bar with the CAPTURE tab highlighted"></p>
     <h3>Capture</h3>
     <p>Windows records in WASAPI shared mode. macOS records Core Audio inputs, a loopback of each output device, and <strong>Capture from app</strong> (license). Both write FLAC. The source list shows physical inputs, <strong>Loopback</strong> devices for each playback endpoint, and applications that can be recorded.</p>
     <p>macOS system and application capture need macOS 14.2 or later. The first capture asks for microphone access, and loopback or app capture also asks for system audio recording.</p>
@@ -95,7 +88,6 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-process" aria-labelledby="cn-tab-process" hidden>
-    <p><img class="center-image" src="{{ '/assets/images/canoe/nav-process.png' | relative_url }}" alt="Canoe top navigation bar with the PROCESS tab highlighted"></p>
     <h3>Process</h3>
     <ol>
       <li><strong>Drop in files.</strong> Supported formats include MP3, AAC/M4A, ALAC, WAV, FLAC, Vorbis, and MKV. Each file is decoded once in a streaming pass and shown as a card with a spectrogram, average spectrum, and where the encoder ran out of highs.</li>
@@ -207,7 +199,6 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-master" aria-labelledby="cn-tab-master" hidden>
-    <p><img class="center-image" src="{{ '/assets/images/canoe/nav-master.png' | relative_url }}" alt="Canoe top navigation bar with the MASTER tab highlighted"></p>
     <h3>Master</h3>
     <p>Lay out WAV or FLAC files in play order. A file splits only when it crosses the target length. Changing the list, target, or fade rebuilds the plan. Parts can play live from sources (with fades) before anything is written to disk.</p>
     <p><img class="center-image" src="{{ '/assets/images/canoe/program.png' | relative_url }}" alt="Canoe Master with Artist/Title/Date, file list, Track List, medium target logos, planned parts, REMOTE strip, and monitor jog"></p>
@@ -231,7 +222,6 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-label" aria-labelledby="cn-tab-label" hidden>
-    <p><img class="center-image" src="{{ '/assets/images/canoe/nav-label.png' | relative_url }}" alt="Canoe top navigation bar with the LABEL tab highlighted"></p>
     <h3>Label</h3>
     <p><strong>Label</strong> builds printable multi-page PDFs from Master’s artist, title, date, and track lists — or from a standalone track list file. Use the scroll wheel or pinch to zoom the preview (<strong>1×–6×</strong> anchored under the cursor), drag to pan, and double-click or use the top-right <strong>−</strong> / fit / <strong>+</strong> buttons to reset. <strong>SAVE PDF</strong> names the file from artist, title, and date; <strong>PRINT</strong> opens the print dialog. Label stays available while Process, Master, or Capture is busy, and you can return to the busy tab without stopping playback or capture.</p>
     <p><img class="center-image" src="{{ '/assets/images/canoe/label.png' | relative_url }}" alt="Canoe Label tab showing the medium selector, Sunset theme, motif options, Contrast Spine, Spread Tracks, Track List toggle, zoom controls, and a 5-panel Compact Cassette J-card with Side A and Side B shell labels"></p>
