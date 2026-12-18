@@ -59,8 +59,6 @@ You often end up with more than one file of the same show: a mix you downloaded 
 
 Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44.1 kHz export and most browsing features are free; a **$20** permanent license on PayPal unlocks the rest. Use the email you paid with and the key you receive. See [License](#license).
 
-![Canoe medium selector bar showing DAT (selected), MiniDisc, Compact Cassette, and Compact Disc logos, SP and LP lamps, and target-length chips 46, 60, 65, 90, and 120](/assets/images/canoe/media-bar.png){: .center-image }
-
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/canoe-latest/canoe.exe">Download for Windows</a>
   <a class="btn btn--ghost" href="#macos">macOS ARM</a>
