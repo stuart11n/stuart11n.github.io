@@ -453,5 +453,60 @@
     document.fonts.ready.then(layoutShapes);
   }
   layoutShapes();
+
+  if (!reducedMotion && tabs.length > 1) {
+    var CYCLE_MS = 5000;
+    var cycleTimer = 0;
+    var tabTouched = false;
+    var cycling = false;
+
+    function scheduleCycle() {
+      clearTimeout(cycleTimer);
+      if (tabTouched) return;
+      cycleTimer = setTimeout(stepCycle, CYCLE_MS);
+    }
+
+    function stopCycle() {
+      tabTouched = true;
+      clearTimeout(cycleTimer);
+    }
+
+    function stepCycle() {
+      if (tabTouched) return;
+      if (!document.hidden) {
+        var r = hdr.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) {
+          var idx = tabs.findIndex(function (t) {
+            return t.getAttribute("aria-selected") === "true";
+          });
+          var next = (idx >= 0 ? idx + 1 : 1) % tabs.length;
+          cycling = true;
+          tabs[next].click();
+          cycling = false;
+        }
+      }
+      scheduleCycle();
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener("pointerdown", stopCycle, { passive: true });
+      t.addEventListener("keydown", stopCycle, { passive: true });
+    });
+
+    function onPageActivity(e) {
+      if (cycling || tabTouched) return;
+      if (e && e.target && hdr.contains(e.target)) return;
+      scheduleCycle();
+    }
+
+    window.addEventListener("scroll", onPageActivity, { passive: true });
+    window.addEventListener("wheel", onPageActivity, { passive: true });
+    document.addEventListener("pointerdown", onPageActivity, { passive: true });
+    document.addEventListener("touchstart", onPageActivity, { passive: true });
+    document.addEventListener("click", onPageActivity, { passive: true });
+    document.addEventListener("keydown", onPageActivity, { passive: true });
+
+    scheduleCycle();
+  }
 })();
 </script>
