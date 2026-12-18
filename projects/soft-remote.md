@@ -42,6 +42,8 @@ Vintage audio decks almost never show up with their original remotes, and when t
 
 Swipe left or right between decks, or tap a pill in the top bar. Holding a button repeats the command just like a physical remote, and an IR LED indicator in the status bar flashes on each transmit.
 
+<video class="center-image" autoplay muted loop playsinline controls preload="auto" width="360" height="780" style="max-width: 340px;" aria-label="Soft Remote iPhone demo swiping between recreated Sony and Kenwood remotes" src="{{ '/assets/images/soft-remote/demo.mp4' | relative_url }}"></video>
+
 ### Defined remotes
 
 Each remote is modeled from the original faceplate layout and backed by an embedded JSON profile with protocol, carrier frequency, address, command, repeat count, and frame timing.
