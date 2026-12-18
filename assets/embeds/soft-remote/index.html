@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050506">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="DTC-A7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="DTC-A7">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <title>Soft Remote</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="icons.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <nav class="pager" aria-label="Switch remote">
+        <button type="button" class="pager-dot is-active" data-slide="0" aria-label="RM-D70 DAT">RM-D70</button>
+        <button type="button" class="pager-dot" data-slide="1" aria-label="RM-D33M MiniDisc">RM-D33M</button>
+        <button type="button" class="pager-dot" data-slide="2" aria-label="RM-J701 Cassette">RM-J701</button>
+        <button type="button" class="pager-dot" data-slide="3" aria-label="RM-D715 CD Changer">RM-D715</button>
+        <button type="button" class="pager-dot" data-slide="4" aria-label="Kenwood RC-P5030 CD Player">RC-P5030</button>
+      </nav>
+      <span id="status" class="status" aria-live="polite">
+        <span class="ir-led" hidden>
+          <span class="ir-led-ring"></span>
+          <span class="ir-led-ring ir-led-ring--late"></span>
+          <span class="ir-led-core"></span>
+        </span>
+        <span class="status-text"></span>
+      </span>
+    </div>
+
+    <div class="carousel" id="carousel">
+    <div class="slide" data-remote="rm-d70">
+    <div class="remote" id="remote-d70">
+      <div class="grid-5x12" aria-label="RM-D70 face">
+
+        <span class="group-silk g-start-id">START ID</span>
+        <span class="group-silk g-rms">RMS</span>
+        <span class="group-silk g-counter">COUNTER</span>
+        <span class="group-silk g-date">DATE</span>
+
+        <!-- Row 1 -->
+        <div class="slot a-r1c1"><span class="silk silk--2">OPEN<br>CLOSE</span><button type="button" class="key blank" data-key="eject">
+          <span class="glyph glyph-open" aria-hidden="true">
+            <svg viewBox="0 0 26 20" width="22" height="17" xmlns="http://www.w3.org/2000/svg">
+              <path class="open-fill" d="M13 1.5 21 11H5Z"/>
+              <rect class="open-fill" x="5" y="15" width="16" height="1.8" rx="0.3"/>
+            </svg>
+          </span>
+          <span class="sr-only">Open close</span>
+        </button></div>
+        <div class="slot a-r1c2"><span class="col-silk" aria-hidden="true"></span><span class="silk">AUTO</span><button type="button" class="key blank" data-key="start_id_auto"><span class="sr-only">Start ID auto</span></button></div>
+        <div class="slot a-r1c3"><span class="col-silk" aria-hidden="true"></span><span class="silk">WRITE</span><button type="button" class="key blank" data-key="start_id"><span class="sr-only">Start ID write</span></button></div>
+        <div class="slot a-r1c4"><span class="col-silk">SKIP ID</span><span class="silk">WRITE</span><button type="button" class="key blank" data-key="skip_id_write"><span class="sr-only">Skip ID write</span></button></div>
+        <div class="slot a-r1c5"><span class="col-silk">END ID</span><span class="silk">WRITE</span><button type="button" class="key blank" data-key="end_id"><span class="sr-only">End ID write</span></button></div>
+
+        <!-- Row 2 -->
+        <div class="slot a-r2c1"><span class="silk silk--2">DISPLAY<br>MODE</span><button type="button" class="key blank" data-key="display_mode"><span class="sr-only">Display mode</span></button></div>
+        <div class="slot a-r2c2"><span class="silk">RENUMBER</span><button type="button" class="key blank" data-key="start_id_renumber"><span class="sr-only">Renumber</span></button></div>
+        <div class="slot a-r2c3"><span class="silk silk--2">ERASE</span><button type="button" class="key blank" data-key="start_id_erase"><span class="sr-only">Erase start ID</span></button></div>
+        <div class="slot a-r2c4"><span class="silk silk--2">ERASE</span><button type="button" class="key blank" data-key="skip_id_erase"><span class="sr-only">Erase skip ID</span></button></div>
+        <div class="slot a-r2c5"><span class="silk silk--2">ERASE</span><button type="button" class="key blank" data-key="end_id_erase"><span class="sr-only">Erase end ID</span></button></div>
+
+        <!-- Row 3 -->
+        <div class="slot a-r3c1"><span class="silk-pad silk-pad--2col" aria-hidden="true"></span><button type="button" class="key" data-key="digit_1">1</button></div>
+        <div class="slot a-r3c2"><span class="silk-pad silk-pad--2col" aria-hidden="true"></span><button type="button" class="key" data-key="digit_2">2</button></div>
+        <div class="slot a-r3c3"><span class="silk-pad silk-pad--2col" aria-hidden="true"></span><button type="button" class="key" data-key="digit_3">3</button></div>
+        <div class="slot a-r3c4"><span class="col-silk" aria-hidden="true"></span><span class="silk">CHECK</span><button type="button" class="key blank" data-key="rms_check"><span class="sr-only">RMS check</span></button></div>
+        <div class="slot a-r3c5"><span class="col-silk" aria-hidden="true"></span><span class="silk">ENTER</span><button type="button" class="key blank" data-key="rms_enter"><span class="sr-only">RMS enter</span></button></div>
+
+        <!-- Row 4 -->
+        <div class="slot a-r4c1"><span class="silk-pad silk-pad--split" aria-hidden="true"></span><button type="button" class="key" data-key="digit_4">4</button></div>
+        <div class="slot a-r4c2"><span class="silk-pad silk-pad--split" aria-hidden="true"></span><button type="button" class="key" data-key="digit_5">5</button></div>
+        <div class="slot a-r4c3"><span class="silk-pad silk-pad--split" aria-hidden="true"></span><button type="button" class="key" data-key="digit_6">6</button></div>
+        <div class="slot a-r4c4"><span class="silk silk--2">REPEAT<br>1/ALL</span><button type="button" class="key blank" data-key="repeat"><span class="sr-only">Repeat</span></button></div>
+        <div class="slot a-r4c5"><span class="silk-pad silk-pad--split" aria-hidden="true"></span></div>
+
+        <!-- Row 5 -->
+        <div class="slot a-r5c1"><span class="silk-pad silk-pad--split" aria-hidden="true"></span><button type="button" class="key" data-key="digit_7">7</button></div>
+        <div class="slot a-r5c2"><span class="silk-pad silk-pad--split" aria-hidden="true"></span><button type="button" class="key" data-key="digit_8">8</button></div>
+        <div class="slot a-r5c3"><span class="silk-pad silk-pad--split" aria-hidden="true"></span><button type="button" class="key" data-key="digit_9">9</button></div>
+        <div class="slot a-r5c4"><span class="silk-pad silk-pad--split" aria-hidden="true"></span></div>
+        <div class="slot a-r5c5"><span class="silk silk--2">MARGIN<br>RESET</span><button type="button" class="key blank" data-key="margin_reset"><span class="sr-only">Margin reset</span></button></div>
+
+        <!-- Row 6 -->
+        <div class="slot a-r6c1"><span class="silk">CLEAR</span><button type="button" class="key blank" data-key="clear"><span class="sr-only">Clear</span></button></div>
+        <div class="slot a-r6c2"><span class="silk-pad silk-pad--split" aria-hidden="true"></span><button type="button" class="key" data-key="digit_0">0</button></div>
+        <div class="slot a-r6c3"><span class="silk silk--2">MUSIC<br>SCAN</span><button type="button" class="key blank" data-key="music_scan"><span class="sr-only">Music scan</span></button></div>
+        <div class="slot a-r6c4"><span class="silk-pad silk-pad--split" aria-hidden="true"></span></div>
+        <div class="slot a-r6c5"><span class="silk silk--2">SKIP<br>PLAY</span><button type="button" class="key blank" data-key="skip_play"><span class="sr-only">Skip play</span></button></div>
+
+        <!-- Row 7 -->
+        <div class="slot a-r7c1"><span class="col-silk" aria-hidden="true"></span><span class="silk">MODE</span><button type="button" class="key blank" data-key="counter_mode"><span class="sr-only">Counter mode</span></button></div>
+        <div class="slot a-r7c2"><span class="col-silk" aria-hidden="true"></span><span class="silk">RESET</span><button type="button" class="key blank" data-key="counter_reset"><span class="sr-only">Counter reset</span></button></div>
+        <div class="slot a-r7c3"><span class="silk-pad silk-pad--2col" aria-hidden="true"></span></div>
+        <div class="slot a-r7c4"><span class="col-silk" aria-hidden="true"></span><span class="silk">RECORDED</span><button type="button" class="key blank" data-key="date_recorded"><span class="sr-only">Date recorded</span></button></div>
+        <div class="slot a-r7c5"><span class="col-silk" aria-hidden="true"></span><span class="silk">PRESENT</span><button type="button" class="key blank" data-key="date_present"><span class="sr-only">Date present</span></button></div>
+
+        <div class="d70-tx-plate metal-plate" aria-hidden="true"></div>
+
+        <!-- Row 8 empty -->
+        <div class="slot slot--gap a-r8c1"></div>
+        <div class="slot slot--gap a-r8c2"></div>
+        <div class="slot slot--gap a-r8c3"></div>
+        <div class="slot slot--gap a-r8c4"></div>
+        <div class="slot slot--gap a-r8c5"></div>
+
+        <!-- Row 9 transport -->
+        <div class="slot d70-on-plate a-r9c1"><button type="button" class="key j-key-dark" data-key="record"><span class="glyph glyph-rec" aria-hidden="true"></span><span class="sr-only">Record</span></button></div>
+        <div class="slot d70-on-plate a-r9c2"><button type="button" class="key j-key-dark" data-key="record_mute"><span class="glyph glyph-mute glyph--light" aria-hidden="true"></span><span class="sr-only">Record mute</span></button></div>
+        <div class="slot d70-on-plate a-r9c3"></div>
+        <div class="slot d70-on-plate a-r9c4"><button type="button" class="key j-key-dark" data-key="ams_prev"><span class="glyph glyph-ams-prev glyph--light" aria-hidden="true"><b></b><i></i><i></i></span><span class="sr-only">AMS previous</span></button></div>
+        <div class="slot d70-on-plate a-r9c5"><button type="button" class="key j-key-dark" data-key="ams_next"><span class="glyph glyph-ams-next glyph--light" aria-hidden="true"><i></i><i></i><b></b></span><span class="sr-only">AMS next</span></button></div>
+
+        <!-- Row 10 transport -->
+        <div class="slot d70-on-plate a-r10c1"><button type="button" class="key j-key-dark" data-key="stop"><span class="glyph glyph-stop glyph--light" aria-hidden="true"></span><span class="sr-only">Stop</span></button></div>
+        <div class="slot d70-on-plate a-r10c2"><button type="button" class="key j-key-dark" data-key="play"><span class="glyph glyph-play glyph--light" aria-hidden="true"></span><span class="sr-only">Play</span></button></div>
+        <div class="slot d70-on-plate a-r10c3"><button type="button" class="key j-key-dark" data-key="pause"><span class="glyph glyph-pause glyph--light" aria-hidden="true"></span><span class="sr-only">Pause</span></button></div>
+        <div class="slot d70-on-plate a-r10c4"><button type="button" class="key j-key-dark" data-key="rewind"><span class="glyph glyph-rew glyph--light" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Rewind</span></button></div>
+        <div class="slot d70-on-plate a-r10c5"><button type="button" class="key j-key-dark" data-key="fast_forward"><span class="glyph glyph-ff glyph--light" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Fast forward</span></button></div>
+
+        <!-- Row 11 CD player -->
+        <span class="band-label a-r11c1">CD</span>
+        <span class="band-label a-r11c2">PLAYER</span>
+        <button type="button" class="key cd a-r11c3" data-key="cd_pause"><span class="glyph glyph-pause" aria-hidden="true"></span><span class="sr-only">CD pause</span></button>
+        <button type="button" class="key cd a-r11c4" data-key="cd_ams_prev"><span class="glyph glyph-ams-prev" aria-hidden="true"><b></b><i></i><i></i></span><span class="sr-only">CD previous</span></button>
+        <button type="button" class="key cd a-r11c5" data-key="cd_ams_next"><span class="glyph glyph-ams-next" aria-hidden="true"><i></i><i></i><b></b></span><span class="sr-only">CD next</span></button>
+
+        <!-- Row 12 CD synchro -->
+        <span class="band-label a-r12c1">CD</span>
+        <span class="band-label a-r12c2">SYNCHRO</span>
+        <div class="slot a-r12c3"><span class="silk">STOP</span><button type="button" class="key blank" data-key="cd_sync_stop"><span class="sr-only">Synchro stop</span></button></div>
+        <div class="slot a-r12c4"><span class="silk">START</span><button type="button" class="key blank" data-key="cd_sync_start"><span class="sr-only">Synchro start</span></button></div>
+        <div class="slot a-r12c5"><span class="silk">STANDBY</span><button type="button" class="key blank" data-key="cd_sync_standby"><span class="sr-only">Synchro standby</span></button></div>
+
+      </div>
+
+      <footer class="remote-footer j-footer">
+        <img class="dat-mark" src="dat-logo.svg" width="122" height="276" alt="DAT" decoding="async">
+        <span class="footer-txt j-footer-txt">DIGITAL AUDIO TAPE DECK · RM-D70</span>
+        <img class="sony-mark j-sony" src="sony-logo.svg" width="1280" height="225" alt="Sony" decoding="async">
+      </footer>
+    </div>
+    </div>
+
+    <div class="slide" data-remote="rm-d33m">
+    <div class="remote remote--md" id="remote-d33m">
+      <div class="grid-md" aria-label="RM-D33M face">
+
+        <span class="group-silk md-g-playmode">PLAY MODE</span>
+        <span class="group-silk md-g-date">DATE</span>
+        <span class="group-silk md-orange md-g-write">WRITE</span>
+        <span class="group-silk md-g-cdsync">CD-SYNC</span>
+        <span class="group-silk md-g-cdplayer">CD PLAYER</span>
+
+        <!-- Row 1 -->
+        <div class="slot md-r1c1"><span class="silk">EJECT</span><button type="button" class="key key--round" data-key="eject">
+          <span class="glyph glyph-open glyph-open--white" aria-hidden="true">
+            <svg viewBox="0 0 26 20" width="16" height="13" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#ececf0" d="M13 1.5 21 11H5Z"/>
+              <rect fill="#ececf0" x="5" y="15" width="16" height="2" rx="0.3"/>
+            </svg>
+          </span>
+          <span class="sr-only">Eject</span>
+        </button></div>
+        <div class="slot md-r1c2"></div>
+        <div class="slot md-r1c3"><span class="silk md-orange">MENU/NO</span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill blank" data-key="menu_no"><span class="sr-only">Menu / No</span></button></div></div>
+        <div class="slot md-r1c4"><span class="silk md-orange">YES</span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill blank" data-key="yes"><span class="sr-only">Yes</span></button></div></div>
+        <div class="slot md-r1c5"><span class="silk">I / ⏻</span><button type="button" class="key key--round key--green blank" data-key="power"><span class="sr-only">Power</span></button></div>
+
+        <!-- Row 2 -->
+        <div class="slot md-r2c1"><span class="silk">DISPLAY</span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill blank" data-key="display"><span class="sr-only">Display</span></button></div></div>
+        <div class="slot md-r2c2"><span class="silk">SCROLL</span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill blank" data-key="scroll"><span class="sr-only">Scroll</span></button></div></div>
+        <div class="slot md-r2c3"><span class="silk">TIME</span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill blank" data-key="time"><span class="sr-only">Time</span></button></div></div>
+        <div class="slot md-r2c4"></div>
+        <div class="slot md-r2c5"><span class="silk">FILTER</span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill blank" data-key="filter"><span class="sr-only">Filter</span></button></div></div>
+
+        <!-- Row 3 -->
+        <div class="slot md-r3c1"><span class="col-silk" aria-hidden="true"></span><span class="silk">CONTINUE</span><div class="md-cap"><span class="md-sub">A</span><button type="button" class="key key--pill blank" data-key="continue"><span class="sr-only">Continue</span></button></div></div>
+        <div class="slot md-r3c2"><span class="col-silk" aria-hidden="true"></span><span class="silk">SHUFFLE</span><div class="md-cap"><span class="md-sub">B</span><button type="button" class="key key--pill blank" data-key="shuffle"><span class="sr-only">Shuffle</span></button></div></div>
+        <div class="slot md-r3c3"><span class="col-silk" aria-hidden="true"></span><span class="silk">PROGRAM</span><div class="md-cap"><span class="md-sub">C</span><button type="button" class="key key--pill blank" data-key="program"><span class="sr-only">Program</span></button></div></div>
+        <div class="slot md-r3c4"><span class="col-silk" aria-hidden="true"></span><span class="silk">RECORDED</span><div class="md-cap"><span class="md-sub">D</span><button type="button" class="key key--pill blank" data-key="date_recorded"><span class="sr-only">Date recorded</span></button></div></div>
+        <div class="slot md-r3c5"><span class="col-silk" aria-hidden="true"></span><span class="silk">PRESENT</span><div class="md-cap"><span class="md-sub">E</span><button type="button" class="key key--pill blank" data-key="date_present"><span class="sr-only">Date present</span></button></div></div>
+
+        <!-- Rows 4–8: 1–25 -->
+        <div class="slot md-r4c1"><div class="md-cap"><span class="md-sub">F</span><button type="button" class="key key--round" data-key="digit_1">1</button></div></div>
+        <div class="slot md-r4c2"><div class="md-cap"><span class="md-sub">G</span><button type="button" class="key key--round" data-key="digit_2">2</button></div></div>
+        <div class="slot md-r4c3"><div class="md-cap"><span class="md-sub">H</span><button type="button" class="key key--round" data-key="digit_3">3</button></div></div>
+        <div class="slot md-r4c4"><div class="md-cap"><span class="md-sub">I</span><button type="button" class="key key--round" data-key="digit_4">4</button></div></div>
+        <div class="slot md-r4c5"><div class="md-cap"><span class="md-sub">J</span><button type="button" class="key key--round" data-key="digit_5">5</button></div></div>
+
+        <div class="slot md-r5c1"><div class="md-cap"><span class="md-sub">K</span><button type="button" class="key key--round" data-key="digit_6">6</button></div></div>
+        <div class="slot md-r5c2"><div class="md-cap"><span class="md-sub">L</span><button type="button" class="key key--round" data-key="digit_7">7</button></div></div>
+        <div class="slot md-r5c3"><div class="md-cap"><span class="md-sub">M</span><button type="button" class="key key--round" data-key="digit_8">8</button></div></div>
+        <div class="slot md-r5c4"><div class="md-cap"><span class="md-sub">N</span><button type="button" class="key key--round" data-key="digit_9">9</button></div></div>
+        <div class="slot md-r5c5"><div class="md-cap"><span class="md-sub">O</span><button type="button" class="key key--round" data-key="digit_10">10</button></div></div>
+
+        <div class="slot md-r6c1"><div class="md-cap"><span class="md-sub">P</span><button type="button" class="key key--round" data-key="digit_11">11</button></div></div>
+        <div class="slot md-r6c2"><div class="md-cap"><span class="md-sub">Q</span><button type="button" class="key key--round" data-key="digit_12">12</button></div></div>
+        <div class="slot md-r6c3"><div class="md-cap"><span class="md-sub">R</span><button type="button" class="key key--round" data-key="digit_13">13</button></div></div>
+        <div class="slot md-r6c4"><div class="md-cap"><span class="md-sub">S</span><button type="button" class="key key--round" data-key="digit_14">14</button></div></div>
+        <div class="slot md-r6c5"><div class="md-cap"><span class="md-sub">T</span><button type="button" class="key key--round" data-key="digit_15">15</button></div></div>
+
+        <div class="slot md-r7c1"><div class="md-cap"><span class="md-sub">U</span><button type="button" class="key key--round" data-key="digit_16">16</button></div></div>
+        <div class="slot md-r7c2"><div class="md-cap"><span class="md-sub">V</span><button type="button" class="key key--round" data-key="digit_17">17</button></div></div>
+        <div class="slot md-r7c3"><div class="md-cap"><span class="md-sub">W</span><button type="button" class="key key--round" data-key="digit_18">18</button></div></div>
+        <div class="slot md-r7c4"><div class="md-cap"><span class="md-sub">X</span><button type="button" class="key key--round" data-key="digit_19">19</button></div></div>
+        <div class="slot md-r7c5"><div class="md-cap"><span class="md-sub">Y</span><button type="button" class="key key--round" data-key="digit_20">20</button></div></div>
+
+        <div class="slot md-r8c1"><div class="md-cap"><span class="md-sub">Z</span><button type="button" class="key key--round" data-key="digit_21">21</button></div></div>
+        <div class="slot md-r8c2"><div class="md-cap"><span class="md-sub">-</span><button type="button" class="key key--round" data-key="digit_22">22</button></div></div>
+        <div class="slot md-r8c3"><div class="md-cap"><span class="md-sub">␣</span><button type="button" class="key key--round" data-key="digit_23">23</button></div></div>
+        <div class="slot md-r8c4"><div class="md-cap"><span class="md-sub">.</span><button type="button" class="key key--round" data-key="digit_24">24</button></div></div>
+        <div class="slot md-r8c5"><div class="md-cap"><span class="md-sub">,</span><button type="button" class="key key--round" data-key="digit_25">25</button></div></div>
+
+        <!-- Row 9 -->
+        <div class="slot md-r9c1"><span class="silk-pad silk-pad--1line" aria-hidden="true"></span><div class="md-cap"><span class="md-sub">/</span><button type="button" class="key key--pill key--cap" data-key="over_25">&gt;25</button></div></div>
+        <div class="slot md-r9c2"><span class="silk">REPEAT</span><div class="md-cap"><span class="md-sub">?</span><button type="button" class="key key--pill blank" data-key="repeat"><span class="sr-only">Repeat</span></button></div></div>
+        <div class="slot md-r9c3"><span class="silk">A↔B</span><div class="md-cap"><span class="md-sub">!</span><button type="button" class="key key--pill blank" data-key="ab_repeat"><span class="sr-only">A-B repeat</span></button></div></div>
+        <div class="slot md-r9c4"><span class="silk">A.SPACE</span><div class="md-cap"><span class="md-sub">(</span><button type="button" class="key key--pill blank" data-key="auto_space"><span class="sr-only">Auto space</span></button></div></div>
+        <div class="slot md-r9c5"><span class="silk">M.SCAN</span><div class="md-cap"><span class="md-sub">)</span><button type="button" class="key key--pill blank" data-key="music_scan"><span class="sr-only">Music scan</span></button></div></div>
+
+        <!-- Row 10 -->
+        <div class="slot md-r10c1"><span class="col-silk" aria-hidden="true"></span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill key--cap" data-key="name">NAME</button></div></div>
+        <div class="slot md-r10c2"><span class="col-silk" aria-hidden="true"></span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill key--cap" data-key="char">CHAR</button></div></div>
+        <div class="slot md-r10c3"><span class="col-silk" aria-hidden="true"></span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill key--cap" data-key="num">NUM</button></div></div>
+        <div class="slot md-r10c4"><span class="silk">CLEAR</span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill blank" data-key="clear"><span class="sr-only">Clear</span></button></div></div>
+        <div class="slot md-r10c5"><span class="silk">P.HOLD</span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill blank" data-key="peak_hold"><span class="sr-only">Peak hold</span></button></div></div>
+
+        <!-- Row 11: Transport (Play wide, Pause, Stop) -->
+        <button type="button" class="key key--md-tx md-r11c12" data-key="play"><span class="glyph glyph-play glyph--light" aria-hidden="true"></span><span class="sr-only">Play</span></button>
+        <button type="button" class="key key--md-tx md-r11c3" data-key="pause"><span class="glyph glyph-pause glyph--light" aria-hidden="true"></span><span class="sr-only">Pause</span></button>
+        <button type="button" class="key key--md-tx md-r11c4" data-key="stop"><span class="glyph glyph-stop glyph--light" aria-hidden="true"></span><span class="sr-only">Stop</span></button>
+        <div class="slot md-r11c5"></div>
+
+        <!-- Row 12: AMS + Record -->
+        <button type="button" class="key key--md-tx md-r12c1" data-key="ams_prev"><span class="glyph glyph-ams-prev glyph--light" aria-hidden="true"><b></b><i></i><i></i></span><span class="sr-only">AMS previous</span></button>
+        <button type="button" class="key key--md-tx md-r12c2" data-key="ams_next"><span class="glyph glyph-ams-next glyph--light" aria-hidden="true"><i></i><i></i><b></b></span><span class="sr-only">AMS next</span></button>
+        <button type="button" class="key key--md-tx md-r12c3" data-key="record"><span class="glyph glyph-rec" aria-hidden="true"></span><span class="sr-only">Record</span></button>
+        <div class="slot md-r12c4"></div>
+        <div class="slot md-r12c5"></div>
+
+        <!-- Row 13: Rew, FF, T.REC, MUSIC SYNC -->
+        <button type="button" class="key key--md-tx md-r13c1" data-key="rewind"><span class="glyph glyph-rew glyph--light" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Rewind</span></button>
+        <button type="button" class="key key--md-tx md-r13c2" data-key="fast_forward"><span class="glyph glyph-ff glyph--light" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Fast forward</span></button>
+        <div class="slot md-r13c3"><span class="silk">T.REC</span><button type="button" class="key key--md-tx blank" data-key="t_rec"><span class="sr-only">Time machine record</span></button></div>
+        <div class="slot md-r13c4"><span class="silk silk--2">MUSIC<br>SYNC</span><button type="button" class="key key--md-tx blank" data-key="music_sync"><span class="sr-only">Music sync</span></button></div>
+        <div class="slot md-r13c5"></div>
+
+        <!-- Row 14: CD-SYNC + Level + -->
+        <div class="slot md-r14c1"><span class="col-silk" aria-hidden="true"></span><span class="silk">STOP</span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill blank" data-key="cd_sync_stop"><span class="sr-only">CD sync stop</span></button></div></div>
+        <div class="slot md-r14c2"><span class="col-silk" aria-hidden="true"></span><span class="silk">START</span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill blank" data-key="cd_sync_start"><span class="sr-only">CD sync start</span></button></div></div>
+        <div class="slot md-r14c3"><span class="col-silk" aria-hidden="true"></span><span class="silk">STANDBY</span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill blank" data-key="cd_sync_standby"><span class="sr-only">CD sync standby</span></button></div></div>
+        <div class="slot md-r14c4"></div>
+        <div class="slot md-r14c5"><span class="col-silk" aria-hidden="true"></span><button type="button" class="key key--md-tx key--lvl" data-key="level_up">+</button></div>
+
+        <!-- Row 15: CD PLAYER + FADER + Level - -->
+        <div class="slot md-r15c1"><span class="col-silk" aria-hidden="true"></span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill" data-key="cd_pause"><span class="glyph glyph-pause glyph--light" aria-hidden="true"></span><span class="sr-only">CD pause</span></button></div></div>
+        <div class="slot md-r15c2"><span class="col-silk" aria-hidden="true"></span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill" data-key="cd_ams_prev"><span class="glyph glyph-ams-prev glyph--light" aria-hidden="true"><b></b><i></i><i></i></span><span class="sr-only">CD previous</span></button></div></div>
+        <div class="slot md-r15c3"><span class="col-silk" aria-hidden="true"></span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill" data-key="cd_ams_next"><span class="glyph glyph-ams-next glyph--light" aria-hidden="true"><i></i><i></i><b></b></span><span class="sr-only">CD next</span></button></div></div>
+        <div class="slot md-r15c4"><span class="silk">FADER</span><div class="md-cap"><span class="md-sub" aria-hidden="true"></span><button type="button" class="key key--pill blank" data-key="fader"><span class="sr-only">Fader</span></button></div></div>
+        <div class="slot md-r15c5"><span class="silk silk--2">LEVEL<br>OUT</span><button type="button" class="key key--md-tx key--lvl" data-key="level_down">−</button></div>
+
+      </div>
+
+      <footer class="remote-footer j-footer">
+        <img class="md-mark" src="md-logo.svg" width="520" height="504" alt="MiniDisc" decoding="async">
+        <span class="footer-txt j-footer-txt">MINIDISC DECK · RM-D33M</span>
+        <img class="sony-mark j-sony" src="sony-logo.svg" width="1280" height="225" alt="Sony" decoding="async">
+      </footer>
+    </div>
+    </div>
+
+    <div class="slide" data-remote="rm-j701">
+    <div class="remote remote--j701" id="remote-j701">
+      <div class="grid-j701" aria-label="RM-J701 face">
+
+        <!-- Row 1 -->
+        <div class="slot j-r1c1"><span class="silk"><svg class="j-eject-ico" viewBox="0 0 26 20" width="14" height="11" xmlns="http://www.w3.org/2000/svg"><path fill="#ececf0" d="M13 1.5 21 11H5Z"/><rect fill="#ececf0" x="5" y="15" width="16" height="2.2" rx="0.3"/></svg></span><button type="button" class="key blank" data-key="eject"><span class="sr-only">Eject</span></button></div>
+        <div class="slot j-r1c2"></div>
+        <div class="slot j-r1c3"><span class="silk">DISPLAY</span><button type="button" class="key blank" data-key="display"><span class="sr-only">Display</span></button></div>
+
+        <!-- Row 2 -->
+        <div class="slot j-r2c1"><span class="silk">RESET</span><button type="button" class="key blank" data-key="counter_reset"><span class="sr-only">Counter reset</span></button></div>
+        <div class="slot j-r2c2"><span class="silk">MEMORY</span><button type="button" class="key blank" data-key="counter_memory"><span class="sr-only">Counter memory</span></button></div>
+        <div class="slot j-r2c3 j-counter-lbl"><span class="silk">COUNTER</span></div>
+
+        <!-- Row 3 -->
+        <div class="slot j-r3c1"><span class="silk">MONITOR</span><button type="button" class="key blank" data-key="monitor"><span class="sr-only">Monitor</span></button></div>
+        <div class="slot j-r3c2"></div>
+        <div class="slot j-r3c3"></div>
+
+        <!-- Rows 4–6: Silver transport plate -->
+        <div class="j701-r4-plate metal-plate" aria-hidden="true"></div>
+        <div class="slot j-on-plate j-r4c1"><span class="j-ico"><span class="glyph glyph-ams-prev" aria-hidden="true"><b></b><i></i><i></i></span></span><button type="button" class="key j-key-dark blank" data-key="ams_prev"><span class="sr-only">AMS previous</span></button></div>
+        <div class="slot j-on-plate j-r4c2"><span class="j-ico"><span class="glyph glyph-ams-next" aria-hidden="true"><i></i><i></i><b></b></span></span><button type="button" class="key j-key-dark blank" data-key="ams_next"><span class="sr-only">AMS next</span></button></div>
+        <div class="slot j-on-plate j-r4c3"><span class="j-ico"><span class="glyph glyph-rec" aria-hidden="true"></span></span><button type="button" class="key j-key-dark blank" data-key="record"><span class="sr-only">Record</span></button></div>
+
+        <div class="slot j-on-plate j-r5c1"><span class="j-ico"><span class="glyph glyph-rew" aria-hidden="true"><i></i><i></i></span></span><button type="button" class="key j-key-dark blank" data-key="rewind"><span class="sr-only">Rewind</span></button></div>
+        <div class="slot j-on-plate j-r5c2"><span class="j-ico"><span class="glyph glyph-ff" aria-hidden="true"><i></i><i></i></span></span><button type="button" class="key j-key-dark blank" data-key="fast_forward"><span class="sr-only">Fast forward</span></button></div>
+        <div class="slot j-on-plate j-r5c3"><span class="j-ico"><span class="glyph glyph-mute" aria-hidden="true"></span></span><button type="button" class="key j-key-dark blank" data-key="record_mute"><span class="sr-only">Record mute</span></button></div>
+
+        <div class="slot j-on-plate j-r6c1"><span class="j-ico"><span class="glyph glyph-stop" aria-hidden="true"></span></span><button type="button" class="key j-key-dark blank" data-key="stop"><span class="sr-only">Stop</span></button></div>
+        <div class="slot j-on-plate j-r6c2"><span class="j-ico"><span class="glyph glyph-play" aria-hidden="true"></span></span><button type="button" class="key j-key-dark blank" data-key="play"><span class="sr-only">Play</span></button></div>
+        <div class="slot j-on-plate j-r6c3"><span class="j-ico"><span class="glyph glyph-pause" aria-hidden="true"></span></span><button type="button" class="key j-key-dark blank" data-key="pause"><span class="sr-only">Pause</span></button></div>
+
+        <!-- Row 7: CD player -->
+        <div class="slot j-r7c1"><span class="j-ico"><span class="glyph glyph-pause glyph--light" aria-hidden="true"></span></span><button type="button" class="key blank" data-key="cd_pause"><span class="sr-only">CD pause</span></button></div>
+        <div class="slot j-r7c2"><span class="j-ico"><span class="glyph glyph-ams-prev glyph--light" aria-hidden="true"><b></b><i></i><i></i></span></span><button type="button" class="key blank" data-key="cd_ams_prev"><span class="sr-only">CD previous</span></button></div>
+        <div class="slot j-r7c3"><span class="j-ico"><span class="glyph glyph-ams-next glyph--light" aria-hidden="true"><i></i><i></i><b></b></span></span><button type="button" class="key blank" data-key="cd_ams_next"><span class="sr-only">CD next</span></button></div>
+
+        <span class="j-cd-green">CD</span>
+
+        <!-- Row 8: CD SYNCHRO -->
+        <span class="group-silk j-g-cdsync">CD SYNCHRO</span>
+        <div class="slot j-r8c1"><span class="col-silk" aria-hidden="true"></span><span class="silk">STOP</span><button type="button" class="key blank" data-key="cd_sync_stop"><span class="sr-only">CD synchro stop</span></button></div>
+        <div class="slot j-r8c2"><span class="col-silk" aria-hidden="true"></span><span class="silk">START</span><button type="button" class="key blank" data-key="cd_sync_start"><span class="sr-only">CD synchro start</span></button></div>
+        <div class="slot j-r8c3"><span class="col-silk" aria-hidden="true"></span><span class="silk">STANDBY</span><button type="button" class="key blank" data-key="cd_sync_standby"><span class="sr-only">CD synchro standby</span></button></div>
+
+      </div>
+
+      <footer class="remote-footer j-footer">
+        <span class="footer-txt j-footer-txt">CASSETTE DECK · RM-J701</span>
+        <img class="sony-mark j-sony" src="sony-logo.svg" width="1280" height="225" alt="Sony" decoding="async">
+      </footer>
+    </div>
+    </div>
+
+    <div class="slide" data-remote="rm-d715">
+    <div class="remote remote--d715" id="remote-d715">
+      <div class="grid-5x12 grid-d715" aria-label="RM-D715 face">
+
+        <span class="group-silk d715-g-playmode">PLAY MODE</span>
+
+        <!-- Row 1 -->
+        <div class="slot a-r1c1"></div>
+        <div class="slot a-r1c2"></div>
+        <div class="slot a-r1c3"></div>
+        <div class="slot a-r1c4"></div>
+        <div class="slot a-r1c5"><span class="silk silk--2">MUSIC<br>SCAN</span><button type="button" class="key blank" data-key="music_scan"><span class="sr-only">Music scan</span></button></div>
+
+        <!-- Row 2 -->
+        <div class="slot a-r2c1"><span class="col-silk" aria-hidden="true"></span><span class="silk">CONTINUE</span><button type="button" class="key blank" data-key="continue"><span class="sr-only">Continue</span></button></div>
+        <div class="slot a-r2c2"><span class="col-silk" aria-hidden="true"></span><span class="silk">SHUFFLE</span><button type="button" class="key blank" data-key="shuffle"><span class="sr-only">Shuffle</span></button></div>
+        <div class="slot a-r2c3"><span class="col-silk" aria-hidden="true"></span><span class="silk">PROGRAM</span><button type="button" class="key blank" data-key="program"><span class="sr-only">Program</span></button></div>
+        <div class="slot a-r2c4"><span class="col-silk" aria-hidden="true"></span><span class="silk">BANK</span><button type="button" class="key blank" data-key="bank"><span class="sr-only">Bank</span></button></div>
+        <div class="slot a-r2c5"><span class="col-silk" aria-hidden="true"></span><span class="silk">DISC SKIP</span><button type="button" class="key blank" data-key="disc_skip"><span class="sr-only">Disc skip</span></button></div>
+
+        <!-- Row 3: DISC 1–5 -->
+        <div class="slot a-r3c1"><span class="silk">DISC 1</span><button type="button" class="key blank" data-key="disc_1"><span class="sr-only">Disc 1</span></button><span class="d715-sub">A</span></div>
+        <div class="slot a-r3c2"><span class="silk">DISC 2</span><button type="button" class="key blank" data-key="disc_2"><span class="sr-only">Disc 2</span></button><span class="d715-sub">B</span></div>
+        <div class="slot a-r3c3"><span class="silk">DISC 3</span><button type="button" class="key blank" data-key="disc_3"><span class="sr-only">Disc 3</span></button><span class="d715-sub">C</span></div>
+        <div class="slot a-r3c4"><span class="silk">DISC 4</span><button type="button" class="key blank" data-key="disc_4"><span class="sr-only">Disc 4</span></button><span class="d715-sub">D</span></div>
+        <div class="slot a-r3c5"><span class="silk">DISC 5</span><button type="button" class="key blank" data-key="disc_5"><span class="sr-only">Disc 5</span></button><span class="d715-sub">E</span></div>
+
+        <!-- Rows 4–7: TRACK 1–20 -->
+        <div class="slot a-r4c1"><button type="button" class="key" data-key="track_1">1</button><span class="d715-sub">F</span></div>
+        <div class="slot a-r4c2"><button type="button" class="key" data-key="track_2">2</button><span class="d715-sub">G</span></div>
+        <div class="slot a-r4c3"><button type="button" class="key" data-key="track_3">3</button><span class="d715-sub">H</span></div>
+        <div class="slot a-r4c4"><button type="button" class="key" data-key="track_4">4</button><span class="d715-sub">I</span></div>
+        <div class="slot a-r4c5"><button type="button" class="key" data-key="track_5">5</button><span class="d715-sub">J</span></div>
+
+        <div class="slot a-r5c1"><button type="button" class="key" data-key="track_6">6</button><span class="d715-sub">K</span></div>
+        <div class="slot a-r5c2"><button type="button" class="key" data-key="track_7">7</button><span class="d715-sub">L</span></div>
+        <div class="slot a-r5c3"><button type="button" class="key" data-key="track_8">8</button><span class="d715-sub">M</span></div>
+        <div class="slot a-r5c4"><button type="button" class="key" data-key="track_9">9</button><span class="d715-sub">N</span></div>
+        <div class="slot a-r5c5"><button type="button" class="key" data-key="track_10">10</button><span class="d715-sub">O</span></div>
+
+        <div class="slot a-r6c1"><button type="button" class="key" data-key="track_11">11</button><span class="d715-sub">P</span></div>
+        <div class="slot a-r6c2"><button type="button" class="key" data-key="track_12">12</button><span class="d715-sub">Q</span></div>
+        <div class="slot a-r6c3"><button type="button" class="key" data-key="track_13">13</button><span class="d715-sub">R</span></div>
+        <div class="slot a-r6c4"><button type="button" class="key" data-key="track_14">14</button><span class="d715-sub">S</span></div>
+        <div class="slot a-r6c5"><button type="button" class="key" data-key="track_15">15</button><span class="d715-sub">T</span></div>
+
+        <div class="slot a-r7c1"><button type="button" class="key" data-key="track_16">16</button><span class="d715-sub">U</span></div>
+        <div class="slot a-r7c2"><button type="button" class="key" data-key="track_17">17</button><span class="d715-sub">V</span></div>
+        <div class="slot a-r7c3"><button type="button" class="key" data-key="track_18">18</button><span class="d715-sub">W</span></div>
+        <div class="slot a-r7c4"><button type="button" class="key" data-key="track_19">19</button><span class="d715-sub">X</span></div>
+        <div class="slot a-r7c5"><button type="button" class="key" data-key="track_20">20</button><span class="d715-sub">Y</span></div>
+
+        <!-- Row 8 -->
+        <div class="slot a-r8c1"><span class="silk-pad silk-pad--1line" aria-hidden="true"></span><button type="button" class="key" data-key="over_20">&gt;20</button><span class="d715-sub">Z</span></div>
+        <div class="slot a-r8c2"><span class="silk">CHECK</span><button type="button" class="key blank" data-key="check"><span class="sr-only">Check</span></button><span class="d715-sub">-</span></div>
+        <div class="slot a-r8c3"><span class="silk">CLEAR</span><button type="button" class="key blank" data-key="clear"><span class="sr-only">Clear</span></button><span class="d715-sub">CLEAR</span></div>
+        <div class="slot a-r8c4"><span class="silk">FILE</span><button type="button" class="key blank" data-key="file"><span class="sr-only">File</span></button><span class="d715-sub">&nbsp;</span></div>
+        <div class="slot a-r8c5"><span class="silk d715-gold">MEMO INPUT</span><button type="button" class="key blank" data-key="memo_input"><span class="sr-only">Memo input</span></button><span class="d715-sub">&nbsp;</span></div>
+
+        <!-- Row 9 -->
+        <div class="slot a-r9c1 d715-nop"><span class="silk">TIME</span><button type="button" class="key blank" data-key="time"><span class="sr-only">Time</span></button></div>
+        <div class="slot a-r9c2 d715-nop"><span class="silk">REPEAT</span><button type="button" class="key blank" data-key="repeat"><span class="sr-only">Repeat</span></button></div>
+        <div class="slot a-r9c3 d715-nop"></div>
+        <div class="slot a-r9c4 d715-nop"><span class="silk d715-red">ERASE</span><button type="button" class="key blank" data-key="erase"><span class="sr-only">Erase</span></button></div>
+        <div class="slot a-r9c5 d715-nop"><span class="silk silk--2">LEVEL<br>FILE</span><button type="button" class="key blank" data-key="level_file"><span class="sr-only">Level file</span></button></div>
+
+        <div class="d715-tx-plate metal-plate" aria-hidden="true"></div>
+        <div class="d715-dsp-plate" aria-hidden="true"></div>
+        <div class="d715-lvl-plate metal-plate" aria-hidden="true"></div>
+        <span class="silk d715-dark-silk d715-ams-silk" aria-hidden="true">AMS</span>
+
+        <!-- Row 10: Transport top + DSP hdr + FADER -->
+        <div class="slot a-r10c1 d715-on-plate"><button type="button" class="key j-key-dark" data-key="play"><span class="glyph glyph-play glyph--light" aria-hidden="true"></span><span class="sr-only">Play</span></button></div>
+        <div class="slot a-r10c2 d715-on-plate"><button type="button" class="key j-key-dark" data-key="pause"><span class="glyph glyph-pause glyph--light" aria-hidden="true"></span><span class="sr-only">Pause</span></button></div>
+        <div class="slot a-r10c3 d715-on-plate"><button type="button" class="key j-key-dark" data-key="stop"><span class="glyph glyph-stop glyph--light" aria-hidden="true"></span><span class="sr-only">Stop</span></button></div>
+        <div class="slot a-r10c4 d715-on-plate"><span class="d715-dsp-hdr">DSP</span></div>
+        <div class="slot a-r10c5 d715-on-plate"><span class="silk d715-dark-silk">FADER</span><button type="button" class="key j-key-dark blank" data-key="fader"><span class="sr-only">Fader</span></button></div>
+
+        <!-- Row 11: AMS + DSP SELECT + LEVEL + -->
+        <div class="slot a-r11c1 d715-on-plate"><span class="silk-pad silk-pad--1line" aria-hidden="true"></span><button type="button" class="key j-key-dark" data-key="ams_prev"><span class="glyph glyph-ams-prev glyph--light" aria-hidden="true"><b></b><i></i><i></i></span><span class="sr-only">AMS previous</span></button></div>
+        <div class="slot a-r11c2 d715-on-plate"><span class="silk-pad silk-pad--1line" aria-hidden="true"></span><button type="button" class="key j-key-dark" data-key="ams_next"><span class="glyph glyph-ams-next glyph--light" aria-hidden="true"><i></i><i></i><b></b></span><span class="sr-only">AMS next</span></button></div>
+        <div class="slot a-r11c3 d715-on-plate"></div>
+        <div class="slot a-r11c4 d715-on-plate"><span class="silk">SELECT</span><button type="button" class="key j-key-dark blank" data-key="dsp_select"><span class="sr-only">DSP select</span></button></div>
+        <div class="slot a-r11c5 d715-on-plate"><button type="button" class="key j-key-dark key--lvl" data-key="level_up">+</button><span class="silk d715-dark-silk">LINE OUT</span></div>
+
+        <!-- Row 12: REW/FF + DSP FLAT + LEVEL - -->
+        <div class="slot a-r12c1 d715-on-plate"><button type="button" class="key j-key-dark" data-key="rewind"><span class="glyph glyph-rew glyph--light" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Rewind</span></button></div>
+        <div class="slot a-r12c2 d715-on-plate"><button type="button" class="key j-key-dark" data-key="fast_forward"><span class="glyph glyph-ff glyph--light" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Fast forward</span></button></div>
+        <div class="slot a-r12c3 d715-on-plate"></div>
+        <div class="slot a-r12c4 d715-on-plate"><span class="silk">FLAT</span><button type="button" class="key j-key-dark blank" data-key="dsp_flat"><span class="sr-only">DSP flat</span></button></div>
+        <div class="slot a-r12c5 d715-on-plate"><span class="silk d715-dark-silk">LEVEL</span><button type="button" class="key j-key-dark key--lvl" data-key="level_down">−</button></div>
+
+      </div>
+
+      <footer class="remote-footer j-footer">
+        <span class="footer-txt j-footer-txt">CD PLAYER · RM-D715</span>
+        <img class="sony-mark j-sony" src="sony-logo.svg" width="1280" height="225" alt="Sony" decoding="async">
+      </footer>
+    </div>
+    </div>
+
+    <div class="slide" data-remote="rc-p5030">
+    <div class="remote remote--p5030" id="remote-p5030">
+      <div class="grid-p5030" aria-label="RC-P5030 face">
+
+        <span class="group-silk p-g-playmode">PLAY MODE</span>
+
+        <!-- Row 1: TRACK PGM TIME RANDOM OPEN/CLOSE -->
+        <div class="slot p-r1c1"><span class="col-silk" aria-hidden="true"></span><span class="silk">TRACK</span><button type="button" class="key blank" data-key="track"><span class="sr-only">Track mode</span></button></div>
+        <div class="slot p-r1c2"><span class="col-silk" aria-hidden="true"></span><span class="silk">PGM</span><button type="button" class="key blank" data-key="pgm"><span class="sr-only">Program</span></button></div>
+        <div class="slot p-r1c3"><span class="col-silk" aria-hidden="true"></span><span class="silk">TIME</span><button type="button" class="key blank" data-key="time"><span class="sr-only">Time mode</span></button></div>
+        <div class="slot p-r1c4"><span class="col-silk" aria-hidden="true"></span><span class="silk">RANDOM</span><button type="button" class="key blank" data-key="random"><span class="sr-only">Random</span></button></div>
+        <div class="slot p-r1c5"><span class="silk silk--2">OPEN<br>CLOSE</span><button type="button" class="key blank" data-key="open_close"><span class="sr-only">Open close</span></button></div>
+
+        <!-- Rows 2–5: 1–20/0 -->
+        <div class="slot p-r2c1"><span class="silk">1</span><button type="button" class="key blank" data-key="num_1"><span class="sr-only">1</span></button></div>
+        <div class="slot p-r2c2"><span class="silk">2</span><button type="button" class="key blank" data-key="num_2"><span class="sr-only">2</span></button></div>
+        <div class="slot p-r2c3"><span class="silk">3</span><button type="button" class="key blank" data-key="num_3"><span class="sr-only">3</span></button></div>
+        <div class="slot p-r2c4"><span class="silk">4</span><button type="button" class="key blank" data-key="num_4"><span class="sr-only">4</span></button></div>
+        <div class="slot p-r2c5"><span class="silk">5</span><button type="button" class="key blank" data-key="num_5"><span class="sr-only">5</span></button></div>
+
+        <div class="slot p-r3c1"><span class="silk">6</span><button type="button" class="key blank" data-key="num_6"><span class="sr-only">6</span></button></div>
+        <div class="slot p-r3c2"><span class="silk">7</span><button type="button" class="key blank" data-key="num_7"><span class="sr-only">7</span></button></div>
+        <div class="slot p-r3c3"><span class="silk">8</span><button type="button" class="key blank" data-key="num_8"><span class="sr-only">8</span></button></div>
+        <div class="slot p-r3c4"><span class="silk">9</span><button type="button" class="key blank" data-key="num_9"><span class="sr-only">9</span></button></div>
+        <div class="slot p-r3c5"><span class="silk">10</span><button type="button" class="key blank" data-key="num_10"><span class="sr-only">10</span></button></div>
+
+        <div class="slot p-r4c1"><span class="silk">11</span><button type="button" class="key blank" data-key="num_11"><span class="sr-only">11</span></button></div>
+        <div class="slot p-r4c2"><span class="silk">12</span><button type="button" class="key blank" data-key="num_12"><span class="sr-only">12</span></button></div>
+        <div class="slot p-r4c3"><span class="silk">13</span><button type="button" class="key blank" data-key="num_13"><span class="sr-only">13</span></button></div>
+        <div class="slot p-r4c4"><span class="silk">14</span><button type="button" class="key blank" data-key="num_14"><span class="sr-only">14</span></button></div>
+        <div class="slot p-r4c5"><span class="silk">15</span><button type="button" class="key blank" data-key="num_15"><span class="sr-only">15</span></button></div>
+
+        <div class="slot p-r5c1"><span class="silk">16</span><button type="button" class="key blank" data-key="num_16"><span class="sr-only">16</span></button></div>
+        <div class="slot p-r5c2"><span class="silk">17</span><button type="button" class="key blank" data-key="num_17"><span class="sr-only">17</span></button></div>
+        <div class="slot p-r5c3"><span class="silk">18</span><button type="button" class="key blank" data-key="num_18"><span class="sr-only">18</span></button></div>
+        <div class="slot p-r5c4"><span class="silk">19</span><button type="button" class="key blank" data-key="num_19"><span class="sr-only">19</span></button></div>
+        <div class="slot p-r5c5"><span class="silk">20/0</span><button type="button" class="key blank" data-key="num_20_0"><span class="sr-only">20/0</span></button></div>
+
+        <!-- Row 6: EDIT CHECK CLEAR SPACE +10 -->
+        <div class="slot p-r6c1"><span class="silk">EDIT</span><button type="button" class="key blank" data-key="edit"><span class="sr-only">Edit</span></button></div>
+        <div class="slot p-r6c2"><span class="silk">CHECK</span><button type="button" class="key blank" data-key="check"><span class="sr-only">Check</span></button></div>
+        <div class="slot p-r6c3"><span class="silk">CLEAR</span><button type="button" class="key blank" data-key="clear"><span class="sr-only">Clear</span></button></div>
+        <div class="slot p-r6c4"><span class="silk">SPACE</span><button type="button" class="key blank" data-key="space"><span class="sr-only">Space</span></button></div>
+        <div class="slot p-r6c5"><span class="silk">+10</span><button type="button" class="key blank" data-key="plus_10"><span class="sr-only">Plus 10</span></button></div>
+
+        <!-- Row 7: skip + peak / A-B / repeat -->
+        <div class="slot p-r7c1"><button type="button" class="key" data-key="skip_prev"><span class="glyph glyph-ams-prev glyph--light" aria-hidden="true"><b></b><i></i><i></i></span><span class="sr-only">Skip previous</span></button></div>
+        <div class="slot p-r7c2"><button type="button" class="key" data-key="skip_next"><span class="glyph glyph-ams-next glyph--light" aria-hidden="true"><i></i><i></i><b></b></span><span class="sr-only">Skip next</span></button></div>
+        <div class="slot p-r7c3"><span class="silk silk--2">PEAK<br>SEARCH</span><button type="button" class="key blank" data-key="peak_search"><span class="sr-only">Peak search</span></button></div>
+        <div class="slot p-r7c4"><span class="silk silk--2">REPEAT<br>A-B</span><button type="button" class="key blank" data-key="repeat_ab"><span class="sr-only">Repeat A-B</span></button></div>
+        <div class="slot p-r7c5"><span class="silk">REPEAT</span><button type="button" class="key blank" data-key="repeat"><span class="sr-only">Repeat</span></button></div>
+
+        <!-- Row 8: search + dimmer / time display / output up -->
+        <div class="slot p-r8c1"><button type="button" class="key" data-key="search_rev"><span class="glyph glyph-rew glyph--light" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Search reverse</span></button></div>
+        <div class="slot p-r8c2"><button type="button" class="key" data-key="search_fwd"><span class="glyph glyph-ff glyph--light" aria-hidden="true"><i></i><i></i></span><span class="sr-only">Search forward</span></button></div>
+        <div class="slot p-r8c3"><span class="silk">DIMMER</span><button type="button" class="key blank" data-key="dimmer"><span class="sr-only">Dimmer</span></button></div>
+        <div class="slot p-r8c4"><span class="silk silk--2">TIME<br>DISPLAY</span><button type="button" class="key blank" data-key="time_display"><span class="sr-only">Time display</span></button></div>
+        <div class="slot p-r8c5"><span class="silk">UP</span><button type="button" class="key" data-key="output_up">+</button></div>
+
+        <!-- Row 9: play/pause + stop + output down -->
+        <div class="slot p-r9c1"><button type="button" class="key" data-key="play_pause"><span class="glyph glyph-play glyph--light" aria-hidden="true"></span><span class="glyph glyph-pause glyph--light" aria-hidden="true"></span><span class="sr-only">Play pause</span></button></div>
+        <div class="slot p-r9c2"><button type="button" class="key" data-key="stop"><span class="glyph glyph-stop glyph--light" aria-hidden="true"></span><span class="sr-only">Stop</span></button></div>
+        <div class="slot p-r9c3"></div>
+        <div class="slot p-r9c4"></div>
+        <div class="slot p-r9c5"><span class="silk silk--2">OUTPUT<br>DOWN</span><button type="button" class="key" data-key="output_down">−</button></div>
+
+      </div>
+
+      <footer class="remote-footer kw-footer">
+        <img class="kw-mark" src="kenwood-logo.svg" width="744" height="151" alt="Kenwood" decoding="async">
+        <span class="footer-txt">REMOTE CONTROL UNIT · RC-P5030</span>
+      </footer>
+    </div>
+    </div>
+    </div>
+
+  </div>
+  <div class="swipe-hint" id="swipe-hint" aria-hidden="true">
+    <div class="swipe-hint-bar">
+      <span class="swipe-hint-chev">&lsaquo;</span>
+      <span class="swipe-hint-label">SWIPE</span>
+      <span class="swipe-hint-chev">&rsaquo;</span>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
