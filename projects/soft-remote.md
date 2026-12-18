@@ -42,11 +42,9 @@ Vintage audio decks almost never show up with their original remotes, and when t
 
 Swipe left or right between decks, or tap a pill in the top bar. Holding a button repeats the command just like a physical remote, and an IR LED indicator in the status bar flashes on each transmit.
 
-<div class="center-image" style="width: 270px; height: 585px; max-width: 100%; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 21px; background: #050506; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);">
-  <iframe src="{{ '/assets/embeds/soft-remote/index.html' | relative_url }}" title="Interactive Soft Remote preview — swipe or tap a pill to switch between all five remotes" width="360" height="780" loading="lazy" style="display: block; width: 360px; height: 780px; border: 0; background: #050506; transform: scale(0.75); transform-origin: top left;"></iframe>
+<div class="center-image" style="box-sizing: content-box; width: 270px; height: 585px; max-width: 100%; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 21px; background: #050506; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);">
+  <iframe src="{{ '/assets/embeds/soft-remote/index.html' | relative_url }}" title="Interactive Soft Remote preview — swipe or tap a pill to switch between all five remotes" width="360" height="780" loading="lazy" style="display: block; width: 360px; max-width: none; height: 780px; border: 0; border-radius: 0; background: #050506; transform: scale(0.75); transform-origin: top left;"></iframe>
 </div>
-
-<video class="center-image" autoplay muted loop playsinline controls preload="auto" width="360" height="780" style="max-width: 340px;" aria-label="Soft Remote iPhone demo swiping between recreated Sony and Kenwood remotes" src="{{ '/assets/images/soft-remote/demo.mp4' | relative_url }}"></video>
 
 ### Defined remotes
 
