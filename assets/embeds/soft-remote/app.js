@@ -1,3 +1,11 @@
+const singleRemote = new URLSearchParams(location.search).get('remote');
+if (singleRemote) {
+  document.body.classList.add('single-remote');
+  document.querySelectorAll('.slide').forEach((s) => {
+    if (s.dataset.remote !== singleRemote) s.remove();
+  });
+}
+
 const statusEl = document.getElementById('status');
 const carousel = document.getElementById('carousel');
 const dots = [...document.querySelectorAll('.pager-dot[data-slide]')];
@@ -84,10 +92,13 @@ document.querySelectorAll('.key[data-key]').forEach((btn) => {
 });
 
 function setActiveDot(idx) {
+  if (singleRemote) return;
   dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
   const active = dots[idx];
-  if (active && active.scrollIntoView) {
-    active.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+  const pager = active && active.parentElement;
+  if (active && pager) {
+    const target = active.offsetLeft - (pager.clientWidth - active.offsetWidth) / 2;
+    pager.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
   }
   try { localStorage.setItem('dtc-remote-slide', String(idx)); } catch (_) {}
 }
@@ -110,13 +121,15 @@ if (carousel) {
     }, 60);
   }, { passive: true });
 
-  try {
-    const saved = parseInt(localStorage.getItem('dtc-remote-slide') || '0', 10);
-    if (saved > 0 && saved < slides.length) {
-      carousel.scrollLeft = saved * carousel.clientWidth;
-      setActiveDot(saved);
-    }
-  } catch (_) {}
+  if (!singleRemote) {
+    try {
+      const saved = parseInt(localStorage.getItem('dtc-remote-slide') || '0', 10);
+      if (saved > 0 && saved < slides.length) {
+        carousel.scrollLeft = saved * carousel.clientWidth;
+        setActiveDot(saved);
+      }
+    } catch (_) {}
+  }
 }
 
 // Demo mode: keep blaster state online without polling /api/config or /api/ping.
@@ -176,6 +189,10 @@ document.body.classList.remove('blaster-down');
 (function swipeHint() {
   const hint = document.getElementById('swipe-hint');
   if (!hint) return;
+  if (singleRemote) {
+    hint.hidden = true;
+    return;
+  }
   const dismiss = () => {
     if (hint.classList.contains('is-gone')) return;
     hint.classList.add('is-gone');
@@ -184,16 +201,40 @@ document.body.classList.remove('blaster-down');
   hint.addEventListener('animationend', (e) => {
     if (e.animationName === 'swipe-hint-fade') hint.hidden = true;
   });
-  if (carousel) {
-    const startLeft = carousel.scrollLeft;
-    const onScroll = () => {
-      if (Math.abs(carousel.scrollLeft - startLeft) > 8) {
-        carousel.removeEventListener('scroll', onScroll);
-        dismiss();
-      }
-    };
-    carousel.addEventListener('scroll', onScroll, { passive: true });
-  }
   document.addEventListener('pointerdown', dismiss, { once: true, passive: true });
   document.addEventListener('touchstart', dismiss, { once: true, passive: true });
+  document.addEventListener('wheel', dismiss, { once: true, passive: true });
+})();
+
+(function autoSwipe() {
+  if (!carousel || slides.length < 2) return;
+  const STEP_MS = 2000;
+  const PAUSE_MS = 10000;
+  let timer = 0;
+
+  const schedule = (ms) => {
+    clearTimeout(timer);
+    timer = setTimeout(tick, ms);
+  };
+
+  const tick = () => {
+    if (document.hidden) {
+      schedule(STEP_MS);
+      return;
+    }
+    const w = carousel.clientWidth || 1;
+    const idx = Math.max(0, Math.min(slides.length - 1, Math.round(carousel.scrollLeft / w)));
+    const next = (idx + 1) % slides.length;
+    carousel.scrollTo({ left: next * w, behavior: 'smooth' });
+    schedule(STEP_MS);
+  };
+
+  const pause = () => schedule(PAUSE_MS);
+
+  document.addEventListener('pointerdown', pause, { passive: true });
+  document.addEventListener('touchstart', pause, { passive: true });
+  document.addEventListener('wheel', pause, { passive: true });
+  document.addEventListener('keydown', pause, { passive: true });
+
+  schedule(STEP_MS);
 })();

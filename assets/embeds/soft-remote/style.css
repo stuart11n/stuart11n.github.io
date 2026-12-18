@@ -892,3 +892,16 @@ body.blaster-down .shell {
 @media (prefers-reduced-motion: reduce) {
   .swipe-hint-bar { animation: none; }
 }
+
+body.single-remote .topbar,
+body.single-remote .swipe-hint {
+  display: none;
+}
+
+body.single-remote .shell {
+  padding: 10px 0;
+}
+
+body.single-remote .carousel {
+  overflow-x: hidden;
+}

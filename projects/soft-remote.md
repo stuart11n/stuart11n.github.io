@@ -54,31 +54,41 @@ Each remote is modeled from the original faceplate layout and backed by an embed
 
 Full 5×12 layout for the Sony DTC-A7, including START / SKIP / END ID write and erase, RMS programming, counter and date controls, brushed metal transport plate, and CD synchro keys.
 
-![Sony RM-D70 web remote for the DTC-A7 DAT deck](/assets/images/soft-remote/rm-d70.png){: .center-image style="max-width: 340px;" }
+<div class="center-image" style="box-sizing: content-box; width: 270px; height: 585px; max-width: 100%; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 21px; background: #050506; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);">
+  <iframe src="{{ '/assets/embeds/soft-remote/index.html?remote=rm-d70' | relative_url }}" title="Sony RM-D70 web remote for the DTC-A7 DAT deck" width="360" height="780" loading="lazy" style="display: block; width: 360px; max-width: none; height: 780px; border: 0; border-radius: 0; background: #050506; transform: scale(0.75); transform-origin: top left;"></iframe>
+</div>
 
 #### Sony RM-D33M — MDS-JB930 MiniDisc deck
 
 Complete MiniDisc remote with the 25-key alphanumeric grid for titling discs, edit/menu controls, time-machine record (`T.REC`), music sync, fader, and line-out level.
 
-![Sony RM-D33M web remote for the MDS-JB930 MiniDisc deck](/assets/images/soft-remote/rm-d33m.png){: .center-image style="max-width: 340px;" }
+<div class="center-image" style="box-sizing: content-box; width: 270px; height: 585px; max-width: 100%; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 21px; background: #050506; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);">
+  <iframe src="{{ '/assets/embeds/soft-remote/index.html?remote=rm-d33m' | relative_url }}" title="Sony RM-D33M web remote for the MDS-JB930 MiniDisc deck" width="360" height="780" loading="lazy" style="display: block; width: 360px; max-width: none; height: 780px; border: 0; border-radius: 0; background: #050506; transform: scale(0.75); transform-origin: top left;"></iframe>
+</div>
 
 #### Sony RM-J701 — TC-K679ES cassette deck
 
 Compact cassette remote with counter reset/memory, monitor, brushed metal transport block, and CD synchro controls.
 
-![Sony RM-J701 web remote for the TC-K679ES cassette deck](/assets/images/soft-remote/rm-j701.png){: .center-image style="max-width: 340px;" }
+<div class="center-image" style="box-sizing: content-box; width: 270px; height: 585px; max-width: 100%; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 21px; background: #050506; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);">
+  <iframe src="{{ '/assets/embeds/soft-remote/index.html?remote=rm-j701' | relative_url }}" title="Sony RM-J701 web remote for the TC-K679ES cassette deck" width="360" height="780" loading="lazy" style="display: block; width: 360px; max-width: none; height: 780px; border: 0; border-radius: 0; background: #050506; transform: scale(0.75); transform-origin: top left;"></iframe>
+</div>
 
 #### Sony RM-D715 — CDP-C77ES CD changer
 
 5-disc changer remote with direct disc selection, 20-track keypad and letter labels for disc memo input, DSP select/flat, fader, and line-out level.
 
-![Sony RM-D715 web remote for the CDP-C77ES CD changer](/assets/images/soft-remote/rm-d715.png){: .center-image style="max-width: 340px;" }
+<div class="center-image" style="box-sizing: content-box; width: 270px; height: 585px; max-width: 100%; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 21px; background: #050506; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);">
+  <iframe src="{{ '/assets/embeds/soft-remote/index.html?remote=rm-d715' | relative_url }}" title="Sony RM-D715 web remote for the CDP-C77ES CD changer" width="360" height="780" loading="lazy" style="display: block; width: 360px; max-width: none; height: 780px; border: 0; border-radius: 0; background: #050506; transform: scale(0.75); transform-origin: top left;"></iframe>
+</div>
 
 #### Kenwood RC-P5030 — DP-5030 CD player
 
 Kenwood CD player remote with play mode, 20-track keypad, peak search, A-B repeat, dimmer, time display, and output level.
 
-![Kenwood RC-P5030 web remote for the DP-5030 CD player](/assets/images/soft-remote/rc-p5030.png){: .center-image style="max-width: 340px;" }
+<div class="center-image" style="box-sizing: content-box; width: 270px; height: 585px; max-width: 100%; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 21px; background: #050506; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);">
+  <iframe src="{{ '/assets/embeds/soft-remote/index.html?remote=rc-p5030' | relative_url }}" title="Kenwood RC-P5030 web remote for the DP-5030 CD player" width="360" height="780" loading="lazy" style="display: block; width: 360px; max-width: none; height: 780px; border: 0; border-radius: 0; background: #050506; transform: scale(0.75); transform-origin: top left;"></iframe>
+</div>
 
 ### How it works
 
