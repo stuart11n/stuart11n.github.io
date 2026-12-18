@@ -167,10 +167,35 @@
       });
     });
 
+    function activateFromHash() {
+      var hash = (location.hash || "").replace(/^#/, "");
+      if (!hash) return false;
+      var byPanel = tabs.findIndex(function (tab) {
+        return tab.getAttribute("aria-controls") === hash || tab.id === hash;
+      });
+      if (byPanel >= 0) {
+        activate(byPanel, false);
+        return true;
+      }
+      var target = document.getElementById(hash);
+      if (!target) return false;
+      var panelIndex = panels.findIndex(function (panel) {
+        return panel && (panel === target || panel.contains(target));
+      });
+      if (panelIndex < 0) return false;
+      activate(panelIndex, false);
+      return true;
+    }
+
     var selected = tabs.findIndex(function (tab) {
       return tab.getAttribute("aria-selected") === "true";
     });
-    activate(selected >= 0 ? selected : 0, false);
+    if (!activateFromHash()) {
+      activate(selected >= 0 ? selected : 0, false);
+    }
+    window.addEventListener("hashchange", function () {
+      activateFromHash();
+    });
   });
 
   // Image carousels (.carousel / .carousel__track / .carousel__slide)

@@ -69,14 +69,13 @@ Plug a tape deck or phono stage into a USB line input and Audio Lab shows what t
 
 I use it on the turntable and the cassette deck for azimuth, anti-skate, and figuring out whether a wow number is the belt or a record with an off-center hole. Built-in examples run with no gear attached, and the [web version](https://scope.s16n.com) is the same idea in a browser. Step-by-step procedures for a test tape or test record are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
 
-The desktop license is a **$20** permanent license through PayPal. Enter the email you paid with and the key in the app. Settings stay on the machine. Windows, Linux, and macOS (Apple Silicon) are supported.
-
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab.exe">Download for Windows</a>
   <a class="btn btn--ghost" href="#linux">Linux</a>
   <a class="btn btn--ghost" href="#macos">macOS ARM</a>
   <a class="btn btn--ghost" href="https://scope.s16n.com">Free Web Version</a>
   <a class="btn btn--info" href="{{ '/projects/audio-lab/how-to/' | relative_url }}">How To</a>
+  <a class="btn btn--ghost" href="#license">License</a>
 </div>
 
 <div class="tabs" data-tabs>
@@ -93,6 +92,7 @@ The desktop license is a **$20** permanent license through PayPal. Enter the ema
     <button type="button" class="tabs__tab" role="tab" id="al-tab-scpi" aria-controls="al-panel-scpi" aria-selected="false">SCPI</button>
     <button type="button" class="tabs__tab" role="tab" id="al-tab-mcp" aria-controls="al-panel-mcp" aria-selected="false">MCP</button>
     <button type="button" class="tabs__tab" role="tab" id="al-tab-examples" aria-controls="al-panel-examples" aria-selected="false">Examples</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-license" aria-controls="al-panel-license" aria-selected="false">License</button>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-overview" aria-labelledby="al-tab-overview">
@@ -270,42 +270,38 @@ The desktop license is a **$20** permanent license through PayPal. Enter the ema
     <p>The handshake, then the carrier. Probe tones show up as bars, then the data burst fills the waterfall.</p>
     <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-dialup.webm' | relative_url }}"></video>
   </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-license" aria-labelledby="al-tab-license" hidden>
+    <h3 id="license">License</h3>
+    <p>The desktop license is a <strong>$20</strong> permanent license through PayPal. Enter the email you paid with and the key in the app. Settings stay on the machine. Windows, Linux, and macOS (Apple Silicon) are supported.</p>
+
+    <h3 id="windows">Windows</h3>
+    <p>x86_64 <code>.exe</code>. No installer — run it directly.</p>
+    <div class="cta-row">
+      <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab.exe">Download for Windows</a>
+    </div>
+
+    <h3 id="linux">Linux</h3>
+    <p>x86_64. Needs <strong>glibc 2.35</strong> or newer (Ubuntu 22.04, Debian 12, Fedora 36, and similar).</p>
+    <p><strong>Fedora:</strong> <code>alsa-lib</code> <code>gtk3</code> <code>libxkbcommon</code> <code>libxcb</code> <code>mesa-libGL</code> <code>libX11</code></p>
+    <pre><code>sudo dnf install alsa-lib gtk3 libxkbcommon libxcb mesa-libGL libX11</code></pre>
+    <p><strong>Debian / Ubuntu:</strong> <code>libasound2</code> <code>libgtk-3-0</code> <code>libxkbcommon0</code> <code>libxcb-shape0</code> <code>libxcb-xfixes0</code> <code>libgl1</code> <code>libx11-6</code></p>
+    <pre><code>sudo apt install libasound2 libgtk-3-0 libxkbcommon0 libxcb-shape0 libxcb-xfixes0 libgl1 libx11-6</code></pre>
+    <div class="cta-row">
+      <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab-linux">Download for Linux</a>
+    </div>
+
+    <h3 id="macos">macOS</h3>
+    <p>Apple Silicon <code>.dmg</code>. Not notarized, so Gatekeeper will stop the first launch.</p>
+    <ol>
+      <li>Open the image and drag <strong>s16n Audio Lab</strong> to Applications. Running it from the mount works too.</li>
+      <li>When macOS says it can’t be opened, go to <strong>System Settings → Privacy &amp; Security</strong> (older macOS: <strong>System Preferences → Security &amp; Privacy</strong>).</li>
+      <li>At the bottom of that page, choose <strong>Open Anyway</strong>, and confirm if it asks again.</li>
+    </ol>
+    <p>Control-click the app and choose <strong>Open</strong> the first time. Same result.</p>
+    <div class="cta-row">
+      <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab-macos-arm.dmg">Download for macOS ARM</a>
+    </div>
+    <p><em>Note: the default window is about 1280×800 and will not go narrower than 1280.</em></p>
+  </div>
 </div>
-
-### Linux
-{: #linux}
-
-x86_64. Needs **glibc 2.35** or newer (Ubuntu 22.04, Debian 12, Fedora 36, and similar).
-
-**Fedora:** `alsa-lib` `gtk3` `libxkbcommon` `libxcb` `mesa-libGL` `libX11`
-
-```
-sudo dnf install alsa-lib gtk3 libxkbcommon libxcb mesa-libGL libX11
-```
-
-**Debian / Ubuntu:** `libasound2` `libgtk-3-0` `libxkbcommon0` `libxcb-shape0` `libxcb-xfixes0` `libgl1` `libx11-6`
-
-```
-sudo apt install libasound2 libgtk-3-0 libxkbcommon0 libxcb-shape0 libxcb-xfixes0 libgl1 libx11-6
-```
-
-<div class="cta-row">
-  <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab-linux">Download for Linux</a>
-</div>
-
-### macOS
-{: #macos}
-
-Apple Silicon `.dmg`. Not notarized, so Gatekeeper will stop the first launch.
-
-1. Open the image and drag **s16n Audio Lab** to Applications. Running it from the mount works too.
-2. When macOS says it can’t be opened, go to **System Settings → Privacy &amp; Security** (older macOS: **System Preferences → Security &amp; Privacy**).
-3. At the bottom of that page, choose **Open Anyway**, and confirm if it asks again.
-
-Control-click the app and choose **Open** the first time. Same result.
-
-<div class="cta-row">
-  <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab-macos-arm.dmg">Download for macOS ARM</a>
-</div>
-
-*Note: the default window is about 1280×800 and will not go narrower than 1280.*
