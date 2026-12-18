@@ -391,11 +391,9 @@ Custom frequencies are plain Hz strings (`"2000"`, `"2500"`). Presets work too (
 
 An agent can run a full AES17-style session over MCP — switch Analyzer tests, start the tone or AWG, call `lab_measure` / `lab_analyzer` / `lab_capture`, and write the numbers up as a PDF. [Cambridge Audio Azur DacMagic · measurement report · 18 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-measurement-report-18-dec.pdf' | relative_url }}) is one such report: DacMagic digital out into a Behringer UMC202HD, with THD / THD+N, SMPTE and CCIF IMD, crosstalk, AES17 dynamic range, idle noise, hum, and frequency response, mixing Audio Lab’s Analyzer figures with offline calculations from raw captures. Report generation is provided by the LLM, not by Audio Lab. For the RCA → combo/XLR wiring that keeps hum down, see [Connections](#connections).
 
-Example prompt:
+Something you can hand an agent:
 
-```
-Run the Audio Lab bench test on the DacMagic, XLR into the UMC202HD, and give me an objective report as a PDF.
-```
+> Run the Audio Lab bench test on the DacMagic, XLR into the UMC202HD, and give me an objective report as a PDF.
 
 What that turns into:
 
