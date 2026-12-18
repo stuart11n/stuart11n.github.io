@@ -2,7 +2,7 @@
 layout: post
 title: Audio Lab How to
 description: >-
-  How I use Audio Lab with a USB ADC and a test tape or test record. Level, the AWG, azimuth, wow and flutter, frequency response, anti-skate, channel balance, Rigol SCPI, and driving it from MCP.
+  How I use Audio Lab with a USB ADC and a test tape or test record. Connections, level, the AWG, azimuth, wow and flutter, frequency response, anti-skate, channel balance, Rigol SCPI, and driving it from MCP.
 image: /assets/images/turntable-audio/scope-hero.jpg
 permalink: /projects/audio-lab/how-to/
 tags:
@@ -63,6 +63,10 @@ Audio Lab reads whatever stereo device the operating system provides. Choose a c
 - **48 kHz** is enough for most work. Maximum analyzable frequency follows that device’s Nyquist limit.
 - On **Windows**, Audio Lab opens the interface in **WASAPI exclusive** mode. Pick the sample rate in **Source**; the app sets the device clock. You do not need to match Playback / Recording formats in the Sound Control Panel for duplex. See [Sample rate (Windows exclusive)](#sample-rate-windows-exclusive).
 - A cartridge still needs a phono stage. Line-in will not apply RIAA equalization for you.
+
+### Connections
+
+Consumer gear (tape decks, phono stages, DACs with RCA outs) often has to feed a combo or XLR input on something like the UMC202HD. The best option is an **RCA-to-TRS** cable wired **pseudo-balanced**, with the ring and sleeve both tied to the RCA shield at the source end. The input then sees a balanced pair and rejects more hum. A plain **RCA-to-TS** (mono) cable works but picks up more hum. Avoid RCA-to-TRS cables that leave the ring unconnected, because a floating cold leg picks up noise.
 
 ### Set input level
 
@@ -385,7 +389,21 @@ Custom frequencies are plain Hz strings (`"2000"`, `"2500"`). Presets work too (
 
 #### Example: MCP-driven measurement report
 
-An agent can run a full AES17-style session over MCP — switch Analyzer tests, start the tone or AWG, call `lab_measure` / `lab_analyzer` / `lab_capture`, and write the numbers up as a PDF. [Cambridge Audio Azur DacMagic · measurement report · 18 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-measurement-report-18-dec.pdf' | relative_url }}) is one such report: DacMagic digital out into a Behringer UMC202HD, with THD / THD+N, SMPTE and CCIF IMD, crosstalk, AES17 dynamic range, idle noise, hum, and frequency response, mixing Audio Lab’s Analyzer figures with offline calculations from raw captures. Report generation is provided by the LLM, not by Audio Lab.
+An agent can run a full AES17-style session over MCP — switch Analyzer tests, start the tone or AWG, call `lab_measure` / `lab_analyzer` / `lab_capture`, and write the numbers up as a PDF. [Cambridge Audio Azur DacMagic · measurement report · 18 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-measurement-report-18-dec.pdf' | relative_url }}) is one such report: DacMagic digital out into a Behringer UMC202HD, with THD / THD+N, SMPTE and CCIF IMD, crosstalk, AES17 dynamic range, idle noise, hum, and frequency response, mixing Audio Lab’s Analyzer figures with offline calculations from raw captures. Report generation is provided by the LLM, not by Audio Lab. For the RCA → combo/XLR wiring that keeps hum down, see [Connections](#connections).
+
+Example prompt:
+
+```
+Run the Audio Lab bench test on the DacMagic, XLR into the UMC202HD, and give me an objective report as a PDF.
+```
+
+What that turns into:
+
+- **`lab_get`** and **`lab_measure`**: read the current state, list the output devices, and confirm the signal arrives.
+- **`lab_tone`**: play the test tones on the chosen output.
+- **`lab_set`**: switch the display and analyzer test settings.
+- **`lab_analyzer`**: run THD, IMD, crosstalk and dynamic range, and let each settle.
+- **`lab_capture`**: save each test as a CSV in the exports folder.
 
 #### Example: Spectrograph, then a Y-T tone check
 
