@@ -138,15 +138,40 @@
     var tiles = root.classList.contains("tabs--tiles");
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    function tileFullyVisible(tab) {
+      var listRect = list.getBoundingClientRect();
+      var tabRect = tab.getBoundingClientRect();
+      return tabRect.left >= listRect.left - 1 && tabRect.right <= listRect.right + 1;
+    }
+
+    function tileScrollStart(tab) {
+      var listRect = list.getBoundingClientRect();
+      var tabRect = tab.getBoundingClientRect();
+      return tabRect.left - listRect.left + list.scrollLeft;
+    }
+
     function scrollTileIntoView(tab) {
-      var left = tab.offsetLeft;
-      var right = left + tab.offsetWidth;
-      var viewLeft = list.scrollLeft;
-      var viewRight = viewLeft + list.clientWidth;
-      var next = null;
-      if (left < viewLeft + 8) next = Math.max(0, left - 8);
-      else if (right > viewRight - 8) next = right - list.clientWidth + 8;
-      if (next === null) return;
+      if (tileFullyVisible(tab)) return;
+      var listRect = list.getBoundingClientRect();
+      var tabRect = tab.getBoundingClientRect();
+      var maxScroll = Math.max(0, list.scrollWidth - list.clientWidth);
+      var snaps = tabs.map(tileScrollStart);
+      snaps.push(maxScroll);
+      var next = list.scrollLeft;
+      if (tabRect.right > listRect.right + 1) {
+        var needRight = list.scrollLeft + (tabRect.right - listRect.right);
+        next = maxScroll;
+        snaps.forEach(function (pos) {
+          if (pos + 1 >= needRight && pos < next) next = pos;
+        });
+      } else if (tabRect.left < listRect.left - 1) {
+        var needLeft = list.scrollLeft - (listRect.left - tabRect.left);
+        next = 0;
+        snaps.forEach(function (pos) {
+          if (pos - 1 <= needLeft && pos > next) next = pos;
+        });
+      }
+      next = Math.max(0, Math.min(maxScroll, next));
       if (list.scrollTo) {
         list.scrollTo({ left: next, behavior: reduceMotion ? "auto" : "smooth" });
       } else {
