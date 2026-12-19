@@ -93,7 +93,7 @@ Kenwood CD player remote with play mode, 20-track keypad, peak search, A-B repea
   <iframe src="{{ '/assets/embeds/soft-remote/index.html' | relative_url }}?remote=rc-p5030&amp;v=3" title="Kenwood RC-P5030 web remote for the DP-5030 CD player" width="360" height="780" loading="lazy" style="display: block; width: 360px; max-width: none; height: 780px; border: 0; border-radius: 0; background: #050506; transform: scale(0.75); transform-origin: top left;"></iframe>
 </div>
 
-### Building the ESP32-S3
+### Hardware
 
 ![ESP32-S3 mini board used for Beam and Canoe](/assets/images/canoe/ir-board.png){: .center-image style="max-width: 240px;" }
 
@@ -101,7 +101,7 @@ Kenwood CD player remote with play mode, 20-track keypad, peak search, A-B repea
 
 - **LOLIN / WeMos S3 Mini** (ESP32-S3, 4 MB flash)
 - **3-pin 940 nm IR transmitter module** (active-high, with onboard MOSFET driver)
-- **3-pin 38 kHz TSOP receiver** *(optional — e.g. TSOP38238, TSOP4838, or VS1838B; strictly for learning new remote codes in Canoe’s REMOTE log and confirming TX output, since `RX_MUTE_MS = 0` keeps it unmuted during/after sends)*
+- **3-pin 38 kHz TSOP receiver** *(optional — e.g. TSOP38238, TSOP4838, or VS1838B; strictly for learning new remote codes in Canoe’s REMOTE log and confirming TX output)*
 
 #### Wiring
 
@@ -121,28 +121,16 @@ Status uses the onboard **WS2812B RGB LED** on **GPIO 48** (no external LEDs req
 - **Dim cyan-green (blinking fast):** joining Wi-Fi.
 - **Dim cyan-green (blinking slow):** connected to USB.
 - **Dim cyan-green (brief flash):** IR command or RX activity (solid during `CARRIER` / `TEST`).
+- **Dim amber (slow pulse, 1 s on / 1 s off):** waiting in `Beam-Setup` Wi-Fi setup AP mode.
 - **Amber (3 flashes):** Wi-Fi connected.
 - **Full-brightness amber (2 Hz):** warning state (`WARN ON`), cleared by the next command other than `PING` (or `WARN OFF`).
 
-#### Firmware
+### Wi-Fi setup
 
-1. Clone [`s16n-canoe`](https://github.com/stuart11n/s16n-canoe) and install the **esp32** board package plus the **IRremoteESP8266** library.
-2. Create `firmware/dat-ir-s3/wifi_secrets.h` (or edit `wifi_config.h`) with your Wi-Fi credentials:
-   ```cpp
-   #pragma once
-   static const char *WIFI_SSID = "your-ssid";
-   static const char *WIFI_PASS = "your-password";
-   ```
-3. *(Only if you edit the web UI or `devices/*.json`)* — rebuild `web_assets.h`:
-   ```bash
-   python firmware/dat-ir-s3/pack_web.py
-   ```
-4. Compile and flash with **LOLIN S3 Mini**, **USB Mode: Hardware CDC and JTAG**, **USB CDC On Boot: Enabled** (keeps the board on one COM port across resets):
-   ```bash
-   arduino-cli compile --fqbn esp32:esp32:lolin_s3_mini:USBMode=hwcdc,CDCOnBoot=cdc firmware/dat-ir-s3
-   arduino-cli upload -p <PORT> --fqbn esp32:esp32:lolin_s3_mini:USBMode=hwcdc,CDCOnBoot=cdc firmware/dat-ir-s3
-   ```
-5. After reset, the board joins Wi-Fi (three amber flashes, TX power `11 dBm`) and prints `IR <ip>:9750  (canoe-ir.local) tx=11` over USB (`115200` baud). Wi-Fi stays on while USB is connected. Open **`http://canoe-ir.local/`** in your browser.
+Credentials are saved in NVS flash — nothing needs to be compiled in.
+
+1. **Phone / browser (captive portal):** When no Wi-Fi is saved (or the board cannot join after 20 s), it opens an access point named **`Beam-Setup`**. Join it, open **`http://192.168.4.1/`**, enter your 2.4 GHz SSID and password, and tap **Save & Connect**. The LED flashes amber three times when joined; reconnect to your Wi-Fi and open **`http://canoe-ir.local/`**. *(Once on your LAN, you can change networks anytime at `http://canoe-ir.local/wifi`.)*
+2. **USB / TCP:** Send `WIFI SET "MyWiFi" "password"` over USB (`115200` baud) or TCP port `9750` (quotes optional without spaces; password optional for open networks). Use `WIFI SETUP` to open `Beam-Setup` without wiping saved credentials, or `WIFI CLEAR` to erase them and start `Beam-Setup`.
 
 ### Using it from Canoe
 
@@ -164,6 +152,9 @@ All lines are LF-terminated (`\n`). Over HTTP, the web UI posts the same `IR …
 ```text
 PING
 WIFI
+WIFI SET "<ssid>" "<password>"
+WIFI SETUP
+WIFI CLEAR
 IR <protocol> <carrier_hz> <repeats> <frame_ms> <address> <command>
 WARN ON
 WARN OFF

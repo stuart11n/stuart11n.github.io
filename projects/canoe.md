@@ -287,7 +287,7 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
       <li><strong>Standalone web remotes:</strong> The exact same ESP32-S3 board hosts <strong><a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a></strong> on port <strong>80</strong> (<code>http://canoe-ir.local/</code>), giving you full-screen phone remotes for all five decks with no extra server or proxy — and it can be used right alongside Canoe.</li>
     </ul>
     <p>Built-in deck profiles include <strong>DTC-A7</strong>, <strong>MDS-JB930</strong>, and <strong>TC-K679ES</strong>.</p>
-    <p>Hardware wiring, S3 build instructions, protocol reference, and interactive previews: <strong><a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a></strong>.</p>
+    <p>Hardware wiring, Wi-Fi setup, protocol reference, and interactive previews: <strong><a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a></strong>.</p>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-mcp" aria-labelledby="cn-tab-mcp" hidden>
