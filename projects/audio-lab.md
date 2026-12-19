@@ -196,6 +196,7 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
       <li>Routing — freq/amp couple (½×/1×/2×), L/R/CH1/CH2/Mix, master level, Align phase, Copy CH2</li>
       <li>Keeps running across display modes; Analyzer, MCP tone, or Monitor takes over the DAC when started</li>
     </ul>
+    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-awg.png' | relative_url }}" alt="Audio Lab AWG with CH1 sine and CH2 ramp at 1000 Hz and 1.000 Vpp, IO panel open"></p>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-measure" aria-labelledby="al-tab-measure" hidden>
