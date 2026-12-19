@@ -81,20 +81,56 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
   <a class="btn btn--info" href="{{ '/projects/audio-lab/how-to/' | relative_url }}">How To</a>
 </div>
 
-<div class="tabs" data-tabs>
+<div class="tabs tabs--tiles" data-tabs>
   <div class="tabs__list" role="tablist" aria-label="Audio Lab features">
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-overview" aria-controls="al-panel-overview" aria-selected="true">Overview</button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-yt" aria-controls="al-panel-yt" aria-selected="false">Y-T</button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-xy" aria-controls="al-panel-xy" aria-selected="false">X-Y</button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-fft" aria-controls="al-panel-fft" aria-selected="false">FFT</button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-sg" aria-controls="al-panel-sg" aria-selected="false">Spectrograph</button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-wf" aria-controls="al-panel-wf" aria-selected="false">W&amp;F</button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-analyzer" aria-controls="al-panel-analyzer" aria-selected="false">Analyzer</button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-awg" aria-controls="al-panel-awg" aria-selected="false">AWG</button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-measure" aria-controls="al-panel-measure" aria-selected="false">Measure</button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-scpi" aria-controls="al-panel-scpi" aria-selected="false">SCPI</button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-mcp" aria-controls="al-panel-mcp" aria-selected="false">MCP</button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-examples" aria-controls="al-panel-examples" aria-selected="false">Examples</button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-overview" aria-controls="al-panel-overview" aria-selected="true">
+      <img src="{{ '/assets/images/turntable-audio/scope-hero.jpg' | relative_url }}" alt="" draggable="false">
+      <span>Overview</span>
+    </button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-yt" aria-controls="al-panel-yt" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/howto-controls-yt.png' | relative_url }}" alt="" draggable="false">
+      <span>Y-T</span>
+    </button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-xy" aria-controls="al-panel-xy" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/howto-controls-xy.png' | relative_url }}" alt="" draggable="false">
+      <span>X-Y</span>
+    </button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-fft" aria-controls="al-panel-fft" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/howto-controls-fft.png' | relative_url }}" alt="" draggable="false">
+      <span>FFT</span>
+    </button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-sg" aria-controls="al-panel-sg" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/howto-controls-sg.png' | relative_url }}" alt="" draggable="false">
+      <span>Spectrograph</span>
+    </button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-wf" aria-controls="al-panel-wf" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/howto-wf-turntable.png' | relative_url }}" alt="" draggable="false">
+      <span>W&amp;F</span>
+    </button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-analyzer" aria-controls="al-panel-analyzer" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/howto-analyzer-thd.png' | relative_url }}" alt="" draggable="false">
+      <span>Analyzer</span>
+    </button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-awg" aria-controls="al-panel-awg" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/howto-awg-controls.png' | relative_url }}" alt="" draggable="false">
+      <span>AWG</span>
+    </button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-measure" aria-controls="al-panel-measure" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/howto-controls-cursors.png' | relative_url }}" alt="" draggable="false">
+      <span>Measure</span>
+    </button>
+    <button type="button" class="tabs__tab tabs__tab--plain" role="tab" id="al-tab-scpi" aria-controls="al-panel-scpi" aria-selected="false">
+      <span class="tabs__tile-face" aria-hidden="true">SCPI</span>
+      <span>SCPI</span>
+    </button>
+    <button type="button" class="tabs__tab tabs__tab--plain" role="tab" id="al-tab-mcp" aria-controls="al-panel-mcp" aria-selected="false">
+      <span class="tabs__tile-face" aria-hidden="true">MCP</span>
+      <span>MCP</span>
+    </button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-examples" aria-controls="al-panel-examples" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/scope-hero.jpg' | relative_url }}" alt="" draggable="false">
+      <span>Examples</span>
+    </button>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-overview" aria-labelledby="al-tab-overview">
@@ -197,7 +233,6 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
       <li>Keeps running across display modes; Analyzer, MCP tone, or Monitor takes over the DAC when started</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-awg-controls.png' | relative_url }}" alt="Audio Lab AWG controls with CH1 at 500 Hz and CH2 at 250 Hz, Amp couple 1:2, master 85%"></p>
-    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-awg.png' | relative_url }}" alt="Audio Lab AWG with CH1 sine and CH2 ramp at 1000 Hz and 1.000 Vpp, IO panel open"></p>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-measure" aria-labelledby="al-tab-measure" hidden>

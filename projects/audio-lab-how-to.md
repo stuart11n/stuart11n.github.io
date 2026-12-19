@@ -221,8 +221,6 @@ Dual-channel generator on the **IO playback** device. Keeps running across displ
 
 ![Audio Lab AWG controls with CH1 at 500 Hz and CH2 at 250 Hz, Amp couple 1:2, master 85%](/assets/images/turntable-audio/howto-awg-controls.png){: .center-image }
 
-![Audio Lab AWG with CH1 sine and CH2 ramp at 1000 Hz and 1.000 Vpp, IO panel open](/assets/images/turntable-audio/howto-awg.png){: .center-image }
-
 - Per channel — wave, freq, amp (Vpp), offset, phase, Cont/Mod/Sweep/Burst, invert, OUT On.
 - Shared — freq/amp coupling, L/R/CH1/CH2/Mix routing, master level, Align phase, Copy CH2, Y-T/X-Y preview.
 - Quick loopback — CH1 **Sine**, **1000 Hz**, Amp **2.0 Vpp** (full scale) or lower, **OUT On**, **Start**. (Analyzer uses Source/IO **Level**, `0 / −10 / −20 dB`.)

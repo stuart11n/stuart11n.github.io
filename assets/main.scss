@@ -884,6 +884,102 @@ body:not(.home) .page-content {
   display: none !important;
 }
 
+/* Swipeable feature tiles (Audio Lab) */
+.tabs--tiles .tabs__list {
+  flex-wrap: nowrap;
+  gap: 0.65rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.15rem;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 0;
+  margin-bottom: 1rem;
+  padding: 0.2rem 0.1rem 0.65rem;
+  scrollbar-width: thin;
+  cursor: grab;
+}
+
+.tabs--tiles .tabs__list.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.tabs--tiles .tabs__tab {
+  flex: 0 0 7.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.4rem 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  border-bottom-width: 1px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink-muted);
+  scroll-snap-align: start;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tabs--tiles .tabs__tab img {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+  margin: 0;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 10px;
+  pointer-events: none;
+  background: #111;
+}
+
+.tabs--tiles .tabs__tab span {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.tabs--tiles .tabs__tile-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 4.5rem;
+  border-radius: 10px;
+  background: #1a1c1f;
+  color: #f3f1eb;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+
+.tabs--tiles .tabs__tab:hover {
+  color: var(--ink);
+  border-color: rgba(26, 28, 31, 0.28);
+}
+
+.tabs--tiles .tabs__tab[aria-selected="true"] {
+  color: var(--ink);
+  border-color: var(--ink);
+  border-bottom-color: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.tabs--tiles .tabs__tab:focus-visible {
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs--tiles .tabs__list {
+    scroll-behavior: auto;
+  }
+}
+
 /* Image carousel (.carousel / .carousel__track / .carousel__slide) */
 .carousel {
   margin: 1.25rem auto;
