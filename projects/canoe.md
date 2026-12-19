@@ -278,7 +278,7 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-ir" aria-labelledby="cn-tab-ir" hidden>
-    <h3>Remote</h3>
+    <h3>Beam</h3>
     <p>Canoe drives tape and MiniDisc decks over infrared through a <strong>canoe-ir</strong> board (LOLIN S3 Mini). Open <strong>REMOTE</strong> on the Master tab over <strong>WIFI</strong> (<code>canoe-ir.local</code>, port <strong>9750</strong>) or <strong>COM</strong> (<strong>115200</strong> baud) — <strong>PING</strong> returns <strong>PONG</strong>. Both links stay active at the same time.</p>
     <ul>
       <li><strong>Manual transport:</strong> Send single deck keys from the REMOTE strip without interrupting monitor playback.</li>
@@ -286,9 +286,8 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
       <li><strong>Learn &amp; confirm:</strong> With an optional 38 kHz TSOP receiver, incoming frames from handheld remotes appear in the REMOTE log for building profiles, and the blaster echoes its own bursts to confirm output.</li>
       <li><strong>Standalone web remotes:</strong> The exact same ESP32-S3 board hosts <strong><a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a></strong> on port <strong>80</strong> (<code>http://canoe-ir.local/</code>), giving you full-screen phone remotes for all five decks with no extra server or proxy — and it can be used right alongside Canoe.</li>
     </ul>
-    <p>Built-in deck profiles include <strong>DTC-A7</strong>, <strong>MDS-JB930</strong>, and <strong>TC-K679ES</strong>. IR transmission runs on a dedicated FreeRTOS task pinned to core 1; the onboard WS2812B RGB LED glows dim green for activity, flashes amber three times on Wi-Fi join, and flashes amber at 2 Hz during the 10-second mark warning.</p>
-    <p><img class="center-image" src="{{ '/assets/images/canoe/ir-board.png' | relative_url }}" alt="ESP32-S3 mini board used for Canoe Remote and Beam" style="max-width: 240px;"></p>
-    <p>Hardware wiring, S3 build instructions, and interactive previews: <strong><a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a></strong>. Full serial/TCP protocol: <strong><a href="{{ '/projects/canoe/ir/' | relative_url }}">protocol reference</a></strong>.</p>
+    <p>Built-in deck profiles include <strong>DTC-A7</strong>, <strong>MDS-JB930</strong>, and <strong>TC-K679ES</strong>.</p>
+    <p>Hardware wiring, S3 build instructions, protocol reference, and interactive previews: <strong><a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a></strong>.</p>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-mcp" aria-labelledby="cn-tab-mcp" hidden>

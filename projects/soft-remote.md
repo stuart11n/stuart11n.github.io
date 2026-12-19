@@ -41,7 +41,7 @@ card_wide: true
 
 ![All five Beam layouts side by side: RM-D70, RM-D33M, RM-J701, RM-D715, and RC-P5030](/assets/images/soft-remote/hero.png){: .center-image }
 
-Vintage audio decks almost never show up with their original remotes, and the replacement costs half as much as the deck. Beam is now part of [Canoe](/projects/canoe/) (`firmware/dat-ir-s3`) — there is no separate Go server, Raspberry Pi, or proxy. The entire web UI (all five phone-sized remotes, SVG logos, and IR code tables) is packed into flash and served directly by the **ESP32-S3** blaster at `http://canoe-ir.local/`.
+Vintage audio decks almost never show up with their original remotes, and the replacement costs half as much as the deck. The entire web UI (all five phone-sized remotes, SVG logos, and IR code tables) is packed into flash and served directly by the **ESP32-S3** blaster at `http://canoe-ir.local/`.
 
 Swipe left or right between decks, or tap a pill in the top bar. Holding a button repeats the command just like a physical remote, and an IR LED indicator in the status bar flashes on each transmit.
 
@@ -93,13 +93,6 @@ Kenwood CD player remote with play mode, 20-track keypad, peak search, A-B repea
   <iframe src="{{ '/assets/embeds/soft-remote/index.html' | relative_url }}?remote=rc-p5030&amp;v=3" title="Kenwood RC-P5030 web remote for the DP-5030 CD player" width="360" height="780" loading="lazy" style="display: block; width: 360px; max-width: none; height: 780px; border: 0; border-radius: 0; background: #050506; transform: scale(0.75); transform-origin: top left;"></iframe>
 </div>
 
-### How it works
-
-1. **Everything lives on the S3.** `pack_web.py` bundles `firmware/dat-ir-s3/web/` (HTML, CSS, SVG logos, icons, manifest) and the five remote profiles from `devices/*.json` into a single gzipped `PROGMEM` header (`web_assets.h`, ~48.5 KB in flash). There is no LittleFS image to upload and no external server to run.
-2. **Direct to the IR queue.** Each button looks up its `IR <protocol> <carrier_hz> <repeats> <frame_ms> <address> <command>` line in JavaScript and posts it as `text/plain` to `/api/send` (a relative URL with no hardcoded IP). The S3’s built-in `WebServer` on port **80** passes the line straight into the firmware’s `handle()` parser and onto the FreeRTOS TX queue — no TCP hop and no JSON parser on the microcontroller.
-3. **Dedicated TX core.** A FreeRTOS task pinned to **core 1** transmits bursts (Sony SIRC 12/15/20, NEC, and RC5) so Wi-Fi and HTTP never stretch mark/space timing. Core 0 serves HTTP (port **80**), [Canoe](/projects/canoe/#remote)’s TCP link (port **9750**, up to four concurrent clients), and USB CDC (**115200** baud) simultaneously.
-4. **Phone shortcut.** Open `http://canoe-ir.local/` (or the board’s DHCP IP) on any phone or browser on the same Wi-Fi network. Add it to the home screen for a full-screen remote with no browser chrome.
-
 ### Building the ESP32-S3
 
 ![ESP32-S3 mini board used for Beam and Canoe](/assets/images/canoe/ir-board.png){: .center-image style="max-width: 240px;" }
@@ -108,7 +101,7 @@ Kenwood CD player remote with play mode, 20-track keypad, peak search, A-B repea
 
 - **LOLIN / WeMos S3 Mini** (ESP32-S3, 4 MB flash)
 - **3-pin 940 nm IR transmitter module** (active-high, with onboard MOSFET driver)
-- **3-pin 38 kHz TSOP receiver** *(optional — for learning new codes and confirming TX in Canoe)*
+- **3-pin 38 kHz TSOP receiver** *(optional — e.g. TSOP38238, TSOP4838, or VS1838B; strictly for learning new remote codes in Canoe’s REMOTE log and confirming TX output, since `RX_MUTE_MS = 0` keeps it unmuted during/after sends)*
 
 #### Wiring
 
@@ -121,7 +114,15 @@ Kenwood CD player remote with play mode, 20-track keypad, peak search, A-B repea
 | TSOP **GND** *(optional)* | **GND** | |
 | TSOP **VCC** *(optional)* | **3.3 V** | Not 5 V — S3 GPIO is 3.3 V |
 
-Status uses the onboard **WS2812B RGB LED** on **GPIO 48**: dim green/cyan while idle or on activity, three amber flashes when Wi-Fi joins, and amber 2 Hz during Canoe’s mark warning (`WARN ON`).
+#### Status LED
+
+Status uses the onboard **WS2812B RGB LED** on **GPIO 48** (no external LEDs required):
+
+- **Dim cyan-green (blinking fast):** joining Wi-Fi.
+- **Dim cyan-green (blinking slow):** connected to USB.
+- **Dim cyan-green (brief flash):** IR command or RX activity (solid during `CARRIER` / `TEST`).
+- **Amber (3 flashes):** Wi-Fi connected.
+- **Full-brightness amber (2 Hz):** warning state (`WARN ON`), cleared by the next command other than `PING` (or `WARN OFF`).
 
 #### Firmware
 
@@ -141,6 +142,45 @@ Status uses the onboard **WS2812B RGB LED** on **GPIO 48**: dim green/cyan while
    arduino-cli compile --fqbn esp32:esp32:lolin_s3_mini:USBMode=hwcdc,CDCOnBoot=cdc firmware/dat-ir-s3
    arduino-cli upload -p <PORT> --fqbn esp32:esp32:lolin_s3_mini:USBMode=hwcdc,CDCOnBoot=cdc firmware/dat-ir-s3
    ```
-5. After reset, the board joins Wi-Fi (three amber flashes) and prints its IP on USB (`115200` baud). Open **`http://canoe-ir.local/`** in your browser.
+5. After reset, the board joins Wi-Fi (three amber flashes, TX power `11 dBm`) and prints `IR <ip>:9750  (canoe-ir.local) tx=11` over USB (`115200` baud). Wi-Fi stays on while USB is connected. Open **`http://canoe-ir.local/`** in your browser.
 
-For the full line protocol and `RX` learning notes, see **[Canoe IR blaster reference](/projects/canoe/ir/)**.
+### Using it from Canoe
+
+- Open **REMOTE** on the **Master** tab in [Canoe](/projects/canoe/), choose **WIFI** (`canoe-ir.local` or the board’s IP, port **9750** — up to four concurrent clients) or **COM** (`115200`), and pick a **Deck** profile (**Sony DTC-A7**, **Sony MDS-JB930**, **Sony TC-K679ES**, etc.).
+- Click **OPEN**, then **PING** — the board replies **PONG**.
+- Manual deck keys send a single burst without interrupting monitor playback.
+- During part playback or **SYNC REC**, track marks and part boundaries fire timed IR commands from the active profile. Profiles can delay **STOP** after **END ID** so the deck finishes writing.
+- To add or override deck profiles, place JSON files (same format as the built-ins) in Canoe’s app-data `devices` folder:
+  - **Windows:** `%APPDATA%\Canoe\devices`
+  - **macOS:** `~/Library/Application Support/Canoe/devices`
+  - **Linux:** `~/.config/Canoe/devices` (or `$XDG_CONFIG_HOME/Canoe/devices`)
+
+### Protocol reference {#protocol}
+
+All lines are LF-terminated (`\n`). Over HTTP, the web UI posts the same `IR …` line as `text/plain` to `/api/send` on port **80**, which feeds the same parser and dedicated core-1 TX queue directly without opening a TCP `9750` socket.
+
+**Host → blaster:**
+
+```text
+PING
+WIFI
+IR <protocol> <carrier_hz> <repeats> <frame_ms> <address> <command>
+WARN ON
+WARN OFF
+TEST
+CARRIER
+STOP
+```
+
+- **Protocols:** `sirc12`, `sirc15`, `sirc20`, `nec`, `rc5`
+- **Replies:** `PONG`, `WIFI st=<n> ssid=<name> ip=<ip> rssi=<dBm>`, `OK`, `ERR command|protocol|range|queue|carrier`
+- **Example (Sony SIRC12):** `IR sirc12 40000 5 45 28 62`
+- **Diagnostic commands:** `TEST` holds **GPIO 1** high for 3 s (DC, no carrier); `CARRIER` outputs a continuous 38 kHz beam until `STOP`.
+
+**Blaster → host (unsolicited RX):**
+
+```text
+RX <protocol> <address> <command>
+RX REPEAT
+RX UNKNOWN bits=<n> value=0x<hex>
+```
