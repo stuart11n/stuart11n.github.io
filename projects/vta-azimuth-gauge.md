@@ -24,15 +24,19 @@ You can download the model from [Printables](https://www.printables.com/model/18
 
 Use an average-height record, and check that the gauge sits flat on it.
 
-- **Azimuth:** look at the front edge of the gauge. Adjust until there is no light visible between the edges and the record.
-- **VTA:** adjust the arm height until both edges of the gauge are on the record surface.
+- Azimuth — look at the front edge of the gauge. Adjust until there is no light visible between the edges and the record.
+- VTA — adjust the arm height until both edges of the gauge are on the record surface.
 
 ## Notes
 
-- **Height:** the gauge is 17.1&nbsp;mm. This is the calculated loaded height at 2&nbsp;g, using the cartridge's published static compliance. For azimuth it works with any cartridge.
-- **VTA accuracy:** VTA depends on stylus deflection, which should be calculated or measured. The 17.1&nbsp;mm figure uses the published static compliance, which is nominal, and the 2&nbsp;g tracking force is also nominal. The gauge is 3D printed, so its VTA accuracy is nominal too.
-- **Mirror vs gauge:** it's clearly better than a mirror for setting azimuth. Its one limit is that it can't account for zenith angle. Doing that properly needs professional tools and experience. If your stylus is straight, the gauge is fine.
-- **Printing:** print with a precise Z height and use ironing for a smooth surface.
+This gauge assumes the AT-VM740xML.
+
+**For azimuth it works with any cartridge.**
+
+- Height — the gauge is 17.1&nbsp;mm. This is the calculated loaded height at 2&nbsp;g, using the cartridge's published static compliance.
+- VTA accuracy — VTA depends on stylus deflection, which should be calculated or measured. The 17.1&nbsp;mm figure uses the published static compliance, which is nominal, and the 2&nbsp;g tracking force is also nominal. The gauge is 3D printed, so its VTA accuracy is nominal too.
+- Mirror vs gauge — it's clearly better than a mirror for setting azimuth. Its one limit is that it can't account for zenith angle. Doing that properly needs professional tools and experience. If your stylus is straight, the gauge is fine.
+- Printing — print with a precise Z height and use ironing for a smooth surface.
 
 ## Using it with other cartridges
 
@@ -46,11 +50,11 @@ Deflection is the static compliance multiplied by the tracking force in dynes (1
 
 For example, the AT-VM740xML:
 
-- Static compliance: 20 × 10⁻⁶ cm/dyne
-- Tracking force: 2.0 g ≈ 1960 dynes
-- Deflection: 20 × 10⁻⁶ × 1960 = 0.0392 cm ≈ 0.39 mm
-- Catalog body height: 17.5 mm
-- Loaded height at 2.0 g: 17.5 − 0.39 ≈ 17.1 mm
+- Static compliance — 20 × 10⁻⁶ cm/dyne
+- Tracking force — 2.0 g ≈ 1960 dynes
+- Deflection — 20 × 10⁻⁶ × 1960 = 0.0392 cm ≈ 0.39 mm
+- Catalog body height — 17.5 mm
+- Loaded height at 2.0 g — 17.5 − 0.39 ≈ 17.1 mm
 
 If the static compliance isn't published, a deflection of about 0.3&nbsp;mm will get you close. You can also measure the deflection.
 
@@ -70,8 +74,8 @@ These use each cartridge's published static compliance, catalog body height and 
 
 ⚠️ **The Shure and Nagaoka rows are less reliable than the Audio-Technica ones:**
 
-- **Shure M97xE:** the 25&nbsp;µm/mN compliance comes from the manual and reviews, which don't say how it was measured. Sources disagree on the body height (15.6 or 16&nbsp;mm). The damping brush also carries part of the tracking force, so the force on the stylus is uncertain.
-- **Nagaoka MP-200:** these figures come from retailer listings, not a Nagaoka datasheet. The two retailers disagree on the height (18.0 or 18.6&nbsp;mm, the latter measured from the top edge to the stylus tip).
+- Shure M97xE — the 25&nbsp;µm/mN compliance comes from the manual and reviews, which don't say how it was measured. Sources disagree on the body height (15.6 or 16&nbsp;mm). The damping brush also carries part of the tracking force, so the force on the stylus is uncertain.
+- Nagaoka MP-200 — these figures come from retailer listings, not a Nagaoka datasheet. The two retailers disagree on the height (18.0 or 18.6&nbsp;mm, the latter measured from the top edge to the stylus tip).
 
 Measure these cartridges yourself rather than relying on the table.
 

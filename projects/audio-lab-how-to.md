@@ -77,20 +77,20 @@ Right-side tabs: **Control, Measure, Source, Tools**. Modes: **Y-T, X-Y, W&amp;F
 
 ![Audio Lab Y-T with Time / div, A/B Y, Auto scale, Measure, and the Y-T panel](/assets/images/turntable-audio/howto-controls-yt.png){: .center-image }
 
-- **Channels:** Click **A** or **B** to toggle (one must stay on); click the swatch for color. X-Y uses **X = A, Y = B**; W&amp;F reads **A** only; Spectrograph uses **Mix / A / B / A−B**.
-- **Auto scale:** Fits the plot; turn off to lock A and B to the same V/div.
-- **Measure:** Vpp, RMS, freq, period, duty, THD, peak, mag, span. Tabs: **A, B, Math**, plus Rigol **1 / 2** when SCPI is active.
-- **Audio:** Monitors the input through speakers (off by default).
-- **Cursors:** Draggable time (Y-T) or frequency (FFT/SG) cursors; deltas show in Measure. In **X-Y**, replaced by **Phase Aid** (green in phase, red past ~20°).
+- Channels — Click **A** or **B** to toggle (one must stay on); click the swatch for color. X-Y uses **X = A, Y = B**; W&amp;F reads **A** only; Spectrograph uses **Mix / A / B / A−B**.
+- Auto scale — Fits the plot; turn off to lock A and B to the same V/div.
+- Measure — Vpp, RMS, freq, period, duty, THD, peak, mag, span. Tabs — **A, B, Math**, plus Rigol **1 / 2** when SCPI is active.
+- Audio — Monitors the input through speakers (off by default).
+- Cursors — Draggable time (Y-T) or frequency (FFT/SG) cursors; deltas show in Measure. In **X-Y**, replaced by **Phase Aid** (green in phase, red past ~20°).
 
 ![Audio Lab Y-T with Cursors on and Measure showing Δt and ΔV](/assets/images/turntable-audio/howto-controls-cursors.png){: .center-image }
 
 #### Knobs
 
-- **Y-T:** **Time / div**, **A Y (V)**, **B Y (V)** (padlock locks B to A; Math forces lock), **Trig level** (Rise/Fall/Both, A/B).
-- **X-Y:** **Time / div** and **Y (V)**.
-- **FFT / Spectrograph:** **Max freq** and **dB range** (40–120 dB) or linear magnitude.
-- **W&amp;F:** No knobs; use **Standard, Carrier, Eccentricity, Range % FS**.
+- Y-T — **Time / div**, **A Y (V)**, **B Y (V)** (padlock locks B to A; Math forces lock), **Trig level** (Rise/Fall/Both, A/B).
+- X-Y — **Time / div** and **Y (V)**.
+- FFT / Spectrograph — **Max freq** and **dB range** (40–120 dB) or linear magnitude.
+- W&amp;F — No knobs; use **Standard, Carrier, Eccentricity, Range % FS**.
 
 ![Audio Lab Y-T with B Y unlocked from A](/assets/images/turntable-audio/howto-controls-yt-unlock.png){: .center-image }
 
@@ -98,29 +98,29 @@ Right-side tabs: **Control, Measure, Source, Tools**. Modes: **Y-T, X-Y, W&amp;F
 
 #### Coupling, Notch, Persist
 
-- **Coupling:** **AC** removes DC offset; **DC** keeps it. Disabled in W&amp;F.
-- **Notch:** **Off, Band-stop** (50/60/120 Hz presets or manual **Freq**), or **Band-pass**; **Width** sets Q (higher = narrower). Disabled in W&amp;F.
-- **Persist:** Y-T, X-Y, and FFT (accordion, starts closed): **Off, Lo, Hi**, or custom slots 1–5.
+- Coupling — **AC** removes DC offset; **DC** keeps it. Disabled in W&amp;F.
+- Notch — **Off, Band-stop** (50/60/120 Hz presets or manual **Freq**), or **Band-pass**; **Width** sets Q (higher = narrower). Disabled in W&amp;F.
+- Persist — Y-T, X-Y, and FFT (accordion, starts closed) — **Off, Lo, Hi**, or custom slots 1–5.
 
 ![Audio Lab Notch on Band-stop at 60 Hz with Freq and Width sliders](/assets/images/turntable-audio/howto-controls-notch.png){: .center-image }
 
 #### FFT
 
-- **Interpolation:** Off, Sin(x)/x, Oversample (also on Y-T and X-Y).
-- **Magnitude:** Linear, dB, or **Pink EQ** (+3 dB/oct so pink noise reads flat).
-- **X axis:** Log (20 Hz–max) or Linear (0–max).
-- **Average:** Off, Low, High.
-- **Color grade:** DPX-style density fill (hides the live stroke).
-- **Peak labels:** **Off, A, B**.
+- Interpolation — Off, Sin(x)/x, Oversample (also on Y-T and X-Y).
+- Magnitude — Linear, dB, or **Pink EQ** (+3 dB/oct so pink noise reads flat).
+- X axis — Log (20 Hz–max) or Linear (0–max).
+- Average — Off, Low, High.
+- Color grade — DPX-style density fill (hides the live stroke).
+- Peak labels — **Off, A, B**.
 
 ![Audio Lab FFT with Magnitude dB, Log X, Average Off, Max freq and dB range](/assets/images/turntable-audio/howto-controls-fft.png){: .center-image }
 
 #### Spectrograph
 
-- **Y axis:** Lin, Log, Mel, Bark.
-- **Channel:** Mix, A, B, A−B.
-- **Sharp:** Frequency reassignment for thinner ridges.
-- **Scrub:** 10× strip (~45 s) under the 4.5 s main window; dragging pauses scroll (**Resume** or **P** to return).
+- Y axis — Lin, Log, Mel, Bark.
+- Channel — Mix, A, B, A−B.
+- Sharp — Frequency reassignment for thinner ridges.
+- Scrub — 10× strip (~45 s) under the 4.5 s main window; dragging pauses scroll (**Resume** or **P** to return).
 
 ![Audio Lab Spectrograph with Y axis, Channel, Sharp, and the 10× scrub overview](/assets/images/turntable-audio/howto-controls-sg.png){: .center-image }
 
@@ -130,10 +130,10 @@ Generates the matching stimulus and displays live spectrum plus sticky A/B readi
 
 ![Audio Lab Analyzer THD / THD+N split view on the 4% THD demo](/assets/images/turntable-audio/howto-analyzer-thd.png){: .center-image }
 
-- **THD / THD+N:** 1 kHz at −1 dBFS, unweighted or A-weighted (A and B).
-- **IMD:** **SMPTE** (60 Hz + 7 kHz, 4:1) or **CCIF** (19 + 20 kHz, needs ≥ 44.1 kHz) (A and B).
-- **Crosstalk:** 1 kHz on one channel, **L→R** or **R→L** (quiet vs driven, dB).
-- **Dynamic Range:** AES17 1 kHz at −60 dBFS, notched, unweighted or A-weighted, referenced to the measured tone (A and B).
+- THD / THD+N — 1 kHz at −1 dBFS, unweighted or A-weighted (A and B).
+- IMD — **SMPTE** (60 Hz + 7 kHz, 4:1) or **CCIF** (19 + 20 kHz, needs ≥ 44.1 kHz) (A and B).
+- Crosstalk — 1 kHz on one channel, **L→R** or **R→L** (quiet vs driven, dB).
+- Dynamic Range — AES17 1 kHz at −60 dBFS, notched, unweighted or A-weighted, referenced to the measured tone (A and B).
 
 ![Audio Lab Analyzer IMD SMPTE on the IMD demo](/assets/images/turntable-audio/howto-analyzer-imd.png){: .center-image }
 
@@ -219,9 +219,9 @@ Set tracking force and anti-skate first. Use a test record with **left-only** an
 
 Dual-channel generator on the **IO playback** device. Keeps running across display modes; Analyzer, MCP `lab_tone`, or Monitor takes over the DAC when started.
 
-- Per channel: wave, freq, amp (Vpp), offset, phase, Cont/Mod/Sweep/Burst, invert, OUT On.
-- Shared: freq/amp coupling, L/R/CH1/CH2/Mix routing, master level, Align phase, Copy CH2, Y-T/X-Y preview.
-- Quick loopback: CH1 **Sine**, **1000 Hz**, Amp **2.0 Vpp** (full scale) or lower, **OUT On**, **Start**. (Analyzer uses Source/IO **Level**: `0 / −10 / −20 dB`.)
+- Per channel — wave, freq, amp (Vpp), offset, phase, Cont/Mod/Sweep/Burst, invert, OUT On.
+- Shared — freq/amp coupling, L/R/CH1/CH2/Mix routing, master level, Align phase, Copy CH2, Y-T/X-Y preview.
+- Quick loopback — CH1 **Sine**, **1000 Hz**, Amp **2.0 Vpp** (full scale) or lower, **OUT On**, **Start**. (Analyzer uses Source/IO **Level** — `0 / −10 / −20 dB`.)
 
 ### SCPI scope
 
@@ -293,11 +293,11 @@ Something you can hand an agent:
 
 What that turns into:
 
-- **`lab_get`** / **`lab_measure`**: read state, list outputs, confirm signal.
-- **`lab_tone`**: play test tones on the chosen output.
-- **`lab_set`**: switch display and analyzer settings.
-- **`lab_analyzer`**: run THD, IMD, crosstalk, and dynamic range.
-- **`lab_capture`**: save each test as CSV in the exports folder.
+- `lab_get` / `lab_measure` — read state, list outputs, confirm signal.
+- `lab_tone` — play test tones on the chosen output.
+- `lab_set` — switch display and analyzer settings.
+- `lab_analyzer` — run THD, IMD, crosstalk, and dynamic range.
+- `lab_capture` — save each test as CSV in the exports folder.
 
 #### Example: Spectrograph, then a Y-T tone check
 

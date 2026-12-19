@@ -1,0 +1,16 @@
+---
+description: Website bullet lists use an em dash after the label
+alwaysApply: true
+---
+
+# Bullet lists
+
+In any bullet list on this website, put the label in normal weight and follow it with an em dash.
+
+```markdown
+- Azimuth — look at the front edge of the gauge.
+```
+
+Or break the list into subsections with headers.
+
+This applies to Markdown lists and HTML `<li>` items.

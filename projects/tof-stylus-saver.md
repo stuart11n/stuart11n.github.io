@@ -31,9 +31,9 @@ The Shelly switches mains voltage. If you are not comfortable working with line 
 
 The sensor reports distance in millimeters. The tonearm is the object that moves into range. The firmware logic is intentionally simple:
 
-- **Turning off:** when the reading stays under 40&nbsp;mm for 8 consecutive samples, the relay opens and the turntable stops.
-- **Turning back on:** when the reading stays over 40&nbsp;mm for 10 consecutive samples, the relay closes again.
-- **Smoothing:** readings are averaged, and the sensor is polled about every 40&nbsp;ms.
+- Turning off — when the reading stays under 40&nbsp;mm for 8 consecutive samples, the relay opens and the turntable stops.
+- Turning back on — when the reading stays over 40&nbsp;mm for 10 consecutive samples, the relay closes again.
+- Smoothing — readings are averaged, and the sensor is polled about every 40&nbsp;ms.
 
 The board LED lights whenever the raw reading is under 40&nbsp;mm (without filtering), so you can confirm the sensor is seeing the arm.
 
@@ -132,10 +132,10 @@ The Shelly script from the [Stylus Saver](/projects/stylus-saver/) page can run 
 
 ### What you'll get
 
-- **On startup:** a message with the device name and total run-time so far. If the total cannot be read, you receive one alert and the script retries every 30 seconds.
-- **Each time the total crosses a multiple of `intervalHours`:** a message with the updated total. This is evaluated when run-time is saved, so the notification may arrive up to an hour late.
-- **After `notificationDelay`:** a warning that the device has been running too long.
-- **After `powerOffDelay`:** the Shelly switches the turntable off and sends a “powered off” message.
+- On startup — a message with the device name and total run-time so far. If the total cannot be read, you receive one alert and the script retries every 30 seconds.
+- Each time the total crosses a multiple of `intervalHours` — a message with the updated total. This is evaluated when run-time is saved, so the notification may arrive up to an hour late.
+- After `notificationDelay` — a warning that the device has been running too long.
+- After `powerOffDelay` — the Shelly switches the turntable off and sends a “powered off” message.
 
 Run-time is written to Number 200 after each hour of running and when the turntable stops. A failed save stays buffered in memory and retries after a minute so a brief network glitch does not lose hours. The total resumes from the last saved value across restarts.
 

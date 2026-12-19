@@ -57,7 +57,7 @@ The idle screen uses the same pipeline: Open-Meteo for weather, optional radar, 
 - A **jailbroken Kindle** with **KUAL** and **FBInk**. Settings include Paperwhite 5, 6, and 7 screen sizes. I mount mine on its side with the USB port on the left.
 - A **Raspberry Pi** on the LAN. The board I tested is an original 2011 Pi 1 Model B (ARMv6, Raspberry Pi OS Legacy Lite armhf). If that can keep up, a newer Pi has plenty of headroom.
 - A **USB microphone**, or any other ALSA capture device.
-- Optional: a SolarEdge inverter on Modbus TCP, used only for the idle screen.
+- Optional — a SolarEdge inverter on Modbus TCP, used only for the idle screen.
 
 ### Software
 

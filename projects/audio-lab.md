@@ -110,11 +110,11 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
     </ul>
     <h3>Input and export</h3>
     <ul>
-      <li><strong>Source:</strong> Live, Example, or looped <strong>FILE</strong> (WAV, FLAC, MP3); per-device <strong>Max Input Level</strong> (dBV at 0 dBFS); <strong>Channel B trim</strong> (−10 to +10 samples)</li>
-      <li><strong>Dual channel:</strong> independent A/B enable, color, and lockable Y scale (X-Y maps X = A, Y = B)</li>
-      <li><strong>IO / Tools:</strong> playback device, Analyzer/MCP tone <strong>Level</strong>, monitor <strong>Audio</strong>, optional Rigol <strong>SCPI scope</strong></li>
-      <li><strong>Signal conditioning:</strong> AC/DC coupling; band-stop / band-pass notch (freq, Q)</li>
-      <li><strong>Export:</strong> PNG plot crop (Ctrl/Cmd+S) and WebM (AV1) video</li>
+      <li>Source — Live, Example, or looped <strong>FILE</strong> (WAV, FLAC, MP3); per-device <strong>Max Input Level</strong> (dBV at 0 dBFS); <strong>Channel B trim</strong> (−10 to +10 samples)</li>
+      <li>Dual channel — independent A/B enable, color, and lockable Y scale (X-Y maps X = A, Y = B)</li>
+      <li>IO / Tools — playback device, Analyzer/MCP tone <strong>Level</strong>, monitor <strong>Audio</strong>, optional Rigol <strong>SCPI scope</strong></li>
+      <li>Signal conditioning — AC/DC coupling; band-stop / band-pass notch (freq, Q)</li>
+      <li>Export — PNG plot crop (Ctrl/Cmd+S) and WebM (AV1) video</li>
     </ul>
   </div>
 
@@ -122,8 +122,8 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
     <h3>Y-T</h3>
     <ul>
       <li>Time/div, auto or manual V/div (A/B lockable)</li>
-      <li><strong>Trigger:</strong> rising, falling, or either; source A/B; level</li>
-      <li><strong>Math:</strong> Off, A+B, A−B, A×B, A÷B</li>
+      <li>Trigger — rising, falling, or either; source A/B; level</li>
+      <li>Math — Off, A+B, A−B, A×B, A÷B</li>
       <li>Interpolation (Off, Sin(x)/x, Oversample) and <strong>Persist</strong> (Off, Lo, Hi, custom 1–5)</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-controls-yt.png' | relative_url }}" alt="Audio Lab Y-T with Time / div, A/B Y, Auto scale, and the Control panel"></p>
@@ -133,7 +133,7 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
     <h3>X-Y</h3>
     <ul>
       <li>Independent time window, Y scale, and phosphor persist</li>
-      <li><strong>Phase Aid:</strong> chord through the figure, color-coded for in-phase vs out-of-phase</li>
+      <li>Phase Aid — chord through the figure, color-coded for in-phase vs out-of-phase</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-azimuth-xy.png' | relative_url }}" alt="Audio Lab X-Y with Phase Aid on a fat azimuth ellipse"></p>
   </div>
@@ -141,11 +141,11 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
   <div class="tabs__panel" role="tabpanel" id="al-panel-fft" aria-labelledby="al-tab-fft" hidden>
     <h3>FFT</h3>
     <ul>
-      <li>Magnitude: <strong>Linear</strong>, <strong>dB</strong>, or <strong>Pink</strong> (+3 dB/oct); X axis: <strong>Linear</strong> or <strong>Log</strong></li>
-      <li>Averaging: Off, Low, High; interpolation: Off, Sin(x)/x, Oversample</li>
-      <li><strong>Color grade:</strong> DPX-style density fill (hides the live stroke; separate from Persist)</li>
-      <li>Peak labels: <strong>Off, A, B</strong>; peak-frequency readout</li>
-      <li>Size (shared with Spectrograph): <strong>2k, 8k, 16k, 32k</strong> (default 2k)</li>
+      <li>Magnitude — <strong>Linear</strong>, <strong>dB</strong>, or <strong>Pink</strong> (+3 dB/oct); X axis — <strong>Linear</strong> or <strong>Log</strong></li>
+      <li>Averaging — Off, Low, High; interpolation — Off, Sin(x)/x, Oversample</li>
+      <li>Color grade — DPX-style density fill (hides the live stroke; separate from Persist)</li>
+      <li>Peak labels — <strong>Off, A, B</strong>; peak-frequency readout</li>
+      <li>Size (shared with Spectrograph) — <strong>2k, 8k, 16k, 32k</strong> (default 2k)</li>
       <li>Scroll to zoom, drag a box to zoom (cursors off), double-click or Reset for full span</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-controls-fft.png' | relative_url }}" alt="Audio Lab FFT with Magnitude dB, Log X, and Average Off"></p>
@@ -155,8 +155,8 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
     <h3>Spectrograph</h3>
     <ul>
       <li>~25 columns/s (~4.5 s main window), independent of window width and sample rate</li>
-      <li>Y axis: <strong>Linear, Log, Mel, Bark</strong>; Channel: <strong>Mix, Left, Right, Diff</strong></li>
-      <li><strong>Sharp:</strong> frequency reassignment for tighter ridges</li>
+      <li>Y axis — <strong>Linear, Log, Mel, Bark</strong>; Channel — <strong>Mix, Left, Right, Diff</strong></li>
+      <li>Sharp — frequency reassignment for tighter ridges</li>
       <li>Scrub strip (~45 s history); dragging pauses live scroll</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-controls-sg.png' | relative_url }}" alt="Audio Lab Spectrograph with Y axis, Channel, Sharp, and the scrub overview"></p>
@@ -165,10 +165,10 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
   <div class="tabs__panel" role="tabpanel" id="al-panel-wf" aria-labelledby="al-panel-wf" hidden>
     <h3>Wow and flutter</h3>
     <ul>
-      <li>Standards: <strong>DIN, JIS, NAB, CCIR, AES 2σ, Unweighted</strong></li>
-      <li>Carriers: <strong>Auto, 3150, 3000, 1000 Hz</strong>; Eccentricity notch: <strong>Off, 33⅓, 45 RPM</strong></li>
-      <li>Range: Auto, <strong>0.1%, 0.3%, 1%, 3%</strong></li>
-      <li>Readouts: weighted %, wow, flutter, peak hold, carrier lock, level</li>
+      <li>Standards — <strong>DIN, JIS, NAB, CCIR, AES 2σ, Unweighted</strong></li>
+      <li>Carriers — <strong>Auto, 3150, 3000, 1000 Hz</strong>; Eccentricity notch — <strong>Off, 33⅓, 45 RPM</strong></li>
+      <li>Range — Auto, <strong>0.1%, 0.3%, 1%, 3%</strong></li>
+      <li>Readouts — weighted %, wow, flutter, peak hold, carrier lock, level</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-wf-turntable.png' | relative_url }}" alt="Audio Lab W&amp;F on DIN, 3150 Hz, eccentricity 33"></p>
   </div>
@@ -177,10 +177,10 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
     <h3>Analyzer</h3>
     <p>AES17-style tests with a built-in stimulus generator and live spectrum. THD, THD+N, IMD, and Dynamic Range report channels A and B separately.</p>
     <ul>
-      <li><strong>THD / THD+N:</strong> 1 kHz at −1 dBFS, unweighted or A-weighted</li>
-      <li><strong>IMD:</strong> <strong>SMPTE</strong> (60 Hz + 7 kHz, 4:1) or <strong>CCIF</strong> (19 + 20 kHz; needs ≥ 44.1 kHz)</li>
-      <li><strong>Crosstalk:</strong> 1 kHz on one channel, <strong>L→R</strong> or <strong>R→L</strong>, quiet vs driven in dB</li>
-      <li><strong>Dynamic Range:</strong> AES17 1 kHz at −60 dBFS, notched, unweighted or A-weighted, referenced to the measured tone (sine RMS)</li>
+      <li>THD / THD+N — 1 kHz at −1 dBFS, unweighted or A-weighted</li>
+      <li>IMD — <strong>SMPTE</strong> (60 Hz + 7 kHz, 4:1) or <strong>CCIF</strong> (19 + 20 kHz; needs ≥ 44.1 kHz)</li>
+      <li>Crosstalk — 1 kHz on one channel, <strong>L→R</strong> or <strong>R→L</strong>, quiet vs driven in dB</li>
+      <li>Dynamic Range — AES17 1 kHz at −60 dBFS, notched, unweighted or A-weighted, referenced to the measured tone (sine RMS)</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-analyzer-thd.png' | relative_url }}" alt="Audio Lab Analyzer THD / THD+N"></p>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-analyzer-xtalk.png' | relative_url }}" alt="Audio Lab Analyzer Crosstalk L→R"></p>
@@ -190,10 +190,10 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
     <h3>AWG</h3>
     <p>Dual-channel generator (~<strong>0.1 Hz–20 kHz</strong>) on the IO playback device, with Y-T or X-Y CRT preview.</p>
     <ul>
-      <li><strong>Waves:</strong> sine, square, triangle, ramp up/down, pulse, noise, pink, DC, sinc, exp rise/fall, Gaussian, ECG</li>
-      <li><strong>Modes:</strong> Continuous, Modulation (AM/FM/PM/PWM/FSK), Sweep (lin/log), Burst (N-cycle/infinite)</li>
-      <li><strong>Per channel:</strong> amplitude (Vpp), offset, phase, duty/symmetry, invert, OUT On</li>
-      <li><strong>Routing:</strong> freq/amp couple (½×/1×/2×), L/R/CH1/CH2/Mix, master level, Align phase, Copy CH2</li>
+      <li>Waves — sine, square, triangle, ramp up/down, pulse, noise, pink, DC, sinc, exp rise/fall, Gaussian, ECG</li>
+      <li>Modes — Continuous, Modulation (AM/FM/PM/PWM/FSK), Sweep (lin/log), Burst (N-cycle/infinite)</li>
+      <li>Per channel — amplitude (Vpp), offset, phase, duty/symmetry, invert, OUT On</li>
+      <li>Routing — freq/amp couple (½×/1×/2×), L/R/CH1/CH2/Mix, master level, Align phase, Copy CH2</li>
       <li>Keeps running across display modes; Analyzer, MCP tone, or Monitor takes over the DAC when started</li>
     </ul>
   </div>
@@ -201,8 +201,8 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
   <div class="tabs__panel" role="tabpanel" id="al-panel-measure" aria-labelledby="al-tab-measure" hidden>
     <h3>Measure and cursors</h3>
     <ul>
-      <li>Channel tabs: <strong>A, B, Math</strong> (plus Rigol <strong>1 / 2</strong> when SCPI is configured)</li>
-      <li>Readouts: <strong>Vpp, RMS, Freq, Period, Duty, THD, Peak, Mag, Span</strong>, plus cursor <strong>XA/XB/ΔX</strong> and <strong>YA/YB/ΔY</strong></li>
+      <li>Channel tabs — <strong>A, B, Math</strong> (plus Rigol <strong>1 / 2</strong> when SCPI is configured)</li>
+      <li>Readouts — <strong>Vpp, RMS, Freq, Period, Duty, THD, Peak, Mag, Span</strong>, plus cursor <strong>XA/XB/ΔX</strong> and <strong>YA/YB/ΔY</strong></li>
       <li>Draggable cursors on Y-T (X and Y), FFT, and Spectrograph</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-controls-cursors.png' | relative_url }}" alt="Audio Lab Y-T with Cursors on and Measure showing Δt and ΔV"></p>
@@ -221,7 +221,7 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
       <li>Read state, peak labels, Analyzer (A/B), and SCPI snapshots</li>
       <li>Change modes, settings, sources (live, demo, WAV/FLAC/MP3), MCP tone, Analyzer, and Rigol SCPI</li>
       <li>Capture plot <strong>PNG</strong> or live <strong>CSV / WAV</strong></li>
-      <li>Tools: <code>lab_get</code>, <code>lab_set</code>, <code>lab_measure</code>, <code>lab_source</code>, <code>lab_tone</code>, <code>lab_analyzer</code>, <code>lab_scpi</code>, <code>lab_capture</code>, <code>lab_help</code></li>
+      <li>Tools — <code>lab_get</code>, <code>lab_set</code>, <code>lab_measure</code>, <code>lab_source</code>, <code>lab_tone</code>, <code>lab_analyzer</code>, <code>lab_scpi</code>, <code>lab_capture</code>, <code>lab_help</code></li>
     </ul>
   </div>
 

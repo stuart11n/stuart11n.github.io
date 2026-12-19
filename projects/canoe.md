@@ -46,11 +46,11 @@ When you have multiple copies of the same mix or broadcast, Canoe aligns them by
 
 ![Canoe Master bar with SYNC REC, STOP, part buttons 01 and 02, SELECTED, MARK, VFD clock, and spectrogram jog strip showing track marks](/assets/images/canoe/master-jog.png){: .center-image }
 
-- **Compare & repair:** audio-aligned matching, generation ranking, codec fingerprinting, spectrogram, declip, gap repair, FM cleanup, and FLAC export
-- **Capture:** line-in, loopback, or per-app capture (license) to FLAC with auto-trim and 20 s quiet auto-stop
-- **Master:** split programs for DAT, MiniDisc, cassette, or CD with live faded playback, track marks, and **Adaptive** (license) cuts
-- **SYNC REC & Beam:** drive decks over IR (Wi-Fi or USB) with pre-roll and timed track marks
-- **Label:** printable J-cards, CD booklets, and shell/cartridge sticker PDFs
+- Compare & repair — audio-aligned matching, generation ranking, codec fingerprinting, spectrogram, declip, gap repair, FM cleanup, and FLAC export
+- Capture — line-in, loopback, or per-app capture (license) to FLAC with auto-trim and 20 s quiet auto-stop
+- Master — split programs for DAT, MiniDisc, cassette, or CD with live faded playback, track marks, and **Adaptive** (license) cuts
+- SYNC REC & Beam — drive decks over IR (Wi-Fi or USB) with pre-roll and timed track marks
+- Label — printable J-cards, CD booklets, and shell/cartridge sticker PDFs
 
 ![Example 5-panel Compact Cassette J-card rendered by Canoe in the Sunset theme with City motif, cover on the front panel, and Side A and Side B track lists](/assets/images/canoe/cassette-sunset-city.png){: .center-image }
 
@@ -111,15 +111,15 @@ Runs locally on Windows and macOS (Apple Silicon). 44.1 kHz export and core brow
     <h3>Export &amp; monitor</h3>
     <p><img class="center-image" src="{{ '/assets/images/canoe/steps.png' | relative_url }}" alt="Steps panel: Candidate, Mark In and Mark Out buttons, Length, Fade 10 s, Steps with FM toggle, Create sample rates, and Process"></p>
     <ul>
-      <li><strong><code>MARK IN</code> / <code>MARK OUT</code></strong> (license): trim start/end with fades.</li>
-      <li><strong>Length &amp; fade:</strong> presets for 120 / 90 / 60 min (or Clear for full file); 1–30 s fade (default 10 s).</li>
-      <li><strong>Create:</strong> 32, 44.1, and 48 kHz FLAC (44.1 kHz free; 32/48 kHz require a license).</li>
-      <li><strong>FM override</strong> (license): forces FM mode when the 19 kHz pilot is already gone.</li>
+      <li><code>MARK IN</code> / <code>MARK OUT</code> (license) — trim start/end with fades.</li>
+      <li>Length &amp; fade — presets for 120 / 90 / 60 min (or Clear for full file); 1–30 s fade (default 10 s).</li>
+      <li>Create — 32, 44.1, and 48 kHz FLAC (44.1 kHz free; 32/48 kHz require a license).</li>
+      <li>FM override (license) — forces FM mode when the 19 kHz pilot is already gone.</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/canoe/monitor.png' | relative_url }}" alt="Monitor bar with the spectrogram jog strip: Output, Exclusive, A / 32 / 44.1 / 48, Stop, Match, and a playhead at 00:13:00"></p>
     <ul>
-      <li><strong>Output:</strong> select device; <strong>Exclusive</strong> (license) enables WASAPI bit-perfect playback on Windows. <strong>Awake</strong> (license) prevents sleep.</li>
-      <li><strong>Compare:</strong> switch live between wells <strong>A</strong>–<strong>D</strong> and rendered <strong>32 / 44.1 / 48</strong> FLACs; <strong>Match</strong> aligns playback levels.</li>
+      <li>Output — select device; <strong>Exclusive</strong> (license) enables WASAPI bit-perfect playback on Windows. <strong>Awake</strong> (license) prevents sleep.</li>
+      <li>Compare — switch live between wells <strong>A</strong>–<strong>D</strong> and rendered <strong>32 / 44.1 / 48</strong> FLACs; <strong>Match</strong> aligns playback levels.</li>
       <li><strong>MASTER</strong> sends the selected render straight to the Master file list.</li>
     </ul>
   </div>
@@ -129,12 +129,12 @@ Runs locally on Windows and macOS (Apple Silicon). 44.1 kHz export and core brow
     <p>Arrange WAV or FLAC files in play order, split to fit a target medium, and play parts live with fades before writing anything to disk.</p>
     <p><img class="center-image" src="{{ '/assets/images/canoe/program.png' | relative_url }}" alt="Canoe Master with Artist/Title/Date, file list, Track List, medium target logos, planned parts, REMOTE strip, and monitor jog"></p>
     <ul>
-      <li><strong>Files &amp; marks:</strong> Add, reorder, or drag in files. <strong>CUE</strong> imports <code>.cue</code> sheets or timestamp lists; <strong>MARK</strong> (license) adds a mark at the jog. Marks save beside the source.</li>
-      <li><strong>Medium targets:</strong> DAT (60/120/180 min, or 120/240/360 at 32 kHz LP), MiniDisc (74/80), cassette (60/80/90, halved per side), or CD (74/90).</li>
-      <li><strong>Splitting:</strong> <strong>Fixed</strong> cuts on the clock; <strong>Adaptive</strong> (license) shifts cuts to quiet spots or mix points. Fade 1–30 s.</li>
-      <li><strong>Parts:</strong> Numbered chips play live parts (including WASAPI Exclusive on Windows when enabled). MCP <code>canoe_program_write</code> writes <code>name-01.flac</code>, … plus <code>.tracks</code>.</li>
-      <li><strong>REMOTE &amp; SYNC REC</strong> (license): Connect to <a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a> over <strong>WIFI</strong> (port 9750) or <strong>COM</strong>. Armed, the next play sends <strong>REC</strong>, runs pre-roll silence (0–1 s disc, 1–30 s tape), then plays with timed track marks. Master locks until <strong>END ID</strong> → <strong>STOP</strong> finishes or you click <strong>STOP</strong> three times.</li>
-      <li><strong>Lamps:</strong> On DAT targets, <strong>AUTO ID</strong> flashes yellow after arming <strong>SYNC REC</strong> (plus <strong>LP</strong> at 32 kHz). Within 1–10 s of a timed IR mark, the REMOTE strip and blaster LED flash amber.</li>
+      <li>Files &amp; marks — Add, reorder, or drag in files. <strong>CUE</strong> imports <code>.cue</code> sheets or timestamp lists; <strong>MARK</strong> (license) adds a mark at the jog. Marks save beside the source.</li>
+      <li>Medium targets — DAT (60/120/180 min, or 120/240/360 at 32 kHz LP), MiniDisc (74/80), cassette (60/80/90, halved per side), or CD (74/90).</li>
+      <li>Splitting — <strong>Fixed</strong> cuts on the clock; <strong>Adaptive</strong> (license) shifts cuts to quiet spots or mix points. Fade 1–30 s.</li>
+      <li>Parts — Numbered chips play live parts (including WASAPI Exclusive on Windows when enabled). MCP <code>canoe_program_write</code> writes <code>name-01.flac</code>, … plus <code>.tracks</code>.</li>
+      <li>REMOTE &amp; SYNC REC (license) — Connect to <a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a> over <strong>WIFI</strong> (port 9750) or <strong>COM</strong>. Armed, the next play sends <strong>REC</strong>, runs pre-roll silence (0–1 s disc, 1–30 s tape), then plays with timed track marks. Master locks until <strong>END ID</strong> → <strong>STOP</strong> finishes or you click <strong>STOP</strong> three times.</li>
+      <li>Lamps — On DAT targets, <strong>AUTO ID</strong> flashes yellow after arming <strong>SYNC REC</strong> (plus <strong>LP</strong> at 32 kHz). Within 1–10 s of a timed IR mark, the REMOTE strip and blaster LED flash amber.</li>
     </ul>
   </div>
 
@@ -148,12 +148,12 @@ Runs locally on Windows and macOS (Apple Silicon). 44.1 kHz export and core brow
       </div>
       <div class="media-split__body">
         <ul>
-          <li><strong>DAT:</strong> J-card + adhesive face (62 × 43 mm) and spine (62 × 6.5 mm) labels.</li>
-          <li><strong>MiniDisc:</strong> J-card + cartridge labels (36 × 53 mm / 60 × 3 mm) + slide case labels (72 × 54 mm).</li>
-          <li><strong>Compact Cassette:</strong> J-card + Side A/B shell labels (88.9 × 40.919 mm, NAC CL12 with window cutout).</li>
-          <li><strong>CD:</strong> Tray card + 240 × 120 mm bi-fold front insert.</li>
-          <li><strong>Spread tracks:</strong> Adds a second fold-out panel on cassette/MiniDisc (5-panel card) or two columns on CD so long track lists stay readable.</li>
-          <li><strong>Styling:</strong> Eight themes (Air, Dawn, Sunset, Goa, GOK, Night, Navy, Slate), ten motifs (Sweep, Disc, Ring, Wave, Ridge, Mandala, City, Stars, Theme, None), custom color swatches, and <strong>Contrast spine</strong>.</li>
+          <li>DAT — J-card + adhesive face (62 × 43 mm) and spine (62 × 6.5 mm) labels.</li>
+          <li>MiniDisc — J-card + cartridge labels (36 × 53 mm / 60 × 3 mm) + slide case labels (72 × 54 mm).</li>
+          <li>Compact Cassette — J-card + Side A/B shell labels (88.9 × 40.919 mm, NAC CL12 with window cutout).</li>
+          <li>CD — Tray card + 240 × 120 mm bi-fold front insert.</li>
+          <li>Spread tracks — Adds a second fold-out panel on cassette/MiniDisc (5-panel card) or two columns on CD so long track lists stay readable.</li>
+          <li>Styling — Eight themes (Air, Dawn, Sunset, Goa, GOK, Night, Navy, Slate), ten motifs (Sweep, Disc, Ring, Wave, Ridge, Mandala, City, Stars, Theme, None), custom color swatches, and <strong>Contrast spine</strong>.</li>
         </ul>
       </div>
     </div>
@@ -189,10 +189,10 @@ Runs locally on Windows and macOS (Apple Silicon). 44.1 kHz export and core brow
     <h3>Beam</h3>
     <p>Canoe drives tape and MiniDisc decks over IR via a <strong>canoe-ir</strong> board (LOLIN S3 Mini), connected over <strong>WIFI</strong> (<code>canoe-ir.local:9750</code>) or <strong>COM</strong> (115200). Both links run at once.</p>
     <ul>
-      <li><strong>Manual transport:</strong> Send deck keys from Master’s REMOTE strip without interrupting playback.</li>
-      <li><strong>SYNC REC &amp; marks:</strong> Starts recording, runs pre-roll (with auto-unpause for MiniDisc decks), and fires timed track marks, <strong>END ID</strong>, and <strong>STOP</strong>.</li>
-      <li><strong>Learn &amp; confirm:</strong> Optional 38 kHz TSOP receiver logs handheld remote codes and echoes TX bursts.</li>
-      <li><strong>Phone remotes:</strong> The same board hosts <strong><a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a></strong> on port <strong>80</strong> (<code>http://canoe-ir.local/</code>) alongside Canoe.</li>
+      <li>Manual transport — Send deck keys from Master’s REMOTE strip without interrupting playback.</li>
+      <li>SYNC REC &amp; marks — Starts recording, runs pre-roll (with auto-unpause for MiniDisc decks), and fires timed track marks, <strong>END ID</strong>, and <strong>STOP</strong>.</li>
+      <li>Learn &amp; confirm — Optional 38 kHz TSOP receiver logs handheld remote codes and echoes TX bursts.</li>
+      <li>Phone remotes — The same board hosts <strong><a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a></strong> on port <strong>80</strong> (<code>http://canoe-ir.local/</code>) alongside Canoe.</li>
     </ul>
     <p>Built-in profiles: <strong>DTC-A7</strong>, <strong>MDS-JB930</strong>, and <strong>TC-K679ES</strong>. Wiring, Wi-Fi setup, protocol, and previews: <strong><a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a></strong>.</p>
   </div>

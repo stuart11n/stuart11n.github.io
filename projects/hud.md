@@ -128,9 +128,9 @@ MSFS 2024 gets an in-game toolbar panel named **S16N HUD**, delivered as a Commu
 A script that ships with the app adds **S16N_*** actions. Bind them to a button or encoder in SPAD; they call the [Local HTTP API](#local-http-api), so the desktop app must be running.
 
 - The installer offers **Install SPAD.neXt actions** when SPAD.neXt is installed. The **Install** tab has the same card and warns when the script on disk is outdated. Restart SPAD.neXt after installing or updating the script.
-- **Looks:** `S16N_Look_Neutral`, `S16N_Look_Light`, `S16N_Look_Dark`, `S16N_Look_Nocturnal`, and `S16N_Look_Cycle` (button advances to the next look; encoder can step next or previous).
-- **VR HUD:** `S16N_Hud_On`, `S16N_Hud_Off`, `S16N_Hud_Toggle`, `S16N_Hud_Recenter`, `S16N_Hud_NudgeLeft`, `S16N_Hud_NudgeRight`, `S16N_Hud_NudgeUp`, `S16N_Hud_NudgeDown`, `S16N_Hud_NudgeNear`, `S16N_Hud_NudgeFar`, `S16N_Hud_Bigger`, `S16N_Hud_Smaller`, `S16N_Hud_ColorNext`
-- **Encoder versions** (clockwise maps to right / up / far / bigger): `S16N_Hud_NudgeHorizontal`, `S16N_Hud_NudgeVertical`, `S16N_Hud_NudgeDepth`, `S16N_Hud_Size`
+- Looks — `S16N_Look_Neutral`, `S16N_Look_Light`, `S16N_Look_Dark`, `S16N_Look_Nocturnal`, and `S16N_Look_Cycle` (button advances to the next look; encoder can step next or previous).
+- VR HUD — `S16N_Hud_On`, `S16N_Hud_Off`, `S16N_Hud_Toggle`, `S16N_Hud_Recenter`, `S16N_Hud_NudgeLeft`, `S16N_Hud_NudgeRight`, `S16N_Hud_NudgeUp`, `S16N_Hud_NudgeDown`, `S16N_Hud_NudgeNear`, `S16N_Hud_NudgeFar`, `S16N_Hud_Bigger`, `S16N_Hud_Smaller`, `S16N_Hud_ColorNext`
+- Encoder versions (clockwise maps to right / up / far / bigger) — `S16N_Hud_NudgeHorizontal`, `S16N_Hud_NudgeVertical`, `S16N_Hud_NudgeDepth`, `S16N_Hud_Size`
 - The script publishes `LOCAL:S16N_ONLINE`, `LOCAL:S16N_VISIBLE`, and `LOCAL:S16N_LOOK` (0 Neutral through 3 Nocturnal) for LEDs and displays.
 
 ### OpenXR (experimental)

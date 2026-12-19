@@ -86,8 +86,8 @@ The first two comment lines are only there so Bambu printers recognize the file.
 
 ## Tuning
 
-- **Temperature:** change the number in `M190 S57`. Vinyl softens as it warms, so don't go hotter than you need to.
-- **Time:** change the number in `G4 S7200`. The value is in seconds, so 3 hours would be `G4 S10800`.
+- Temperature — change the number in `M190 S57`. Vinyl softens as it warms, so don't go hotter than you need to.
+- Time — change the number in `G4 S7200`. The value is in seconds, so 3 hours would be `G4 S10800`.
 - **A warp that returns** usually needs a longer hold or a slower cool-down rather than more heat.
 
 ## Other turntable projects

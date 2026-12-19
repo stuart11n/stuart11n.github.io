@@ -33,19 +33,19 @@ I wrote FREEZ, a DOS platform game, in 1995 under the name Digital Synapse. This
 
 ![FREEZ 2026 with CRT filter](/assets/images/freez/crt.jpg){: .center-image }
 
-- **Display:** upscaled to 640×480 and stretched to 4:3, drawn with a WebGL shader. There are three scaling filters (Pixel, Sharp and Smooth) and three CRT modes (Off, Scanlines and Full CRT, with curvature, scanlines, a phosphor mask, bloom and vignette). It falls back to a plain canvas if WebGL isn't available.
-- **Music:** a small ProTracker-style music player. Five in-game songs (the first is random, then about every minute it fades to a different track), a menu song, and win and game over jingles. It uses 8-bit looped waveforms and drum samples, Amiga-style hard-panned stereo and tracker effects like arpeggio, vibrato and slides, all synthesised in the browser with no audio files.
-- **Sound:** birds squawk and the yellow hoppers squish as they land, quieter and panned by how far away they are. At night the clouds darken with the sky and a storm brings distant thunder.
-- **Jump inertia:** you keep your horizontal speed in the air, with gentle steering, so jumps feel more natural. Opposite direction brakes and turns in about 0.3 s; taking off while holding a direction commits you to at least walking speed.
-- **Wing flap:** press jump again in the air (twice per airtime) to flap for a small extra boost in height.
-- **End screens:** a win screen with fireworks and a time-bonus tally, and a game over screen.
-- **A longer level 1:** the level I shipped had no end flag and an unfinished hall with no floor. The 2026 version finishes it with a long corridor of pits, spikes and blocks, a shaft down to a new lower lane with springs and moving platforms, a restart flag and the end flag.
-- **Intro:** the TV-tuning title sequence now tunes in a “DIGITAL SYNAPSE presents” card before the menu, and the level intro is held for an extra second.
-- **World:** coins bounce a little in place. Rain eases in and out between drizzle and downpour. Tree birds fly behind the front foliage, and sometimes a few small blue birds burst out with squawks.
-- **Gentler bumps and hits:** hitting a ceiling glides the last few pixels and eases into the fall instead of stopping dead, and damage knockback (enemy hits and acid) is about a third of the original.
-- **Touch controls:** left, right, fire and jump, plus OK, pause and menu. It works in portrait and landscape.
-- **Settings:** the gear button opens the settings. On a keyboard, F6 changes the CRT mode, F7 the scaling and F8 turns the music on and off.
-- **Fullscreen:** a fullscreen button, and you can add it to your home screen to play it full screen in landscape.
+- Display — upscaled to 640×480 and stretched to 4:3, drawn with a WebGL shader. There are three scaling filters (Pixel, Sharp and Smooth) and three CRT modes (Off, Scanlines and Full CRT, with curvature, scanlines, a phosphor mask, bloom and vignette). It falls back to a plain canvas if WebGL isn't available.
+- Music — a small ProTracker-style music player. Five in-game songs (the first is random, then about every minute it fades to a different track), a menu song, and win and game over jingles. It uses 8-bit looped waveforms and drum samples, Amiga-style hard-panned stereo and tracker effects like arpeggio, vibrato and slides, all synthesised in the browser with no audio files.
+- Sound — birds squawk and the yellow hoppers squish as they land, quieter and panned by how far away they are. At night the clouds darken with the sky and a storm brings distant thunder.
+- Jump inertia — you keep your horizontal speed in the air, with gentle steering, so jumps feel more natural. Opposite direction brakes and turns in about 0.3 s; taking off while holding a direction commits you to at least walking speed.
+- Wing flap — press jump again in the air (twice per airtime) to flap for a small extra boost in height.
+- End screens — a win screen with fireworks and a time-bonus tally, and a game over screen.
+- A longer level 1 — the level I shipped had no end flag and an unfinished hall with no floor. The 2026 version finishes it with a long corridor of pits, spikes and blocks, a shaft down to a new lower lane with springs and moving platforms, a restart flag and the end flag.
+- Intro — the TV-tuning title sequence now tunes in a “DIGITAL SYNAPSE presents” card before the menu, and the level intro is held for an extra second.
+- World — coins bounce a little in place. Rain eases in and out between drizzle and downpour. Tree birds fly behind the front foliage, and sometimes a few small blue birds burst out with squawks.
+- Gentler bumps and hits — hitting a ceiling glides the last few pixels and eases into the fall instead of stopping dead, and damage knockback (enemy hits and acid) is about a third of the original.
+- Touch controls — left, right, fire and jump, plus OK, pause and menu. It works in portrait and landscape.
+- Settings — the gear button opens the settings. On a keyboard, F6 changes the CRT mode, F7 the scaling and F8 turns the music on and off.
+- Fullscreen — a fullscreen button, and you can add it to your home screen to play it full screen in landscape.
 
 ## Controls
 

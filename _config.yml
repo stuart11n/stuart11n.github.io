@@ -15,6 +15,7 @@ exclude:
   - Gemfile.lock
   - node_modules
   - vendor
+  - .cursor
 
 author:
   name: Stuart

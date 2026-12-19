@@ -34,7 +34,7 @@ A sim pit needs to come up in the right order and shut down cleanly afterward. M
 - A live status panel for GPU power limit, CPU plan, firewall, and realtime threat scanning.
 - Progress display and a run log; full history lives on the Log tab.
 - Desktop Start and Stop shortcuts for the active profile.
-- System tray support: hide on close or minimize, and Start, Stop, and Exit from the tray menu.
+- System tray support — hide on close or minimize, and Start, Stop, and Exit from the tray menu.
 - Optional start on login.
 - Command-line start and stop for scripts and shortcuts.
 

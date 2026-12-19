@@ -110,17 +110,17 @@ Play mode, 20-track keypad, peak search, A-B repeat, dimmer, time display, and o
 
 #### Status LED (GPIO 48)
 
-- **Dim green, fast blink:** joining Wi-Fi
-- **Dim green, slow blink:** USB connected
-- **Dim green, flash:** IR TX/RX activity (solid on `CARRIER` / `TEST`)
-- **Dim amber, slow pulse:** `Beam-Setup` AP mode
-- **Amber, 3 flashes:** Wi-Fi connected
-- **Bright amber, 2 Hz:** `WARN ON` (cleared by next non-`PING` command)
+- Dim green, fast blink — joining Wi-Fi
+- Dim green, slow blink — USB connected
+- Dim green, flash — IR TX/RX activity (solid on `CARRIER` / `TEST`)
+- Dim amber, slow pulse — `Beam-Setup` AP mode
+- Amber, 3 flashes — Wi-Fi connected
+- Bright amber, 2 Hz — `WARN ON` (cleared by next non-`PING` command)
 
 ### Wi-Fi setup
 
-- **Captive portal:** If no credentials are saved (or Wi-Fi fails for 20 s), join **`Beam-Setup`**, open **`http://192.168.4.1/`**, and save your 2.4 GHz SSID and password. Change networks later at **`http://canoe-ir.local/wifi`**.
-- **USB / TCP:** Send `WIFI SET "<ssid>" "<password>"` (quotes optional without spaces; password optional), `WIFI SETUP`, or `WIFI CLEAR` over USB (`115200`) or TCP `9750`.
+- Captive portal — If no credentials are saved (or Wi-Fi fails for 20 s), join **`Beam-Setup`**, open **`http://192.168.4.1/`**, and save your 2.4 GHz SSID and password. Change networks later at **`http://canoe-ir.local/wifi`**.
+- USB / TCP — Send `WIFI SET "<ssid>" "<password>"` (quotes optional without spaces; password optional), `WIFI SETUP`, or `WIFI CLEAR` over USB (`115200`) or TCP `9750`.
 
 ### Using with Canoe
 
@@ -143,6 +143,6 @@ WARN ON | WARN OFF
 TEST | CARRIER | STOP
 ```
 
-- **Protocols:** `sirc12`, `sirc15`, `sirc20`, `nec`, `rc5` (e.g. `IR sirc12 40000 5 45 28 62`)
-- **Replies:** `PONG`, `WIFI st=<n> ssid=<name> ip=<ip> rssi=<dBm>`, `OK`, `ERR command|protocol|range|queue|carrier`
-- **Unsolicited RX:** `RX <protocol> <address> <command>`, `RX REPEAT`, `RX UNKNOWN bits=<n> value=0x<hex>`
+- Protocols — `sirc12`, `sirc15`, `sirc20`, `nec`, `rc5` (e.g. `IR sirc12 40000 5 45 28 62`)
+- Replies — `PONG`, `WIFI st=<n> ssid=<name> ip=<ip> rssi=<dBm>`, `OK`, `ERR command|protocol|range|queue|carrier`
+- Unsolicited RX — `RX <protocol> <address> <command>`, `RX REPEAT`, `RX UNKNOWN bits=<n> value=0x<hex>`
