@@ -11,12 +11,12 @@ homepage_order: 113
 tags:
   - project
   - audio
-card_desc: "A printable headshell gauge for setting azimuth and VTA."
+card_desc: "Printable gauge for azimuth and VTA."
 ---
 
 ![The gauge on the headshell, set against a record](/assets/images/vta-azimuth-gauge/hero.jpg){: .center-image }
 
-This gauge attaches to the headshell and sets azimuth and VTA against a record. It's a quicker and more repeatable alternative to a mirror.
+I printed this gauge so I can set azimuth and VTA against a record. It attaches to the headshell.
 
 You can download the model from [Printables](https://www.printables.com/model/1873469-azimuthvta-calibration-gauge).
 
@@ -24,7 +24,7 @@ You can download the model from [Printables](https://www.printables.com/model/18
 
 Use an average-height record, and check that the gauge sits flat on it.
 
-- Azimuth — look at the front edge of the gauge. Adjust until there is no light visible between the edges and the record.
+- Azimuth — look at the front edge of the gauge. Adjust until there's no light visible between the edges and the record.
 - VTA — adjust the arm height until both edges of the gauge are on the record surface.
 
 ## Notes
@@ -33,10 +33,11 @@ This gauge assumes the AT-VM740xML.
 
 **For azimuth it works with any cartridge.**
 
-- Height — the gauge is 17.1&nbsp;mm. This is the calculated loaded height at 2&nbsp;g, using the cartridge's published static compliance.
-- VTA accuracy — VTA depends on stylus deflection, which should be calculated or measured. The 17.1&nbsp;mm figure uses the published static compliance, which is nominal, and the 2&nbsp;g tracking force is also nominal. The gauge is 3D printed, so its VTA accuracy is nominal too.
-- Mirror vs gauge — it's clearly better than a mirror for setting azimuth. Its one limit is that it can't account for zenith angle. Doing that properly needs professional tools and experience. If your stylus is straight, the gauge is fine.
+- Height — the gauge is 17.1&nbsp;mm, the calculated loaded height at 2&nbsp;g, using the cartridge's published static compliance.
+- Zenith — the gauge can't account for zenith angle. Doing that properly needs professional tools and experience. If your stylus is straight, the gauge is fine.
 - Printing — print with a precise Z height and use ironing for a smooth surface.
+
+The 17.1&nbsp;mm height, the published compliance, the 2&nbsp;g tracking force, and the printed gauge are all nominal. Check them for your cartridge.
 
 ## Using it with other cartridges
 
@@ -75,15 +76,13 @@ These use each cartridge's published static compliance, catalog body height and 
 ⚠️ **The Shure and Nagaoka rows are less reliable than the Audio-Technica ones:**
 
 - Shure M97xE — the 25&nbsp;µm/mN compliance comes from the manual and reviews, which don't say how it was measured. Sources disagree on the body height (15.6 or 16&nbsp;mm). The damping brush also carries part of the tracking force, so the force on the stylus is uncertain.
-- Nagaoka MP-200 — these figures come from retailer listings, not a Nagaoka datasheet. The two retailers disagree on the height (18.0 or 18.6&nbsp;mm, the latter measured from the top edge to the stylus tip).
+- Nagaoka MP-200 — these figures come from retailer listings. I didn't find a Nagaoka datasheet. The two retailers disagree on the height (18.0 or 18.6&nbsp;mm, the latter measured from the top edge to the stylus tip).
 
-Measure these cartridges yourself rather than relying on the table.
+Measure these cartridges yourself.
 
 The older VM740ML and the newer AT-VM740xML are different cartridges, with different compliance and body heights. Check which one you have.
 
-The Audio-Technica figures are from Audio-Technica's published specifications. As with the gauge itself, treat all of them as nominal.
-
-**Please check these numbers before you print.** Confirm the static compliance, body height and tracking force against the manufacturer's current datasheet for your exact cartridge, and redo the calculation yourself. Specifications change between models and revisions, retailer listings are often wrong, and I may have made a mistake. Use this table at your own risk.
+The Audio-Technica figures are from Audio-Technica's published specifications. Confirm the static compliance, body height, and tracking force against the manufacturer's current datasheet for your exact cartridge, and redo the calculation yourself before you print. Specifications change between models and revisions, retailer listings are often wrong, and I may have made a mistake. Use this table at your own risk.
 
 ## Other turntable projects
 
@@ -93,4 +92,4 @@ The Audio-Technica figures are from Audio-Technica's published specifications. A
 - [GyroTach](/projects/gyrotach/) — phone on the platter for RPM and wow and flutter
 - [Audio Lab](/projects/audio-lab/) — scope, wow and flutter, and cartridge alignment
 - [Tuurd Foni](/projects/tuurd-foni/) — switcher for two turntables
-- [KindleID](/projects/kindleid/) — shows the cover of the record you are playing
+- [KindleID](/projects/kindleid/) — shows the cover of the record you're playing

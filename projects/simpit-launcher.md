@@ -12,11 +12,11 @@ tags:
   - project
   - software
   - aviasim
-card_desc: "Ordered START and STOP for flight and racing sim pits."
+card_desc: "START and STOP for the flight and racing pits."
 card_wide: true
 ---
 
-A sim pit needs to come up in the right order and shut down cleanly afterward. Mine mixes apps, webhooks, Shelly relays, COM ports, and small Windows tweaks. I used to keep separate lists in batch files for flight and racing. Simpit Launcher runs those sequences on START and tears them down on STOP, from the tray menu or the command line. The app is free.
+I built Simpit Launcher so my flight pit and racing pit come up in order and shut down cleanly. Mine mixes apps, webhooks, Shelly relays, COM ports, and small Windows tweaks. I used to keep separate lists in batch files. It runs those sequences on START and tears them down on STOP, from the tray menu or the command line. The app is free.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/simpit-launcher/releases/latest/download/SimpitLauncherSetup.exe">Download for Windows</a>
@@ -32,7 +32,7 @@ A sim pit needs to come up in the right order and shut down cleanly afterward. M
 - A per-task delay in seconds, so a long-running step can continue while the list moves on.
 - Separate profiles with their own lists and names (Rename).
 - A live status panel for GPU power limit, CPU plan, firewall, and realtime threat scanning.
-- Progress display and a run log; full history lives on the Log tab.
+- Progress display and a run log. Full history lives on the Log tab.
 - Desktop Start and Stop shortcuts for the active profile.
 - System tray support — hide on close or minimize, and Start, Stop, and Exit from the tray menu.
 - Optional start on login.

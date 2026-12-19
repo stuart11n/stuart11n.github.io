@@ -1,7 +1,7 @@
 ---
 layout: post
 title: KindleID
-subtitle: "A Raspberry Pi identifies what you're playing; a jailbroken Kindle shows the cover on e-ink."
+subtitle: "Pi identifies the track. Kindle shows the cover."
 description: >-
   Now playing on a jailbroken Kindle. A Raspberry Pi captures audio with a USB microphone, identifies the track with Shazam or AudD, and the Kindle displays the album cover on e-ink.
 image: /assets/images/kindleid/hero.jpg
@@ -22,15 +22,15 @@ keywords:
   - vinyl
   - Raspberry Pi
   - music identification
-card_desc: "Pi identifies the track; the Kindle draws the cover on e-ink."
+card_desc: "Pi identifies the track. Kindle shows the cover."
 card_wide: true
 ---
 
 ![KindleID e-ink frame showing Van Halen 1984](/assets/images/kindleid/hero.jpg){: .center-image }
 
-When you play a record, the frame shows what is on the turntable: cover art, title, artist, and year. The Kindle is not doing the listening. A Raspberry Pi on the same network has a USB microphone, sends a short clip to Shazam or AudD, and the Kindle only fetches a grayscale PNG and paints it to the screen. Mine is a Paperwhite in a wood frame with the USB port on the left, sitting on the shelf with the records. The Van Halen sleeve in the photo is a real result, not a mockup.
+I built KindleID so the shelf shows what's playing. When a record is on, the frame shows cover art, title, artist, and year. A Raspberry Pi on the same network has a USB microphone, sends a short clip to Shazam or AudD, and the Kindle fetches a grayscale PNG and paints it to the screen. Mine is a Paperwhite in a wood frame with the USB port on the left, sitting on the shelf with the records. The Van Halen sleeve in the photo came off a real play.
 
-When the room goes quiet, the display stops holding the last track and switches to the weather instead. You can optionally add radar and SolarEdge production numbers if your inverter speaks Modbus.
+When the room goes quiet, the display switches to the weather. You can optionally add radar and SolarEdge production numbers if your inverter speaks Modbus.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/kindleID" target="_blank" rel="noopener noreferrer">View on GitHub</a>
@@ -42,11 +42,11 @@ When the room goes quiet, the display stops holding the last track and switches 
 
 ### How it works
 
-1. **Listen.** The Pi captures audio from a USB microphone using ALSA `arecord`. (I use WASAPI when developing on Windows.) The capture is mono at 16 kHz, which is what the fingerprinting services expect.
-2. **When to ask.** A small state machine watches the input level. After the sound settles, it sends a clip. If the room stays quiet for a while, the idle screen appears. While music is playing, it asks again about once a minute so you are not hammering Shazam on every snare hit.
-3. **Identify.** The clip goes to **Shazam** through [`goshazam`](https://github.com/alexgorbatchev/goshazam), or **AudD**, or both at once with the first hit winning. The result includes title, artist, album, year, and a cover URL.
-4. **Render.** The Pi builds a grayscale PNG sized for that Paperwhite, with cover art and type. The layout is softly rotated because I mount the Kindle on its side.
-5. **Show.** A KUAL extension polls `http://<pi>:8080/version`. When the hash changes, it downloads `/screen.png` and paints it with **FBInk**. Frontlight and screensaver behavior go through `lipc`.
+1. The Pi captures audio from a USB microphone using ALSA `arecord`. (I use WASAPI when developing on Windows.) The capture is mono at 16 kHz, which is what the fingerprinting services expect.
+2. A small state machine watches the input level. After the sound settles, it sends a clip. If the room stays quiet for a while, the idle screen appears. While music is playing, it asks again about once a minute, so Shazam doesn't get a request on every snare hit.
+3. The clip goes to **Shazam** through [`goshazam`](https://github.com/alexgorbatchev/goshazam), or **AudD**, or both at once with the first hit winning. The result includes title, artist, album, year, and a cover URL.
+4. The Pi builds a grayscale PNG sized for that Paperwhite, with cover art and type. The layout is softly rotated because I mount the Kindle on its side.
+5. A KUAL extension polls `http://<pi>:8080/version`. When the hash changes, it downloads `/screen.png` and paints it with **FBInk**. Frontlight and screensaver behavior go through `lipc`.
 
 The idle screen uses the same pipeline: Open-Meteo for weather, optional radar, and SolarEdge Modbus if the inverter responds.
 
@@ -62,13 +62,13 @@ The idle screen uses the same pipeline: Open-Meteo for weather, optional radar, 
 ### Software
 
 - A Go service on the Pi (`kindle-shazam`) that listens, decides when to identify, renders the screen, and serves HTTP on port **8080**.
-- The Kindle KUAL extension **Now Playing**. Starting it stops the stock UI and runs the poll loop. If you cannot get back into KUAL, the **/settings** page in a browser includes a path to restore the normal Kindle UI.
+- The Kindle KUAL extension **Now Playing**. Starting it stops the stock UI and runs the poll loop. If you can't get back into KUAL, the **/settings** page in a browser includes a path to restore the normal Kindle UI.
 - Identify mode can be `shazam`, `audd`, or `both`. AudD requires an API token.
 - **/settings** in a browser exposes thresholds, provider choice, location, screen size, and frontlight controls.
 
 ![KindleID settings page, lat and long blurred](/assets/images/kindleid/settings.jpg){: .center-image }
 
-Deploy from a filled-in `config.local.json` with `deploy/pi/deploy.ps1`. The script cross-builds with `GOARM=6`, installs systemd and the env file, and can copy the extension to the Kindle when it is connected over USB.
+Deploy from a filled-in `config.local.json` with `deploy/pi/deploy.ps1`. The script cross-builds with `GOARM=6`, installs systemd and the env file, and can copy the extension to the Kindle when it's connected over USB.
 
 ![Kindle taped to a wooden frame with a 3D-printed stand](/assets/images/kindleid/mount.jpg){: .center-image }
 

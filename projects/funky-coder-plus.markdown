@@ -32,7 +32,7 @@ For an overlay that shows the current bind on the knobs, see [s16n HUD]({{ '/pro
 
 - 2 x dual encoders with push button
 - 1 x funkyswitch with encoder, push button and 4-way joystick with push
-- Mode switch with 3 layers. That remaps the encoders and the funky switch, so you get 6 dual encoders and 3 funky switches in one unit
+- Mode switch with 3 layers. It remaps the encoders and the funky switch, so you get 6 dual encoders and 3 funky switches in one unit
 - Dimensions — about 70 mm × 60 mm × 32 mm
 
 #### Example config

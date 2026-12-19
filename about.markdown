@@ -8,7 +8,7 @@ permalink: /about/
 
 My name is Stuart and I make hardware and software for my hobbies and for clients.
 
-I am based in San Diego, USA.
+I'm based in San Diego, USA.
 
 If you have any questions, get in touch on Discord: **stuart11n**.
 

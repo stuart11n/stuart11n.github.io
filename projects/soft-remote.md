@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Beam
-subtitle: "Full-screen web remotes for vintage Sony and Kenwood decks, hosted directly on the Canoe ESP32-S3 IR blaster."
+subtitle: "Phone remotes for my Sony and Kenwood decks."
 description: >-
   Part of Canoe: full-screen mobile web remotes for vintage Sony DAT, MiniDisc, cassette, and CD decks plus a Kenwood CD player, running entirely on a LOLIN S3 Mini (ESP32-S3) IR blaster.
 image: /assets/images/soft-remote/hero.png
@@ -35,18 +35,18 @@ keywords:
   - Canoe
   - ESP32-S3
   - LOLIN S3 Mini
-card_desc: "Full-screen web remotes for vintage Sony and Kenwood decks, running directly on the Canoe ESP32-S3 IR blaster."
+card_desc: "Phone remotes for my Sony and Kenwood decks."
 card_wide: true
 ---
 
 ![All five Beam layouts side by side: RM-D70, RM-D33M, RM-J701, RM-D715, and RC-P5030](/assets/images/soft-remote/hero.png){: .center-image }
 
-Vintage audio decks rarely come with their original remotes. Beam packs five full-screen, phone-sized remotes and their IR code tables into flash and serves them straight from the **ESP32-S3** blaster at `http://canoe-ir.local/`.
+I put phone remotes for my Sony and Kenwood decks on the Canoe IR blaster. Beam packs five full-screen, phone-sized remotes and their IR code tables into flash and serves them from the **ESP32-S3** at `http://canoe-ir.local/`.
 
 Swipe between decks or tap a top pill. Hold any button to repeat.
 
 <div class="center-image" style="box-sizing: content-box; width: 270px; height: 585px; max-width: 100%; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 21px; background: #050506; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);">
-  <iframe src="{{ '/assets/embeds/soft-remote/index.html' | relative_url }}?v=3" title="Interactive Beam preview — swipe or tap a pill to switch between all five remotes" width="360" height="780" loading="lazy" style="display: block; width: 360px; max-width: none; height: 780px; border: 0; border-radius: 0; background: #050506; transform: scale(0.75); transform-origin: top left;"></iframe>
+  <iframe src="{{ '/assets/embeds/soft-remote/index.html' | relative_url }}?v=3" title="Interactive Beam preview, swipe or tap a pill to switch between all five remotes" width="360" height="780" loading="lazy" style="display: block; width: 360px; max-width: none; height: 780px; border: 0; border-radius: 0; background: #050506; transform: scale(0.75); transform-origin: top left;"></iframe>
 </div>
 
 ### Remotes
@@ -101,7 +101,7 @@ Play mode, 20-track keypad, peak search, A-B repeat, dimmer, time display, and o
 
 - **LOLIN / WeMos S3 Mini** (ESP32-S3, 4 MB flash)
 - **3-pin 940 nm IR TX module** (active-high, onboard MOSFET)
-- **3-pin 38 kHz TSOP RX** *(optional — learn codes and confirm TX in Canoe)*
+- **3-pin 38 kHz TSOP RX** *(optional, learn codes and confirm TX in Canoe)*
 
 | Pin | ESP32-S3 Mini | Notes |
 | --- | --- | --- |

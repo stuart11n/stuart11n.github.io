@@ -34,7 +34,7 @@ I wrote FREEZ, a DOS platform game, in 1995 under the name Digital Synapse. This
 ![FREEZ 2026 with CRT filter](/assets/images/freez/crt.jpg){: .center-image }
 
 - Display — upscaled to 640×480 and stretched to 4:3, drawn with a WebGL shader. There are three scaling filters (Pixel, Sharp and Smooth) and three CRT modes (Off, Scanlines and Full CRT, with curvature, scanlines, a phosphor mask, bloom and vignette). It falls back to a plain canvas if WebGL isn't available.
-- Music — a small ProTracker-style music player. Five in-game songs (the first is random, then about every minute it fades to a different track), a menu song, and win and game over jingles. It uses 8-bit looped waveforms and drum samples, Amiga-style hard-panned stereo and tracker effects like arpeggio, vibrato and slides, all synthesised in the browser with no audio files.
+- Music — a small ProTracker-style music player. Five in-game songs (the first is random, then about every minute it fades to a different track), a menu song, and win and game over jingles. It uses 8-bit looped waveforms and drum samples, Amiga-style hard-panned stereo and tracker effects like arpeggio, vibrato and slides, all synthesized in the browser with no audio files.
 - Sound — birds squawk and the yellow hoppers squish as they land, quieter and panned by how far away they are. At night the clouds darken with the sky and a storm brings distant thunder.
 - Jump inertia — you keep your horizontal speed in the air, with gentle steering, so jumps feel more natural. Opposite direction brakes and turns in about 0.3 s; taking off while holding a direction commits you to at least walking speed.
 - Wing flap — press jump again in the air (twice per airtime) to flap for a small extra boost in height.
@@ -67,16 +67,16 @@ The debug keys from the original still work: L ends the level, T the timer, A st
 
 ## About the port
 
-It's a direct JavaScript translation of my original source, not an emulator. VGA mode 13h is drawn to a canvas, the DAC palette and retrace waits are emulated at 70&nbsp;Hz, and the assembly routines are rewritten function by function. Your setup choices are remembered in your browser.
+It's a direct JavaScript translation of my original source. VGA mode 13h is drawn to a canvas, the DAC palette and retrace waits are emulated at 70&nbsp;Hz, and the assembly routines are rewritten function by function. Your setup choices are remembered in your browser.
 
 - Only the level 1 data exists in the game I shipped, so finishing it in the 1995 version takes you back to the menu.
-- Sound uses the original WAV files. The DOS build I shipped had sound compiled out, so the browser version has sound the original release didn't.
+- Sound uses the original WAV files. The DOS build I shipped had sound compiled out, so the browser version plays sound.
 
 ## Source code
 
 The [original 1995 source](https://github.com/stuart11n/freez) is on GitHub. It's Borland C++ with a lot of inline assembly, plus the game's graphics, maps and sounds.
 
-Here's a taste of the assembly: the routine that fades the screen to black. It copies the palette, then on each step it knocks one off every red, green and blue value that isn't already zero, waits for the VGA vertical retrace, and writes all 256 colours straight to the VGA DAC ports. It does that 64 times for a full fade, or 20 for a quick partial one.
+Here's a taste of the assembly: the routine that fades the screen to black. It copies the palette, then on each step it knocks one off every red, green and blue value that isn't already zero, waits for the VGA vertical retrace, and writes all 256 colors straight to the VGA DAC ports. It does that 64 times for a full fade, or 20 for a quick partial one.
 
 ```cpp
 void Fade2Black(char FLAG)

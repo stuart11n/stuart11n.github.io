@@ -38,7 +38,7 @@ keywords:
   - function generator
 ---
 
-Setup and bench procedures for [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}). You need a USB line-in ADC and a reference tape or test record (or use built-in demos / **FILE** playback).
+I use [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) with a USB ADC and a test tape or test record. Built-in demos and **FILE** playback work if you don't have those.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab.exe">Download for Windows</a>
@@ -55,13 +55,13 @@ Setup and bench procedures for [Audio Lab]({{ '/projects/audio-lab/' | relative_
 
 ### Recommended ADC
 
-Use a class-compliant stereo USB interface with **line** inputs (not a laptop/phone mic). **FILE** mode also replays WAV, FLAC, or MP3.
+Use a class-compliant stereo USB interface with **line** inputs. A laptop or phone mic is the wrong input for this. **FILE** mode also replays WAV, FLAC, or MP3.
 
 - **Behringer UMC202HD** — set combo jacks to **LINE**.
-- **Behringer UCA202 / UCA222** — RCA line-in, no mic preamp. Some units need **−1 sample** on **Channel B trim**; verify with a split mono tone on **X-Y** (straight line, not an ellipse).
+- **Behringer UCA202 / UCA222** — RCA line-in, no mic preamp. Some units need **−1 sample** on **Channel B trim**. Verify with a split mono tone on **X-Y**. You want a straight line.
 - **Focusrite Scarlett 2i2** (or similar) — set inputs to **LINE**.
-- **48 kHz** covers most work; max frequency is Nyquist (half the sample rate). On Windows, Audio Lab uses **WASAPI exclusive** mode and sets the rate from **Source** — see [Sample rate (Windows exclusive)](#sample-rate-windows-exclusive).
-- Turntable cartridges still need a phono stage (no RIAA in Audio Lab).
+- **48 kHz** covers most work. Max frequency is Nyquist (half the sample rate). On Windows, Audio Lab uses **WASAPI exclusive** mode and sets the rate from **Source**. See [Sample rate (Windows exclusive)](#sample-rate-windows-exclusive).
+- Turntable cartridges still need a phono stage. Audio Lab has no RIAA.
 
 ### Connections
 
@@ -69,7 +69,7 @@ To feed RCA outputs into balanced combo/XLR inputs, use a **pseudo-balanced RCA-
 
 ### Set input level
 
-On **Source**, set **Max Input Level** for your interface (**2 dBV** default, **1.8 dBV** pro, **+17.8 dBV** UMC202HD, **+19.8 dBV** Scarlett 2i2). This only scales volt labels; actual gain comes from the hardware knob. On Windows, exclusive mode bypasses the Windows mixer. For accurate volt readings, see [Calibration](#calibration).
+On **Source**, set **Max Input Level** for your interface (**2 dBV** default, **1.8 dBV** pro, **+17.8 dBV** UMC202HD, **+19.8 dBV** Scarlett 2i2). This scales the volt labels. Actual gain comes from the hardware knob. On Windows, exclusive mode bypasses the Windows mixer. For accurate volt readings, see [Calibration](#calibration).
 
 ### Controls
 
@@ -197,7 +197,7 @@ Set tracking force and anti-skate first. Use a test record with **left-only** an
 ![Audio Lab Analyzer Crosstalk at −40.0 dB L→R on the Crosstalk demo](/assets/images/turntable-audio/howto-analyzer-xtalk.png){: .center-image }
 
 1. Connect phono stage (**Source → Live**); enable **A** and **B**.
-2. Open **Analyzer → Crosstalk**. Do not loop the app’s stimulus into the ADC — the record supplies the tone.
+2. Open **Analyzer → Crosstalk**. The record supplies the tone, so leave the app's stimulus off the ADC.
 3. Play the **left-only** band with **Drive = L→R** and nudge azimuth for the most negative reading.
 4. Play the **right-only** band with **Drive = R→L** and balance both directions (vinyl typically bottoms out in the mid −20s to −30s dB). Recheck channel balance afterward.
 
@@ -213,7 +213,7 @@ Set tracking force and anti-skate first. Use a test record with **left-only** an
 
 1. Connect phono stage, enable **A** and **B**, and turn **Auto scale** off.
 2. Play a midband (1 kHz) lateral/L+R tone and compare **RMS / Vpp** or **FFT** peaks (or use Pink EQ FFT across the band).
-3. Within a few tenths of a dB is normal; ≥ 1 dB points to cartridge, wiring, or phono stage (not anti-skate).
+3. Within a few tenths of a dB is normal. ≥ 1 dB points to cartridge, wiring, or phono stage.
 
 ### AWG
 
@@ -221,7 +221,7 @@ Dual-channel generator on the **IO playback** device. Keeps running across displ
 
 - Per channel — wave, freq, amp (Vpp), offset, phase, Cont/Mod/Sweep/Burst, invert, OUT On.
 - Shared — freq/amp coupling, L/R/CH1/CH2/Mix routing, master level, Align phase, Copy CH2, Y-T/X-Y preview.
-- Quick loopback — CH1 **Sine**, **1000 Hz**, Amp **2.0 Vpp** (full scale) or lower, **OUT On**, **Start**. (Analyzer uses Source/IO **Level** — `0 / −10 / −20 dB`.)
+- Quick loopback — CH1 **Sine**, **1000 Hz**, Amp **2.0 Vpp** (full scale) or lower, **OUT On**, **Start**. (Analyzer uses Source/IO **Level**, `0 / −10 / −20 dB`.)
 
 ### SCPI scope
 
@@ -234,7 +234,7 @@ Parallel acquire from a **Rigol DHO** on the LAN (USB capture keeps running).
 
 #### Sample rate (Windows exclusive)
 
-On Windows, Audio Lab opens capture and playback in **WASAPI exclusive** mode and sets the device clock from **Source** (preferred rate). You do not need to match Playback/Recording formats in Windows Sound Control Panel.
+On Windows, Audio Lab opens capture and playback in **WASAPI exclusive** mode and sets the device clock from **Source** (preferred rate). You don't need to match Playback/Recording formats in Windows Sound Control Panel.
 
 1. On **Source**, select the interface and preferred rate (**48 kHz** for most work; 96/192 kHz if needed).
 2. Click **Live** to reopen (status shows `live · exclusive · …`).
@@ -244,7 +244,7 @@ On Windows, Audio Lab opens capture and playback in **WASAPI exclusive** mode an
 
 ### Calibration
 
-Skip unless you need accurate volt/dBV labels. Exclusive mode puts digital full scale at the DAC/ADC; you only set the **hardware gain knobs** and **Max Input Level**.
+Skip this unless you need accurate volt/dBV labels. Exclusive mode puts digital full scale at the DAC/ADC. You set the **hardware gain knobs** and **Max Input Level**.
 
 #### Easy UMC202HD Setup
 
@@ -285,7 +285,7 @@ Fixes 1-sample skew between ADC channels (shows as a fat X-Y ellipse on a mono t
 
 #### Example: MCP-driven measurement report
 
-Example output: [DacMagic measurement report (18 Dec 2026)]({{ '/assets/files/audio-lab/dacmagic-measurement-report-18-dec.pdf' | relative_url }}) — DacMagic into a Behringer UMC202HD (Analyzer readings plus offline CSV calculations). Report generation is provided by the LLM, not Audio Lab. See [Connections](#connections) for RCA-to-combo wiring.
+Example output: [DacMagic measurement report (18 Dec 2026)]({{ '/assets/files/audio-lab/dacmagic-measurement-report-18-dec.pdf' | relative_url }}), DacMagic into a Behringer UMC202HD (Analyzer readings plus offline CSV calculations). The LLM wrote the report. See [Connections](#connections) for RCA-to-combo wiring.
 
 Something you can hand an agent:
 

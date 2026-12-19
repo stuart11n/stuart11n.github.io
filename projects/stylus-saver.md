@@ -2,7 +2,7 @@
 title: Stylus Saver & Run-time Tracker
 subtitle: "Cuts power when a manual turntable side runs too long, and tracks stylus hours."
 description: >-
-  A Shelly 1PM on a manual turntable sends a Pushover alert when a side has been spinning too long, cuts mains if you do not respond, and accumulates stylus run-time.
+  A Shelly 1PM on a manual turntable sends a Pushover alert when a side has been spinning too long, cuts mains if you don't respond, and accumulates stylus run-time.
 image: /assets/images/image.webp
 typora-root-url: ./../
 homepage: true
@@ -10,7 +10,7 @@ homepage_order: 110
 tags:
   - project
   - audio
-card_desc: "Alerts and power-off when a side runs too long, with stylus hour tracking."
+card_desc: "Cuts power if a side runs too long, and counts stylus hours."
 ---
 
 
@@ -20,7 +20,7 @@ My PS-4750 is fully manual: no auto-return and no shutoff. If I walk away when a
 
 ![The VMN40xML cartridge on the tonearm](/assets/images/stylus-saver/cartridge.jpg){: .center-image .small-image }
 
-You need a [Shelly 1PM](https://us.shelly.com/products/shelly-1pm-mini-gen3), the Shelly script below, and a free [Pushover](https://pushover.net/) account. Shelly configuration is done through the phone app and a browser; Pushover needs an account and an API token. I am not walking through either product setup here.
+You need a [Shelly 1PM](https://us.shelly.com/products/shelly-1pm-mini-gen3), the Shelly script below, and a free [Pushover](https://pushover.net/) account. Shelly configuration is done through the phone app and a browser. Pushover needs an account and an API token. I'm not walking through either product setup here.
 
 Before proceeding, please note that working with mains power can be hazardous. Read the full liability waiver [here](../disclaimer)
 
@@ -32,13 +32,13 @@ The Shelly sits between the turntable and the wall outlet. It watches power draw
 
 
 
-Accumulated hours appear on the Shelly dashboard. That is the number I check before ordering a new stylus.
+Accumulated hours appear on the Shelly dashboard, and that's the number I check before I order a new stylus.
 
 ![image-20260609142301637](/assets/images/image-20260609142301637.png){: .center-image .small-image}
 
 
 
-When you replace the stylus, delete the virtual device and create it again. That is the reset; there is no dedicated button for it.
+When you replace the stylus, delete the virtual device and create it again. There's no dedicated reset button.
 
 ## Wiring
 
@@ -50,7 +50,7 @@ Based on this article in the [Shelly KB](https://kb.shelly.cloud/knowledge-base/
 
 ## Switch
 
-The physical switch is optional. After the Shelly has cut mains, something must turn power back on. The Shelly app can do that, or you can use a switch. **The switch is at line voltage.** Keep it in the same enclosure as the 1PM. Do not run a long lead to a decorative toggle on the plinth.
+The physical switch is optional. After the Shelly has cut mains, something must turn power back on. The Shelly app can do that, or you can use a switch. **The switch is at line voltage.** Keep it in the same enclosure as the 1PM. Don't run a long lead to a decorative toggle on the plinth.
 
 I use a momentary switch wired to behave like a simple toggle. Configure it in the Shelly UI as follows:
 
@@ -178,4 +178,4 @@ I printed a simple enclosure for mine:
 - [GyroTach](/projects/gyrotach/) — phone on the platter for RPM and wow and flutter
 - [Audio Lab](/projects/audio-lab/) — scope, wow and flutter, and cartridge alignment
 - [Tuurd Foni](/projects/tuurd-foni/) — switcher for two turntables
-- [KindleID](/projects/kindleid/) — shows the cover of the record you are playing
+- [KindleID](/projects/kindleid/) — shows the cover of the record you're playing

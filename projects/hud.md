@@ -31,7 +31,7 @@ card_wide: true
 
 {% include hud-widgets.html %}
 
-I fly in VR, and once the headset is on I cannot see the physical Funky Coder on my desk. This app draws the box (single or Plus) and shows the current binding on each knob, taken from whatever X-Plane, MSFS, or SPAD.neXt has loaded. You can view it in a regular sim window or, experimentally, as a quad floating in the headset.
+I fly in VR, and once the headset is on I can't see the physical Funky Coder on my desk. I built this app to draw the box (single or Plus) and show the current binding on each knob, taken from whatever X-Plane, MSFS, or SPAD.neXt has loaded. You can view it in a regular sim window or, experimentally, as a quad floating in the headset.
 
 ![s16n HUD in X-Plane 12](/assets/images/controller-panel/hero.jpg){: .center-image }
 
@@ -139,15 +139,13 @@ An implicit OpenXR API layer draws the same HUD as a transparent quad in the hea
 
 - You can register it system-wide (HKLM) from the installer or the **Install** tab.
 - From the app or API you can nudge position and size, show or hide the HUD, and adjust alpha.
-- **HUD placement.** Press **V** to toggle between modes:
-  - **View.** The HUD stays in front of you and moves with your head (OpenXR VIEW space).
-  - **World.** The HUD stays fixed in the cockpit on a saved anchor (OpenXR LOCAL space). The first time you show it in World mode, the layer records where you are looking, level, yaw only. That anchor is reused when you hide and show the HUD and across VR sessions. **W** (or the HTTP / SPAD recenter action) re-parks the HUD on wherever you are looking now.
+- Press **V** to switch HUD placement. In View mode the HUD stays in front of you and moves with your head (OpenXR VIEW space). In World mode the HUD stays fixed in the cockpit on a saved anchor (OpenXR LOCAL space). The first time you show it in World mode, the layer records where you're looking, level, yaw only. That anchor is reused when you hide and show the HUD and across VR sessions. **W** (or the HTTP / SPAD recenter action) re-parks the HUD on wherever you're looking now.
 - One-eye capture is available for debugging (F8).
 - Testing so far is on **Pimax** headsets (Pimax OpenXR runtime) in **MSFS 2024** and **X-Plane 12**. Treat this path as experimental.
 
 ### Per-eye gamma / RGB in VR (experimental)
 
-Some headsets do not match left to right: one panel may be darker or a different color. This feature grades the sim scene in each eye before the runtime displays it, and it leaves the HUD quad untouched. It applies to **DirectX 12, MSFS 2024** only. X-Plane 12 uses DirectX 11, so the sliders have no effect there.
+Some headsets don't match left to right. One panel may be darker or a different color. This feature grades the sim scene in each eye before the runtime displays it, and it leaves the HUD quad untouched. It applies to **DirectX 12, MSFS 2024** only. X-Plane 12 uses DirectX 11, so the sliders and looks do nothing there. The HUD still draws.
 
 - On the **OpenXR** tab, under **OpenXR per-eye world color (VR view)**, you get a **Left eye** and **Right eye** column, each with **Gamma**, **R**, **G**, and **B**.
 - **Gamma** ranges from 0.2–3.0 with a default of 1.0. Values above 1 lift the midtones; below 1 darken them while blacks and whites stay put.
@@ -156,11 +154,11 @@ Some headsets do not match left to right: one panel may be darker or a different
 - Changes apply live in the headset, and settings are saved for the next launch.
 - The [Local HTTP API](#local-http-api) exposes the same controls (`/overlay/gamma`, `/overlay/rgb`, `/overlay/color-preset`), as do the [SPAD.neXt actions](#spadnext-actions).
 
-**Looks.** **Look (both eyes)** selects one of four presets; press **P** in the app to cycle them.
+**Look (both eyes)** selects one of four presets. Press **P** in the app to cycle them.
 
 - **Neutral** applies only your per-eye gamma and RGB.
 - **Light** and **Dark** darken the curve for bright daytime scenes; Dark is the stronger of the two.
-- **Nocturnal** lifts a night scene and holds bright lights down so dark terrain and the cockpit stay readable. LCD panels do not go as black as OLED, which is why this preset exists.
+- **Nocturnal** lifts a night scene and holds bright lights down so dark terrain and the cockpit stay readable. LCD panels don't go as black as OLED, which is why this preset exists.
 - Your per-eye gamma and RGB adjustments apply on top of whichever look is active.
 
 The comparisons below use the layer's look math. Drag the handle or click the picture to compare.
@@ -209,23 +207,22 @@ The comparisons below use the layer's look math. Drag the handle or click the pi
 
 Each look stores its own left and right values. The sliders, Reset buttons, and HTTP gamma/RGB calls edit whichever look is active. Switching looks leaves the others unchanged, so you can keep separate day and night setups.
 
-- **DirectX 12, MSFS 2024** only. On DirectX 11 (X-Plane 12), sliders and looks do nothing; the HUD still draws.
 - Tested on **Pimax** (Pimax OpenXR runtime) in MSFS 2024.
-- Only the world sim image is graded; the HUD and 2D in-sim panels are left as-is.
-- An eye left at defaults costs nothing. Where the sim's eye images allow it, each adjusted eye is graded in place with one GPU compute pass; otherwise the layer copies the image first, which costs a bit more.
+- The world sim image is graded. The HUD and 2D in-sim panels stay as they are.
+- An eye left at defaults costs nothing. Where the sim's eye images allow it, each adjusted eye is graded in place with one GPU compute pass. Otherwise the layer copies the image first, which costs a bit more.
 - Restart MSFS fully after you install or update the layer.
-- **Frame generation.** If you use an OpenXR frame-generation layer, the s16n layer (`XR_APILAYER_S16N_HUD`) must sit **before** it (closer to the sim) so generated frames are built from the graded image. [OpenXR API Layers GUI](https://github.com/fredemmott/OpenXR-API-Layers-GUI) can show and change that order.
+- If you use an OpenXR frame-generation layer, the s16n layer (`XR_APILAYER_S16N_HUD`) must sit **before** it (closer to the sim) so generated frames are built from the graded image. [OpenXR API Layers GUI](https://github.com/fredemmott/OpenXR-API-Layers-GUI) can show and change that order.
 
 ### FOV crop (experimental)
 
-You can crop the edges of the VR view beyond where you are likely to look so the GPU renders fewer pixels. This works on **DirectX 12, MSFS 2024**.
+You can crop the edges of the VR view beyond where you're likely to look so the GPU renders fewer pixels. This works on **DirectX 12, MSFS 2024**.
 
 ![FOV crop, left and right eye, with Top, Bottom, outer, and inner edges labelled](/assets/images/controller-panel/fov-crop.jpg){: .center-image }
 
 - On the **OpenXR** tab, **FOV crop** provides six sliders: **Top**, **Bottom**, **Left outer**, **Right outer**, **Left inner**, and **Right inner**. Each slider is the fraction of that edge you keep, from 50–100%.
 - Pixel density inside the crop stays the same; outside the crop the headset shows black.
-- The crop follows the sliders live, but the lower render resolution takes effect the next time you restart VR in the sim.
-- The panel shows per-eye render size after one VR session; before that it is an estimate.
+- The crop follows the sliders live. The lower render resolution takes effect the next time you restart VR in the sim.
+- The panel shows per-eye render size after one VR session. Before that it's an estimate.
 - **Reset FOV** sets every edge back to 100% and saves with the app's options.
 - Tested on **Pimax** in MSFS 2024.
 
@@ -243,7 +240,7 @@ You can crop the edges of the VR view beyond where you are likely to look so the
 
 While the app is running it listens on **`http://127.0.0.1:18765`** (localhost only). CORS allows GET, POST, and OPTIONS. Query values are URL-decoded, and quotes around them are stripped. A successful control call returns JSON with color, visibility, position, and size.
 
-SPAD.neXt drives the app through these endpoints, and anything else on the machine can call the same URLs.
+SPAD.neXt drives the app through these endpoints. Anything else on the machine can call the same URLs.
 
 #### Status
 
@@ -274,7 +271,7 @@ GET http://127.0.0.1:18765/status/text?value=GEAR%20DOWN
 | GET | `/overlay/rgb` | `eye=left\|right\|both`, optional `r` / `g` / `b` floats | Per-eye VR world RGB gains (0–2; default 1.0; omit a channel to leave it unchanged) |
 | GET | `/overlay/color-preset` | `neutral`, `light`, `dark`, `nocturnal` or `1`–`4` (or empty to read) | Select the active look |
 
-A successful control call returns JSON with tint, visibility, pose and size, plus `eyeColorPreset` and per-eye `gamma` and `rgb`. Gamma and RGB edit the active look, same as the OpenXR tab sliders, and they only take effect in DirectX 12 (MSFS 2024). See [Per-eye gamma / RGB in VR](#per-eye-gamma--rgb-in-vr-experimental).
+A successful control call returns JSON with tint, visibility, pose and size, plus `eyeColorPreset` and per-eye `gamma` and `rgb`. Gamma and RGB edit the active look, same as the OpenXR tab sliders, and they take effect in DirectX 12 (MSFS 2024) only. See [Per-eye gamma / RGB in VR](#per-eye-gamma--rgb-in-vr-experimental).
 
 Examples:
 

@@ -1,9 +1,9 @@
 ---
 layout: post
 title: Canoe
-subtitle: Master DJ sets and live recordings for tape or disc — analyze copies, repair audio, split with track marks, capture streams, and drive decks over IR.
+subtitle: "DJ sets and live recordings for tape or disc."
 description: >-
-  Master DJ sets and live recordings for tape or disc — analyze copies, repair audio, split with track marks, capture streams, and drive decks over IR.
+  Master DJ sets and live recordings for tape or disc. Analyze copies, repair audio, split with track marks, capture streams, and drive decks over IR.
 image: /assets/images/canoe/screenshot.png
 permalink: /projects/canoe/
 homepage: true
@@ -36,13 +36,13 @@ keywords:
   - desktop
   - windows
   - macos
-card_desc: "Master DJ sets and live recordings for tape or disc — analyze copies, repair audio, split with track marks, capture streams, and drive decks over IR."
+card_desc: "DJ sets and live recordings for tape or disc."
 card_wide: true
 ---
 
 ![Canoe comparing two copies of the same mix: card A (1998-03-08-air-1.mp3, #2 Gen 0, score -1.8) next to card B (Essential Mix - 1998-03-08 - Air.mp3, #1 Gen 0, score 14.9)](/assets/images/canoe/screenshot.png){: .center-image }
 
-When you have multiple copies of the same mix or broadcast, Canoe aligns them by audio, ranks generations, optionally repairs them, and exports FLAC at 32, 44.1, or 48 kHz.
+I built Canoe for DJ sets and live recordings I want on tape or disc. When I have multiple copies of the same mix or broadcast, it aligns them by audio, ranks generations, optionally repairs them, and exports FLAC at 32, 44.1, or 48 kHz.
 
 ![Canoe Master bar with SYNC REC, STOP, part buttons 01 and 02, SELECTED, MARK, VFD clock, and spectrogram jog strip showing track marks](/assets/images/canoe/master-jog.png){: .center-image }
 
@@ -54,7 +54,7 @@ When you have multiple copies of the same mix or broadcast, Canoe aligns them by
 
 ![Example 5-panel Compact Cassette J-card rendered by Canoe in the Sunset theme with City motif, cover on the front panel, and Side A and Side B track lists](/assets/images/canoe/cassette-sunset-city.png){: .center-image }
 
-Runs locally on Windows and macOS (Apple Silicon). 44.1 kHz export and core browsing are free; a **$20** permanent license unlocks the rest. See [License](#license).
+Runs locally on Windows and macOS (Apple Silicon). 44.1 kHz export and core browsing are free. A **$20** permanent license unlocks the rest. See [License](#license).
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/canoe-latest/canoe.exe">Download for Windows</a>
@@ -80,15 +80,15 @@ Runs locally on Windows and macOS (Apple Silicon). 44.1 kHz export and core brow
     <h3>Process</h3>
     <p><img class="center-image" src="{{ '/assets/images/canoe/process.png' | relative_url }}" alt="Canoe Process tab comparing two matched copies in wells A and B with spectrograms, spectrum curves, repair steps sidebar, output/monitor strip, and spectrogram jog"></p>
     <ol>
-      <li><strong>Drop in files</strong> (MP3, AAC/M4A, ALAC, WAV, FLAC, Vorbis, MKV). Results cache in a sidecar <code>.canoe</code> file.</li>
-      <li><strong>Match &amp; rank.</strong> Copies align by waveform (200 Hz–12 kHz) and rank from green (best) to red, preferring originals without re-encodes, clipping, or high-pass roll-off.</li>
-      <li><strong>Fingerprint.</strong> Detects telltales for MP3, AAC/HE-AAC, ATRAC1/ATRAC3 (MiniDisc), DAT (32/48 kHz), and 19 kHz FM pilots (enabling FM mode).</li>
-      <li><strong>Render.</strong> Pick a candidate, trim/fade, toggle repair steps, and export FLAC with processing history in Vorbis comments.</li>
+      <li>Drop in files (MP3, AAC/M4A, ALAC, WAV, FLAC, Vorbis, MKV). Results cache in a sidecar <code>.canoe</code> file.</li>
+      <li>Copies align by waveform (200 Hz–12 kHz) and rank from green (best) to red. It prefers originals without re-encodes, clipping, or high-pass roll-off.</li>
+      <li>It looks for telltales for MP3, AAC/HE-AAC, ATRAC1/ATRAC3 (MiniDisc), DAT (32/48 kHz), and 19 kHz FM pilots (enabling FM mode).</li>
+      <li>Pick a candidate, trim/fade, toggle repair steps, and export FLAC with processing history in Vorbis comments.</li>
     </ol>
     <p><img class="center-image" src="{{ '/assets/images/canoe/stats.png' | relative_url }}" alt="Expanded card for 1998-03-08-air-1.mp3 with Gen, Src, Rate, Ceil, Wall, Flick, Holes, Clip, TP, Drop, Pilot, Enc, and tag rows"></p>
     <p>Expand any card for full metrics (generation, suspected source, ceiling/wall, flicker, spectral holes, clipped runs, 4× true peak, L/R balance, dropouts, 19 kHz pilot, and tags). Red flags mark re-encodes, clipping, high-pass, or peaks above 0 dBTP. Card icons let you re-analyze, export PNG (license), expand, or close.</p>
     <h3>Steps</h3>
-    <p>Steps run in fixed order; true peak and LUFS share one post-resample gain stage with no limiter. 32 kHz exports apply the DAT LP mask (14.5 kHz passband / 16 kHz stopband).</p>
+    <p>Steps run in fixed order. True peak and LUFS share one post-resample gain stage with no limiter. 32 kHz exports apply the DAT LP mask (14.5 kHz passband / 16 kHz stopband).</p>
     <table>
       <thead>
         <tr><th>Step</th><th>Default</th><th>What it does</th></tr>
@@ -199,7 +199,7 @@ Runs locally on Windows and macOS (Apple Silicon). 44.1 kHz export and core brow
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-mcp" aria-labelledby="cn-tab-mcp" hidden>
     <h3 id="mcp">MCP</h3>
-    <p>Served locally at <code>http://127.0.0.1:47831/mcp</code> while Canoe is running — covers Process, Master, monitoring, rendering, writing parts, and the IR link.</p>
+    <p>Served locally at <code>http://127.0.0.1:47831/mcp</code> while Canoe is running. It covers Process, Master, monitoring, rendering, writing parts, and the IR link.</p>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-license" aria-labelledby="cn-tab-license" hidden>
@@ -207,7 +207,7 @@ Runs locally on Windows and macOS (Apple Silicon). 44.1 kHz export and core brow
     <p>44.1 kHz export and everyday browsing are free. A <strong>$20</strong> permanent license (PayPal, verified offline, no account) unlocks: FM override, 32/48 kHz export, Exclusive playback, PNG export, Adaptive splitting, SYNC REC, Capture from app, manual jog marks, Awake, and Mark In/Out.</p>
     <h3>Downloads</h3>
     <p><strong>Windows:</strong> <code>canoe.exe</code> is Authenticode-signed.</p>
-    <p><strong>macOS (Apple Silicon):</strong> <code>.dmg</code> is ad-hoc signed. Drag <strong>Canoe</strong> to Applications, right-click → <strong>Open</strong> the first time, and confirm (if blocked: <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>).</p>
+    <p><strong>macOS (Apple Silicon):</strong> <code>.dmg</code> is ad-hoc signed. Drag <strong>Canoe</strong> to Applications, right-click and choose <strong>Open</strong> the first time, and confirm (if blocked: <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>).</p>
     <div class="cta-row">
       <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/canoe-latest/canoe-macos-arm.dmg">Download for macOS ARM</a>
     </div>

@@ -12,11 +12,11 @@ tags:
   - project
   - software
   - aviasim
-card_desc: "Live HID monitoring and backup for s16n device settings."
+card_desc: "Live HID view, plus backup for s16n boxes."
 card_wide: true
 ---
 
-Press a button on a controller and see exactly which HID input moved. The app opens one tab per joystick, gamepad, or multi-axis controller, with s16n hardware listed first. It derives encoder motion from button pulse trains and shows the average time between pulses. The app is free.
+I use Controller Manager to see which HID input moved when I press a button. It opens one tab per joystick, gamepad, or multi-axis controller, with s16n hardware listed first. It derives encoder motion from button pulse trains and shows the average time between pulses. The app is free.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/controller-manager-latest/s16n-controller-manager.exe">Download for Windows</a>
