@@ -18,14 +18,14 @@ keywords:
   - Sony SIRC
   - TSOP
   - ESP32-S3
-  - Soft Remote
+  - Beam
 ---
 
-The **canoe-ir** blaster turns line-oriented commands from [Canoe](/projects/canoe/) Master (or [Soft Remote](/projects/soft-remote/)) into infrared bursts for a DAT, MiniDisc, or cassette deck. It speaks Sony **SIRC** (`sirc12`, `sirc15`, `sirc20`), **NEC**, and **RC5**, and runs on both **Wi-Fi** (TCP port **9750**, mDNS **`canoe-ir.local`**) and **USB CDC** (**115200** baud) at the same time.
+The **canoe-ir** blaster turns line-oriented commands from [Canoe](/projects/canoe/) Master (or [Beam](/projects/soft-remote/)) into infrared bursts for a DAT, MiniDisc, or cassette deck. It speaks Sony **SIRC** (`sirc12`, `sirc15`, `sirc20`), **NEC**, and **RC5**, and runs on both **Wi-Fi** (TCP port **9750**, mDNS **`canoe-ir.local`**) and **USB CDC** (**115200** baud) at the same time.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="{{ '/projects/canoe/' | relative_url }}">Back to Canoe</a>
-  <a class="btn btn--ghost" href="{{ '/projects/soft-remote/' | relative_url }}">Soft Remote</a>
+  <a class="btn btn--ghost" href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a>
 </div>
 
 ### How it works
@@ -97,9 +97,9 @@ No external LEDs are required. Status uses the onboard **WS2812B RGB LED** on **
   - **macOS:** `~/Library/Application Support/Canoe/devices`
   - **Linux:** `~/.config/Canoe/devices` (or `$XDG_CONFIG_HOME/Canoe/devices`)
 
-### Using it from Soft Remote
+### Using it from Beam
 
-[Soft Remote](/projects/soft-remote/) sends the same `IR …` text lines over TCP port **9750**. Point it at `canoe-ir.local` or the board’s DHCP IP.
+[Beam](/projects/soft-remote/) is built into the same firmware and served straight from port **80** (`http://canoe-ir.local/`) as gzipped `PROGMEM` assets. Pressing a button posts the `IR …` line to `/api/send`, which pushes the burst directly onto the TX queue without opening a TCP `9750` socket.
 
 ### Protocol reference
 

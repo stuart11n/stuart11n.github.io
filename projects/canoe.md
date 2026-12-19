@@ -210,7 +210,7 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
       <li><strong>Fixed</strong> cuts on the clock with fades across joins. <strong>Adaptive</strong> (license) searches backward for quiet spots or mix points inside a window. Fade 1–30 s.</li>
       <li><strong>Parts</strong> lists length, size, cut reason (<em>cut at the target</em>, <em>end</em>, <em>quiet, 12s early</em>, …), and mark count. Numbered chips on the Master bar play a part live.</li>
       <li>Closing a well on Process asks for confirmation; disk files are not deleted.</li>
-      <li><strong>REMOTE</strong> (collapsible): green dot when linked. <strong>WIFI</strong> (<strong>Host</strong>, <strong>Port</strong> <strong>9750</strong>) or <strong>COM</strong> (<strong>SCAN</strong>, port, <strong>9600</strong> / <strong>115200</strong>). <strong>OPEN</strong>, <strong>PING</strong>, <strong>Deck</strong> profile. Deck keys send IR only. <strong>Log</strong> shows traffic; timestamps reset during <strong>SYNC REC</strong>. Hardware and wiring: <a href="{{ '/projects/canoe/ir/' | relative_url }}">Canoe IR blaster</a>.</li>
+      <li><strong>REMOTE</strong> (collapsible): green dot when linked. <strong>WIFI</strong> (<strong>Host</strong>, <strong>Port</strong> <strong>9750</strong>) or <strong>COM</strong> (<strong>SCAN</strong>, port, <strong>9600</strong> / <strong>115200</strong>). <strong>OPEN</strong>, <strong>PING</strong>, <strong>Deck</strong> profile. Deck keys send IR only. <strong>Log</strong> shows traffic; timestamps reset during <strong>SYNC REC</strong>. Hardware and wiring: <a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a>.</li>
       <li><strong>SYNC REC</strong> (license) when REC is available on the profile and the link is open. Unarmed, <strong>SELECTED</strong> and part chips are monitor-only. Armed, the next play sends <strong>REC</strong>, ten seconds of pre-roll to clear the tape header, then audio with marks. Master stays locked until <strong>END ID</strong> → <strong>STOP</strong> on the link completes or you click <strong>STOP</strong> on the Master bar three times.</li>
       <li>After <strong>SYNC REC</strong>, <strong>AUTO ID</strong> flashes yellow until the next button. On a long-play DAT source, <strong>LP</strong> flashes beside it.</li>
       <li>While a part plays, the readout shows the part, the current mark number, and the current track name.</li>
@@ -278,10 +278,17 @@ Nothing leaves your machine. Windows and macOS (Apple Silicon) are supported. 44
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-ir" aria-labelledby="cn-tab-ir" hidden>
-    <h3>IR blaster</h3>
-    <p>Master drives tape or MiniDisc decks over infrared through a <strong>canoe-ir</strong> board (LOLIN S3 Mini). Open <strong>REMOTE</strong> with <strong>WIFI</strong> or <strong>COM</strong>; <strong>PING</strong> should return <strong>PONG</strong>. IR transmission runs on a dedicated FreeRTOS task pinned to core 1, and the onboard WS2812B RGB LED glows green for activity and flashes amber at 2 Hz during the 10-second mark warning. Built-in deck profiles include <strong>DTC-A7</strong>, <strong>MDS-JB930</strong>, and <strong>TC-K679ES</strong>.</p>
-    <p><img class="center-image" src="{{ '/assets/images/canoe/ir-board.png' | relative_url }}" alt="ESP32-S3 mini board used for the Canoe IR blaster" style="max-width: 240px;"></p>
-    <p>Full build notes (3-pin 5 V IR TX module, TSOP receiver, firmware, and protocol): <strong><a href="{{ '/projects/canoe/ir/' | relative_url }}">Canoe IR blaster</a></strong>.</p>
+    <h3>Remote</h3>
+    <p>Canoe drives tape and MiniDisc decks over infrared through a <strong>canoe-ir</strong> board (LOLIN S3 Mini). Open <strong>REMOTE</strong> on the Master tab over <strong>WIFI</strong> (<code>canoe-ir.local</code>, port <strong>9750</strong>) or <strong>COM</strong> (<strong>115200</strong> baud) — <strong>PING</strong> returns <strong>PONG</strong>. Both links stay active at the same time.</p>
+    <ul>
+      <li><strong>Manual transport:</strong> Send single deck keys from the REMOTE strip without interrupting monitor playback.</li>
+      <li><strong>SYNC REC &amp; track marks:</strong> Starts recording, runs pre-roll silence (including automatic unpause on MiniDisc decks that arm in REC PAUSE), and fires timed <strong>START ID</strong> / track marks as each track begins, followed by <strong>END ID</strong> and <strong>STOP</strong> when the part finishes.</li>
+      <li><strong>Learn &amp; confirm:</strong> With an optional 38 kHz TSOP receiver, incoming frames from handheld remotes appear in the REMOTE log for building profiles, and the blaster echoes its own bursts to confirm output.</li>
+      <li><strong>Standalone web remotes:</strong> The exact same ESP32-S3 board hosts <strong><a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a></strong> on port <strong>80</strong> (<code>http://canoe-ir.local/</code>), giving you full-screen phone remotes for all five decks with no extra server or proxy — and it can be used right alongside Canoe.</li>
+    </ul>
+    <p>Built-in deck profiles include <strong>DTC-A7</strong>, <strong>MDS-JB930</strong>, and <strong>TC-K679ES</strong>. IR transmission runs on a dedicated FreeRTOS task pinned to core 1; the onboard WS2812B RGB LED glows dim green for activity, flashes amber three times on Wi-Fi join, and flashes amber at 2 Hz during the 10-second mark warning.</p>
+    <p><img class="center-image" src="{{ '/assets/images/canoe/ir-board.png' | relative_url }}" alt="ESP32-S3 mini board used for Canoe Remote and Beam" style="max-width: 240px;"></p>
+    <p>Hardware wiring, S3 build instructions, and interactive previews: <strong><a href="{{ '/projects/soft-remote/' | relative_url }}">Beam</a></strong>. Full serial/TCP protocol: <strong><a href="{{ '/projects/canoe/ir/' | relative_url }}">protocol reference</a></strong>.</p>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="cn-panel-mcp" aria-labelledby="cn-tab-mcp" hidden>

@@ -198,7 +198,7 @@
     </button>
     <button type="button" class="tabs__tab canoe-tab" role="tab" id="cn-tab-ir" aria-controls="cn-panel-ir" aria-selected="false">
       <svg class="canoe-tab__bg" aria-hidden="true"><polygon class="canoe-tab__poly"/></svg>
-      <span class="canoe-tab__label">IR BLASTER</span>
+      <span class="canoe-tab__label">REMOTE</span>
     </button>
     <button type="button" class="tabs__tab canoe-tab" role="tab" id="cn-tab-mcp" aria-controls="cn-panel-mcp" aria-selected="false">
       <svg class="canoe-tab__bg" aria-hidden="true"><polygon class="canoe-tab__poly"/></svg>
@@ -522,7 +522,7 @@
   function activateByHash() {
     var hash = (location.hash || "").replace(/^#/, "").toLowerCase();
     if (!hash) return;
-    var map = { license: "cn-tab-license", mcp: "cn-tab-mcp" };
+    var map = { license: "cn-tab-license", mcp: "cn-tab-mcp", remote: "cn-tab-ir" };
     var id = map[hash];
     if (!id) return;
     var btn = document.getElementById(id);
