@@ -12,11 +12,21 @@ tags:
 card_desc: "Flatten a warped record with a 3D printer's heated bed and two sheets of glass."
 ---
 
-A warped record can be more annoying than a scratched one: the stylus rides up and down and the tonearm never settles. Vinyl goes soft when it is gently warmed, so with a little patience a warp can be pressed flat again. I do this with my 3D printer. Its heated bed holds a steady, accurate temperature for hours without any attention from me.
+A warped record can be more annoying than a scratched one: the stylus rides up and down and the tonearm never settles. Vinyl goes soft when it is gently warmed, so with a little patience a warp can be pressed flat again. I heat mine to 57&nbsp;&deg;C on a 3D printer bed. That is warm enough for the vinyl to relax under the glass and flatten, and cool enough that the grooves and the label stay intact. The bed holds that temperature steadily for hours, which is much safer than using the sun. Sunlight is uncontrolled: a dark record can get far hotter than you meant, the heat is uneven, and a few extra degrees can damage the grooves. The printer stays at 57&nbsp;&deg;C for the whole soak, so the record warms evenly and does not overshoot.
 
-Please try this on a record you don't mind losing first, and note that you do this at your own risk. Results may not be optimal on vinyl with lipped edges.
+Please try this on a record you don't mind losing first, and note that you do this at your own risk. Results may not be optimal on vinyl with lipped edges. However, the one in the video is lipped!
 
-![A record between two sheets of glass on the printer bed](/assets/images/record-dewarping/record-on-bed.jpg){: .center-image }
+## Before and after
+
+This vinyl was pulled off the press too fast.
+
+**Before**
+
+<video class="center-image" autoplay muted loop playsinline preload="auto" poster="/assets/images/record-dewarping/before.jpg" src="/assets/images/record-dewarping/before.mp4" aria-label="Warped record spinning on a turntable"></video>
+
+**After**
+
+<video class="center-image" autoplay muted loop playsinline preload="auto" poster="/assets/images/record-dewarping/after.jpg" src="/assets/images/record-dewarping/after.mp4" aria-label="The same record after dewarping, spinning flat on a turntable"></video>
 
 ## What you need
 
@@ -27,6 +37,8 @@ Please try this on a record you don't mind losing first, and note that you do th
 ## How it works
 
 The record is sandwiched between the two sheets of glass and set on the heated bed. The bed warms the glass, the glass warms the record evenly and holds it flat. The G-code simply heats the bed to the target temperature, holds it there for two hours, then turns the heat off.
+
+![A record between two sheets of glass on the printer bed](/assets/images/record-dewarping/record-on-bed.jpg){: .center-image }
 
 The two-hour hold is a heat soak: it gives the glass and the record time to come up to temperature and settle there, so the temperature is stable the whole time.
 
