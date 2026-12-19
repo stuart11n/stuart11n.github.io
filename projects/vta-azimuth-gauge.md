@@ -81,6 +81,12 @@ The Audio-Technica figures are from Audio-Technica's published specifications. A
 
 **Please check these numbers before you print.** Confirm the static compliance, body height and tracking force against the manufacturer's current datasheet for your exact cartridge, and redo the calculation yourself. Specifications change between models and revisions, retailer listings are often wrong, and I may have made a mistake. Use this table at your own risk.
 
-## More audio tools
+## Other turntable projects
 
-For other audio tools, see [s16n.com](https://www.s16n.com), including the [Audio Lab](/projects/audio-lab/) desktop oscilloscope and wow & flutter meter.
+- [Record Dewarping](/projects/record-dewarping/) — flatten a warped record with a heated bed and two sheets of glass
+- [Stylus Saver](/projects/stylus-saver/) — cuts power when a manual side runs too long, and tracks stylus hours
+- [ToF Stylus Saver](/projects/tof-stylus-saver/) — watches the tonearm and cuts turntable power
+- [GyroTach](/projects/gyrotach/) — phone on the platter for RPM and wow and flutter
+- [Audio Lab](/projects/audio-lab/) — scope, wow and flutter, and cartridge alignment
+- [Tuurd Foni](/projects/tuurd-foni/) — switcher for two turntables
+- [KindleID](/projects/kindleid/) — shows the cover of the record you are playing

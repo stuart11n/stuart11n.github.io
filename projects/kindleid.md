@@ -71,3 +71,13 @@ The idle screen uses the same pipeline: Open-Meteo for weather, optional radar, 
 Deploy from a filled-in `config.local.json` with `deploy/pi/deploy.ps1`. The script cross-builds with `GOARM=6`, installs systemd and the env file, and can copy the extension to the Kindle when it is connected over USB.
 
 ![Kindle taped to a wooden frame with a 3D-printed stand](/assets/images/kindleid/mount.jpg){: .center-image }
+
+## Other turntable projects
+
+- [Record Dewarping](/projects/record-dewarping/) — flatten a warped record with a heated bed and two sheets of glass
+- [Stylus Saver](/projects/stylus-saver/) — cuts power when a manual side runs too long, and tracks stylus hours
+- [ToF Stylus Saver](/projects/tof-stylus-saver/) — watches the tonearm and cuts turntable power
+- [VTA & Azimuth Gauge](/projects/vta-azimuth-gauge/) — printable headshell gauge for azimuth and VTA
+- [GyroTach](/projects/gyrotach/) — phone on the platter for RPM and wow and flutter
+- [Audio Lab](/projects/audio-lab/) — scope, wow and flutter, and cartridge alignment
+- [Tuurd Foni](/projects/tuurd-foni/) — switcher for two turntables

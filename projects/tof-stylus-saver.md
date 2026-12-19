@@ -334,3 +334,13 @@ Timer.set(1000, true, function () {
 Both the ToF firmware and this script control switch 0, so they will conflict if you enable both.
 
 The timer-based script cuts power after 30 minutes of continuous running. The sensor turns power back on as soon as the arm moves away for a moment, which can undo the timer cut-off if the arm is still near the platter. I run the sensor firmware alone and only read accumulated hours on the Shelly dashboard when I want them.
+
+## Other turntable projects
+
+- [Record Dewarping](/projects/record-dewarping/) — flatten a warped record with a heated bed and two sheets of glass
+- [Stylus Saver](/projects/stylus-saver/) — cuts power when a manual side runs too long, and tracks stylus hours
+- [VTA & Azimuth Gauge](/projects/vta-azimuth-gauge/) — printable headshell gauge for azimuth and VTA
+- [GyroTach](/projects/gyrotach/) — phone on the platter for RPM and wow and flutter
+- [Audio Lab](/projects/audio-lab/) — scope, wow and flutter, and cartridge alignment
+- [Tuurd Foni](/projects/tuurd-foni/) — switcher for two turntables
+- [KindleID](/projects/kindleid/) — shows the cover of the record you are playing

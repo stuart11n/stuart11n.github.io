@@ -53,3 +53,13 @@ The same caveats apply to any app that derives wow and flutter from a phone's ME
 ### For a measurement you can compare to a spec sheet
 
 Play a 3150&nbsp;Hz test tone and measure it with an audio-based meter. That measures what the stylus actually reads, including the record and the whole playback chain. The wow &amp; flutter meter in [Audio Lab](/projects/audio-lab/) does this from a USB line-in.
+
+## Other turntable projects
+
+- [Record Dewarping](/projects/record-dewarping/) — flatten a warped record with a heated bed and two sheets of glass
+- [Stylus Saver](/projects/stylus-saver/) — cuts power when a manual side runs too long, and tracks stylus hours
+- [ToF Stylus Saver](/projects/tof-stylus-saver/) — watches the tonearm and cuts turntable power
+- [VTA & Azimuth Gauge](/projects/vta-azimuth-gauge/) — printable headshell gauge for azimuth and VTA
+- [Audio Lab](/projects/audio-lab/) — scope, wow and flutter, and cartridge alignment
+- [Tuurd Foni](/projects/tuurd-foni/) — switcher for two turntables
+- [KindleID](/projects/kindleid/) — shows the cover of the record you are playing

@@ -45,3 +45,13 @@ It is a passive A/B switch: two stereo inputs, one stereo output, one front togg
 It sits on the Manis between the decks. Flip the toggle to pick which turntable is live.
 
 ![Tuurd Foni in the stack](/assets/images/tuurd-foni/in-system.jpg)
+
+## Other turntable projects
+
+- [Record Dewarping](/projects/record-dewarping/) — flatten a warped record with a heated bed and two sheets of glass
+- [Stylus Saver](/projects/stylus-saver/) — cuts power when a manual side runs too long, and tracks stylus hours
+- [ToF Stylus Saver](/projects/tof-stylus-saver/) — watches the tonearm and cuts turntable power
+- [VTA & Azimuth Gauge](/projects/vta-azimuth-gauge/) — printable headshell gauge for azimuth and VTA
+- [GyroTach](/projects/gyrotach/) — phone on the platter for RPM and wow and flutter
+- [Audio Lab](/projects/audio-lab/) — scope, wow and flutter, and cartridge alignment
+- [KindleID](/projects/kindleid/) — shows the cover of the record you are playing

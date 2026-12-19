@@ -267,3 +267,13 @@ Apple Silicon `.dmg` (unsigned). Drag **s16n Audio Lab** to Applications. On fir
 </div>
 
 *Minimum window width: 1280 px.*
+
+## Other turntable projects
+
+- [Record Dewarping](/projects/record-dewarping/) — flatten a warped record with a heated bed and two sheets of glass
+- [Stylus Saver](/projects/stylus-saver/) — cuts power when a manual side runs too long, and tracks stylus hours
+- [ToF Stylus Saver](/projects/tof-stylus-saver/) — watches the tonearm and cuts turntable power
+- [VTA & Azimuth Gauge](/projects/vta-azimuth-gauge/) — printable headshell gauge for azimuth and VTA
+- [GyroTach](/projects/gyrotach/) — phone on the platter for RPM and wow and flutter
+- [Tuurd Foni](/projects/tuurd-foni/) — switcher for two turntables
+- [KindleID](/projects/kindleid/) — shows the cover of the record you are playing

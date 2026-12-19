@@ -90,6 +90,16 @@ The first two comment lines are only there so Bambu printers recognize the file.
 - **Time:** change the number in `G4 S7200`. The value is in seconds, so 3 hours would be `G4 S10800`.
 - **A warp that returns** usually needs a longer hold or a slower cool-down rather than more heat.
 
+## Other turntable projects
+
+- [Stylus Saver](/projects/stylus-saver/) — cuts power when a manual side runs too long, and tracks stylus hours
+- [ToF Stylus Saver](/projects/tof-stylus-saver/) — watches the tonearm and cuts turntable power
+- [VTA & Azimuth Gauge](/projects/vta-azimuth-gauge/) — printable headshell gauge for azimuth and VTA
+- [GyroTach](/projects/gyrotach/) — phone on the platter for RPM and wow and flutter
+- [Audio Lab](/projects/audio-lab/) — scope, wow and flutter, and cartridge alignment
+- [Tuurd Foni](/projects/tuurd-foni/) — switcher for two turntables
+- [KindleID](/projects/kindleid/) — shows the cover of the record you are playing
+
 <div class="cta-row">
   {% include bmc-button.html %}
 </div>
