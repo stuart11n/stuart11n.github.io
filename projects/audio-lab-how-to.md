@@ -57,7 +57,7 @@ I use [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) with a USB ADC an
 
 Use a class-compliant stereo USB interface with **line** inputs. A laptop or phone mic is the wrong input for this. **FILE** mode also replays WAV, FLAC, or MP3.
 
-- **Behringer UMC202HD** — set combo jacks to **LINE**.
+- **Behringer UMC202HD** — set combo jacks to **LINE**. I recommend 10 to 15 dB attenuators because it runs out of headroom at 0 dBFS.
 - **Behringer UCA202 / UCA222** — RCA line-in, no mic preamp. Some units need **−1 sample** on **Channel B trim**. Verify with a split mono tone on **X-Y**. You want a straight line.
 - **Focusrite Scarlett 2i2** (or similar) — set inputs to **LINE**.
 - **48 kHz** covers most work. Max frequency is Nyquist (half the sample rate). On Windows, Audio Lab uses **WASAPI exclusive** mode and sets the rate from **Source**. See [Sample rate (Windows exclusive)](#sample-rate-windows-exclusive).
@@ -287,7 +287,7 @@ Fixes 1-sample skew between ADC channels (shows as a fat X-Y ellipse on a mono t
 
 #### Example: MCP-driven measurement report
 
-Example output: [DacMagic measurement report (18 Dec 2026)]({{ '/assets/files/audio-lab/dacmagic-measurement-report-18-dec.pdf' | relative_url }}), DacMagic into a Behringer UMC202HD (Analyzer readings plus offline CSV calculations). The LLM wrote the report. See [Connections](#connections) for RCA-to-combo wiring.
+Example output: [DacMagic baseline, XLR, before recap (19 Dec 2026)]({{ '/assets/files/audio-lab/dacmagic-baseline-xlr-before-recap.pdf' | relative_url }}), DacMagic XLR into a Behringer UMC202HD with a 10 dB pad. The LLM wrote the report from CSV captures.
 
 Something you can hand an agent:
 

@@ -69,7 +69,7 @@ I use Audio Lab to check turntables, tape decks, and line-level gear from a USB 
 
 There are built-in demos and a [web version](https://scope.s16n.com). Procedures are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
 
-Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic measurement report (18 Dec 2026)]({{ '/assets/files/audio-lab/dacmagic-measurement-report-18-dec.pdf' | relative_url }}), DacMagic into a Behringer UMC202HD (THD/THD+N, IMD, crosstalk, dynamic range, noise, hum, frequency response). The LLM generated the PDF. See the [example prompt]({{ '/projects/audio-lab/how-to/#example-mcp-driven-measurement-report' | relative_url }}).
+Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic baseline, XLR, before recap (19 Dec 2026)]({{ '/assets/files/audio-lab/dacmagic-baseline-xlr-before-recap.pdf' | relative_url }}), DacMagic XLR into a Behringer UMC202HD through a 10 dB pad (THD, SMPTE IMD, frequency response, noise). The LLM generated the PDF. See the [example prompt]({{ '/projects/audio-lab/how-to/#example-mcp-driven-measurement-report' | relative_url }}).
 
 **$20** permanent license via PayPal (Windows, Linux, macOS Apple Silicon). Enter your purchase email and key in the app. Settings stay local.
 
