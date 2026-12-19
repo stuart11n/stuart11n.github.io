@@ -471,8 +471,8 @@ body.blaster-down .shell {
 .dat-mark {
   grid-row: 1 / span 2;
   display: block;
-  width: auto;
-  height: 2.85rem;
+  width: 2.85rem;
+  height: auto;
 }
 
 .footer-txt {
@@ -539,10 +539,10 @@ body.blaster-down .shell {
 }
 
 .md-sub {
-  font-size: 0.36rem;
+  font-size: 0.48rem;
   font-weight: 700;
   color: #d88a3c;
-  width: 0.45rem;
+  width: 0.6rem;
   text-align: right;
   flex-shrink: 0;
 }
@@ -681,8 +681,8 @@ body.blaster-down .shell {
 }
 
 .j-footer .dat-mark {
-  width: auto;
-  height: 2.85rem;
+  width: 2.85rem;
+  height: auto;
   transform: translateY(-50%);
 }
 
