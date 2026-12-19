@@ -219,6 +219,8 @@ Set tracking force and anti-skate first. Use a test record with **left-only** an
 
 Dual-channel generator on the **IO playback** device. Keeps running across display modes; Analyzer, MCP `lab_tone`, or Monitor takes over the DAC when started.
 
+![Audio Lab AWG controls with CH1 at 500 Hz and CH2 at 250 Hz, Amp couple 1:2, master 85%](/assets/images/turntable-audio/howto-awg-controls.png){: .center-image }
+
 ![Audio Lab AWG with CH1 sine and CH2 ramp at 1000 Hz and 1.000 Vpp, IO panel open](/assets/images/turntable-audio/howto-awg.png){: .center-image }
 
 - Per channel — wave, freq, amp (Vpp), offset, phase, Cont/Mod/Sweep/Burst, invert, OUT On.
