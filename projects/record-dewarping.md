@@ -14,7 +14,7 @@ card_desc: "Flattens a warped record on the printer bed."
 
 I flatten warped records on my 3D printer bed. A warp makes the stylus ride up and down and the tonearm never settles. Vinyl goes soft when it's gently warmed, so a warp can be pressed flat again. I heat mine to 57&nbsp;&deg;C between two sheets of glass. That's warm enough for the vinyl to relax and flatten, and cool enough that the grooves and the label stay intact. The bed holds that temperature for hours. Sunlight is uncontrolled: a dark record can get far hotter than you meant, the heat is uneven, and a few extra degrees can damage the grooves. The printer stays at 57&nbsp;&deg;C for the whole soak, so the record warms evenly and doesn't overshoot.
 
-Please try this on a record you don't mind losing first. You do this at your own risk. Results may not be optimal on vinyl with lipped edges. The one in the video is lipped!
+Please try this on a record you don't mind losing first. You do this at your own risk. Results may not be optimal on vinyl with lipped edges. The one in the video is lipped, and it was vastly improved.
 
 ## Before and after
 
