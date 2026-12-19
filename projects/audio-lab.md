@@ -269,7 +269,7 @@ Apple Silicon `.dmg` (unsigned). Drag **s16n Audio Lab** to Applications. On fir
 
 *Minimum window width: 1280 px.*
 
-## Other turntable projects
+## Other audio projects
 
 - [Record Dewarping](/projects/record-dewarping/) — flatten a warped record with a heated bed and two sheets of glass
 - [Stylus Saver](/projects/stylus-saver/) — cuts power when a manual side runs too long, and tracks stylus hours

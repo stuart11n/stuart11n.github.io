@@ -153,7 +153,7 @@ Runs locally on Windows and macOS (Apple Silicon). 44.1 kHz export and core brow
           <li>Compact Cassette — J-card + Side A/B shell labels (88.9 × 40.919 mm, NAC CL12 with window cutout).</li>
           <li>CD — Tray card + 240 × 120 mm bi-fold front insert.</li>
           <li>Spread tracks — Adds a second fold-out panel on cassette/MiniDisc (5-panel card) or two columns on CD so long track lists stay readable.</li>
-          <li>Styling — Eight themes (Air, Dawn, Sunset, Goa, GOK, Night, Navy, Slate), ten motifs (Sweep, Disc, Ring, Wave, Ridge, Mandala, City, Stars, Theme, None), custom color swatches, and <strong>Contrast spine</strong>.</li>
+          <li>Styling — Eight themes (Air, Dawn, Sunset, Goa, GOK, Night, Navy, Slate), ten motifs (Sweep, Disc, Ring, Wave, Ridge, Mandala, City, Stars, Theme, None), custom color swatches, and Contrast spine.</li>
         </ul>
       </div>
     </div>

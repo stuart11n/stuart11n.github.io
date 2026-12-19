@@ -84,7 +84,7 @@ The older VM740ML and the newer AT-VM740xML are different cartridges, with diffe
 
 The Audio-Technica figures are from Audio-Technica's published specifications. Confirm the static compliance, body height, and tracking force against the manufacturer's current datasheet for your exact cartridge, and redo the calculation yourself before you print. Specifications change between models and revisions, retailer listings are often wrong, and I may have made a mistake. Use this table at your own risk.
 
-## Other turntable projects
+## Other audio projects
 
 - [Record Dewarping](/projects/record-dewarping/) — flatten a warped record with a heated bed and two sheets of glass
 - [Stylus Saver](/projects/stylus-saver/) — cuts power when a manual side runs too long, and tracks stylus hours

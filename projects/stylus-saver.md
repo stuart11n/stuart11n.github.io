@@ -170,7 +170,7 @@ I printed a simple enclosure for mine:
 
 ![image-20260529173840529](/assets/images/image-20260529173840529.jpg){: .center-image .small-image }
 
-## Other turntable projects
+## Other audio projects
 
 - [Record Dewarping](/projects/record-dewarping/) — flatten a warped record with a heated bed and two sheets of glass
 - [ToF Stylus Saver](/projects/tof-stylus-saver/) — watches the tonearm and cuts turntable power

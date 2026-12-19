@@ -90,7 +90,7 @@ The first two comment lines are there so Bambu printers recognize the file. I've
 - Time — change the number in `G4 S7200`. The value is in seconds, so 3 hours would be `G4 S10800`.
 - A warp that returns usually needs a longer hold or a slower cool-down.
 
-## Other turntable projects
+## Other audio projects
 
 - [Stylus Saver](/projects/stylus-saver/) — cuts power when a manual side runs too long, and tracks stylus hours
 - [ToF Stylus Saver](/projects/tof-stylus-saver/) — watches the tonearm and cuts turntable power
