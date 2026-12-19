@@ -281,6 +281,8 @@ Fixes 1-sample skew between ADC channels (shows as a fat X-Y ellipse on a mono t
 
 ### MCP
 
+MCP needs the license.
+
 1. Enable **Tools → MCP → SERVER ON** (`http://127.0.0.1:18766/mcp`; override with `S16N_LAB_CONTROL_PORT`). For stdio-only hosts, run `s16n-audio-lab --mcp`.
 2. Tools: `lab_help`, `lab_get`, `lab_measure`, `lab_set`, `lab_source`, `lab_tone`, `lab_analyzer`, `lab_scpi`, `lab_capture`.
 3. `lab_tone` accepts Hz strings (`"2000"`) or presets (`1k`, `3k`, `3150`, `10k`, `sweep`, `pink`) at `0`, `-10`, or `-20` (starting it stops AWG). Analyzer uses `lab_set` (`display_mode: "analyzer"`, `analyzer_test`: `thd|imd|xtalk|dr`, `analyzer_imd`: `smpte|ccif`, `analyzer_xtalk`: `ltor|rtol`) then `lab_analyzer` (`action: "run"`). See `lab_help` for unsupported UI controls.

@@ -252,7 +252,7 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-mcp" aria-labelledby="al-tab-mcp" hidden>
     <h3>MCP server</h3>
-    <p>Enable via <strong>Tools → MCP → SERVER ON</strong>. Localhost only (<code>127.0.0.1:18766</code>, override with <code>S16N_LAB_CONTROL_PORT</code>).</p>
+    <p>MCP needs the license. Enable via <strong>Tools → MCP → SERVER ON</strong>. Localhost only (<code>127.0.0.1:18766</code>, override with <code>S16N_LAB_CONTROL_PORT</code>).</p>
     <ul>
       <li>Streamable HTTP MCP at <code>/mcp</code>, REST under <code>/v1/*</code>, or stdio bridge via <code>s16n-audio-lab --mcp</code></li>
       <li>Read state, peak labels, Analyzer (A/B), and SCPI snapshots</li>
