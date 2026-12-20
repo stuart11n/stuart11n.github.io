@@ -30,6 +30,7 @@ keywords:
   - IMD
   - crosstalk
   - dynamic range
+  - RIAA
   - cartridge azimuth
   - MCP
   - SCPI
@@ -61,10 +62,10 @@ Use a class-compliant stereo USB interface with **line** inputs. A laptop or pho
 - **E1DA Cosmos ADC DM** — XLR inputs up to 10 Vrms, or the 2.5 mm AUX input up to 43 Vrms. Plug in the power USB-C first. Windows 10 and later need no driver. Full scale follows the range switch. Keep DC within ±1 V.
 - **MOTU M4** — use front inputs 1 and 2. For a line-level source, MOTU says to use a 1/4 inch plug. A +4 dBu XLR cable goes through the mic preamp. Line input max is +18 dBu. Rates go to 192 kHz. MOTU provides a Windows driver.
 - **Behringer UMC202HD** — set combo jacks to **LINE**. I recommend the XLR input. Use **PAD**. I recommend 10 to 15 dB attenuators because it runs out of headroom at 0 dBFS.
-- **Behringer UCA202 / UCA222** — RCA line-in, no mic preamp. It's a poor device. Okay for a basic setup. Critical measurement needs a better interface. Some units need **−1 sample** on **Channel B trim**. Verify with a split mono tone on **X-Y**. You want a straight line.
+- **Behringer UCA202 / UCA222** — RCA line-in, no mic preamp. Okay for a basic setup. Critical measurement needs a better interface. Some units need **−1 sample** on **Channel B trim**. Verify with a split mono tone on **X-Y**. You want a straight line.
 - **Focusrite Scarlett 2i2** (or similar) — set inputs to **LINE**.
 - **48 kHz** covers most work. Max frequency is Nyquist (half the sample rate). On Windows, Audio Lab uses **WASAPI exclusive** mode and sets the rate from **Source**. See [Sample rate (Windows exclusive)](#sample-rate-windows-exclusive).
-- Turntable cartridges still need a phono stage. Audio Lab has no RIAA.
+- Turntable cartridges still need a phono stage. The Analyzer RIAA test generates the inverse curve for that stage.
 
 ### Connections
 
@@ -129,7 +130,7 @@ Right-side tabs: **Control, Measure, Source, Tools**. Modes: **Y-T, X-Y, W&amp;F
 
 #### Analyzer
 
-Generates the matching stimulus and displays live spectrum plus sticky A/B readings (loop output into the ADC or DUT).
+Generates the matching stimulus. THD, IMD, crosstalk, and dynamic range show the live spectrum and sticky A/B readings. RIAA shows an error chart. Loop the output into the ADC or the device under test.
 
 ![Audio Lab Analyzer THD / THD+N split view on the 4% THD demo](/assets/images/turntable-audio/howto-analyzer-thd.png){: .center-image }
 
@@ -137,6 +138,9 @@ Generates the matching stimulus and displays live spectrum plus sticky A/B readi
 - IMD — **SMPTE** (60 Hz + 7 kHz, 4:1) or **CCIF** (19 + 20 kHz, needs ≥ 44.1 kHz) (A and B).
 - Crosstalk — 1 kHz on one channel, **L→R** or **R→L** (quiet vs driven, dB).
 - Dynamic Range — AES17 1 kHz at −60 dBFS, notched, unweighted or A-weighted, referenced to the measured tone (A and B).
+- RIAA — inverse RIAA stepped sine from 20 Hz to 20 kHz. Choose **RIAA** or **RIAA+IEC**. The chart is error in dB, referenced to 1 kHz, with A, B, and the A/B ratio. Guides sit at ±0.2 dB and ±1 dB.
+
+For a phono input I use a resistive divider. Put 4.7 kΩ in series and 10 Ω to ground, and drive it with 2.1 V. That puts about 4.5 mV at the preamp. Do this with care. Check the divider before you connect the phono input. The preamp output goes to the ADC.
 
 ![Audio Lab Analyzer IMD SMPTE on the IMD demo](/assets/images/turntable-audio/howto-analyzer-imd.png){: .center-image }
 
@@ -288,7 +292,7 @@ MCP needs Pro.
 
 1. Enable **Tools → MCP → SERVER ON** (`http://127.0.0.1:18766/mcp`; override with `S16N_LAB_CONTROL_PORT`). For stdio-only hosts, run `s16n-audio-lab --mcp`.
 2. Tools: `lab_help`, `lab_get`, `lab_measure`, `lab_set`, `lab_source`, `lab_tone`, `lab_analyzer`, `lab_scpi`, `lab_capture`.
-3. `lab_tone` accepts Hz strings (`"2000"`) or presets (`1k`, `3k`, `3150`, `10k`, `sweep`, `pink`) at `0`, `-10`, or `-20` (starting it stops AWG). Analyzer uses `lab_set` (`display_mode: "analyzer"`, `analyzer_test`: `thd|imd|xtalk|dr`, `analyzer_imd`: `smpte|ccif`, `analyzer_xtalk`: `ltor|rtol`) then `lab_analyzer` (`action: "run"`). See `lab_help` for unsupported UI controls.
+3. `lab_tone` accepts Hz strings (`"2000"`) or presets (`1k`, `3k`, `3150`, `10k`, `sweep`, `pink`) at `0`, `-10`, or `-20` (starting it stops AWG). Analyzer uses `lab_set` (`display_mode: "analyzer"`, `analyzer_test`: `thd|imd|xtalk|dr|riaa`, `analyzer_imd`: `smpte|ccif`, `analyzer_xtalk`: `ltor|rtol`, `analyzer_riaa`: `riaa|iec`) then `lab_analyzer` (`action: "run"`). See `lab_help` for unsupported UI controls.
 
 #### Example: MCP-driven measurement report
 
