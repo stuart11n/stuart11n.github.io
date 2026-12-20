@@ -322,7 +322,7 @@ What that turns into:
 - `lab_get` / `lab_measure` — read state, list outputs, confirm signal.
 - `lab_tone` — play test tones on the chosen output.
 - `lab_set` — switch display and analyzer settings.
-- `lab_analyzer` — run THD, IMD, crosstalk, dynamic range, and RIAA.
+- `lab_analyzer` — run THD, IMD, crosstalk, and dynamic range. RIAA is the phono-stage test.
 - `lab_capture` — save each test as CSV in the exports folder.
 
 #### Example: Spectrograph, then a Y-T tone check
