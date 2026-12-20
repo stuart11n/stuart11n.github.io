@@ -19,6 +19,7 @@ keywords:
   - test record
   - reference tape
   - usb adc
+  - e1da cosmos adc dm
   - behringer uca202
   - notch
   - cursors
@@ -57,6 +58,7 @@ I use [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) with a USB ADC an
 
 Use a class-compliant stereo USB interface with **line** inputs. A laptop or phone mic is the wrong input for this. **FILE** mode also replays WAV, FLAC, or MP3.
 
+- **E1DA Cosmos ADC DM** — XLR inputs up to 10 Vrms, or the 2.5 mm AUX input up to 43 Vrms. Plug in the power USB-C first. Windows 10 and later need no driver. Full scale follows the range switch. Keep DC within ±1 V.
 - **Behringer UMC202HD** — set combo jacks to **LINE**. I recommend 10 to 15 dB attenuators because it runs out of headroom at 0 dBFS.
 - **Behringer UCA202 / UCA222** — RCA line-in, no mic preamp. Some units need **−1 sample** on **Channel B trim**. Verify with a split mono tone on **X-Y**. You want a straight line.
 - **Focusrite Scarlett 2i2** (or similar) — set inputs to **LINE**.
