@@ -138,9 +138,7 @@ Generates the matching stimulus. THD, IMD, crosstalk, and dynamic range show the
 - IMD — **SMPTE** (60 Hz + 7 kHz, 4:1) or **CCIF** (19 + 20 kHz, needs ≥ 44.1 kHz) (A and B).
 - Crosstalk — 1 kHz on one channel, **L→R** or **R→L** (quiet vs driven, dB).
 - Dynamic Range — AES17 1 kHz at −60 dBFS, notched, unweighted or A-weighted, referenced to the measured tone (A and B).
-- RIAA — inverse RIAA stepped sine from 20 Hz to 20 kHz. Choose **RIAA** or **RIAA+IEC**. The chart is error in dB, referenced to 1 kHz, with A, B, and the A/B ratio. Guides sit at ±0.2 dB and ±1 dB.
-
-For a phono input I use a resistive divider. Put 4.7 kΩ in series and 10 Ω to ground, and drive it with 2.1 V. That puts about 4.5 mV at the preamp. Do this with care. Check the divider before you connect the phono input. The preamp output goes to the ADC.
+- RIAA — inverse RIAA stepped sine from 20 Hz to 20 kHz. Choose **RIAA** or **RIAA+IEC**. The chart is error in dB, referenced to 1 kHz, with A, B, and the A/B ratio. Guides sit at ±0.2 dB and ±1 dB. The steps are in [Check phono-stage RIAA](#check-phono-stage-riaa).
 
 ![Audio Lab Analyzer IMD SMPTE on the IMD demo](/assets/images/turntable-audio/howto-analyzer-imd.png){: .center-image }
 
@@ -185,15 +183,32 @@ Use a test record with **3.15 kHz**, **3 kHz**, or **1 kHz**.
 2. Set **Pink EQ** (+3 dB/oct), **Log** X, and **Average High**.
 3. Play a test-record pink-noise band and let it settle. Ideal response is flat and matched between channels.
 
+### Check phono-stage RIAA
+
+Analyzer needs Pro. This checks the phono stage.
+
+For a phono input I use a resistive divider. Put 4.7 kΩ in series and 10 Ω to ground, and drive it with 2.1 V. That puts about 4.5 mV at the preamp. Do this with care. Check the divider before you connect the phono input.
+
+1. Feed the analyzer output into the divider. Connect the divider output to the phono input, and the preamp output to the ADC.
+2. Open **Analyzer**, choose **RIAA**, and pick **RIAA** or **RIAA+IEC** to match the stage. **RIAA+IEC** is for a stage that also has the IEC low-frequency rolloff.
+3. Click **Start**. The generator plays an inverse RIAA stepped sine from 20 Hz to 20 kHz. It starts at 1 kHz, holds each step for about a second, and repeats. A full pass takes about half a minute.
+4. Wait until the 1 kHz step is stored, then let the other steps fill the chart. Error is in dB against that channel's own 1 kHz level, so a correct stage reads flat. **A** and **B** show the worst error on each channel. The chart also draws the A/B ratio. Guides sit at ±0.2 dB and ±1 dB.
+
 ### Set turntable anti-skate
 
 Set tracking force first. Use a loud tracking band (e.g., 300 Hz).
 
 ![Audio Lab Y-T of a clean 1 kHz tone on A and B, good tracking](/assets/images/turntable-audio/howto-yt-antiskate.png){: .center-image }
 
-1. Connect phono stage, enable **A** and **B**, open **Y-T** with **Auto scale** and **Measure** (watch **THD**).
+1. Connect phono stage, enable **A** and **B**, open **Y-T** with **Auto scale** and **Measure**.
 2. Check **FFT** (dB, **Log** X, Average Off) for asymmetric harmonics or hash.
 3. Adjust anti-skate until A and B stay clean or break up together. Too little dirties **B** (right/outer) first; too much dirties **A** (left/inner). Recheck on an inner-groove band if available.
+
+The THD alternative uses a 1 kHz lateral band. Play that band and compare **THD** on **A** and **B**.
+
+1. On **Y-T**, open **Measure** and switch the **A** and **B** tabs. **THD** is for the selected channel.
+2. **Analyzer → THD** shows both channels. Click **Stop** if **Stimulus** is running. The record supplies the 1 kHz tone. Analyzer needs Pro.
+3. Adjust anti-skate until the two THD readings sit close together. Too little anti-skate raises **B** first. Too much raises **A** first.
 
 ![Audio Lab FFT of a 1 kHz tone plus harmonics, dB and Log X](/assets/images/turntable-audio/howto-fft-antiskate.png){: .center-image }
 
