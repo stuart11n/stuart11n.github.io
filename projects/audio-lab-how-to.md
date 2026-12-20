@@ -59,8 +59,9 @@ I use [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) with a USB ADC an
 Use a class-compliant stereo USB interface with **line** inputs. A laptop or phone mic is the wrong input for this. **FILE** mode also replays WAV, FLAC, or MP3.
 
 - **E1DA Cosmos ADC DM** — XLR inputs up to 10 Vrms, or the 2.5 mm AUX input up to 43 Vrms. Plug in the power USB-C first. Windows 10 and later need no driver. Full scale follows the range switch. Keep DC within ±1 V.
-- **Behringer UMC202HD** — set combo jacks to **LINE**. I recommend 10 to 15 dB attenuators because it runs out of headroom at 0 dBFS.
-- **Behringer UCA202 / UCA222** — RCA line-in, no mic preamp. Some units need **−1 sample** on **Channel B trim**. Verify with a split mono tone on **X-Y**. You want a straight line.
+- **MOTU M4** — use front inputs 1 and 2. For a line-level source, MOTU says to use a 1/4 inch plug. A +4 dBu XLR cable goes through the mic preamp. Line input max is +18 dBu. Rates go to 192 kHz. MOTU provides a Windows driver.
+- **Behringer UMC202HD** — set combo jacks to **LINE**. I recommend the XLR input. Use **PAD**. I recommend 10 to 15 dB attenuators because it runs out of headroom at 0 dBFS.
+- **Behringer UCA202 / UCA222** — RCA line-in, no mic preamp. It's a poor device. Okay for a basic setup. Critical measurement needs a better interface. Some units need **−1 sample** on **Channel B trim**. Verify with a split mono tone on **X-Y**. You want a straight line.
 - **Focusrite Scarlett 2i2** (or similar) — set inputs to **LINE**.
 - **48 kHz** covers most work. Max frequency is Nyquist (half the sample rate). On Windows, Audio Lab uses **WASAPI exclusive** mode and sets the rate from **Source**. See [Sample rate (Windows exclusive)](#sample-rate-windows-exclusive).
 - Turntable cartridges still need a phono stage. Audio Lab has no RIAA.
@@ -71,7 +72,7 @@ To feed RCA outputs into balanced combo/XLR inputs, use a **pseudo-balanced RCA-
 
 ### Set input level
 
-On **Source**, set **Max Input Level** for your interface (**2 dBV** default, **1.8 dBV** pro, **+17.8 dBV** UMC202HD, **+19.8 dBV** Scarlett 2i2). This scales the volt labels. Actual gain comes from the hardware knob. On Windows, exclusive mode bypasses the Windows mixer. For accurate volt readings, see [Calibration](#calibration).
+On **Source**, set **Max Input Level** for your interface (**2 dBV** default, **1.8 dBV** pro, **+17.8 dBV** UMC202HD, **+19.8 dBV** Scarlett 2i2). When the input name contains Cosmos, the XLR and AUX range buttons appear, including the lowest-noise settings. E1DA prints those voltages at −0.5 dBFS, and each button stores 0 dBFS, which is 0.5 dB higher. This scales the volt labels. Actual gain comes from the hardware knob. On Windows, exclusive mode bypasses the Windows mixer. For accurate volt readings, see [Calibration](#calibration).
 
 ### Controls
 
