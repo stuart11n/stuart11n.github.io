@@ -2,7 +2,7 @@
 layout: post
 title: Audio Lab How to
 description: >-
-  How I use Audio Lab with a USB ADC and a test tape or test record. Connections, level, the AWG, azimuth, wow and flutter, frequency response, anti-skate, channel balance, Rigol SCPI, and driving it from MCP.
+  How I use Audio Lab with a USB ADC and a test tape or test record. Connections, level, the AWG, azimuth, wow and flutter, frequency response, RIAA, anti-skate, channel balance, Rigol SCPI, and driving it from MCP.
 image: /assets/images/turntable-audio/scope-hero.jpg
 permalink: /projects/audio-lab/how-to/
 tags:
@@ -40,7 +40,7 @@ keywords:
   - function generator
 ---
 
-I use [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) with a USB ADC and a test tape or test record. Built-in demos work if you don't have those. **FILE** playback needs Pro.
+I use [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) with a USB ADC and a test tape or test record. Built-in demos work if you don't have those. **FILE** playback needs Pro. The Analyzer RIAA test checks a phono stage.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab.exe">Download for Windows</a>
@@ -307,7 +307,7 @@ What that turns into:
 - `lab_get` / `lab_measure` — read state, list outputs, confirm signal.
 - `lab_tone` — play test tones on the chosen output.
 - `lab_set` — switch display and analyzer settings.
-- `lab_analyzer` — run THD, IMD, crosstalk, and dynamic range.
+- `lab_analyzer` — run THD, IMD, crosstalk, dynamic range, and RIAA.
 - `lab_capture` — save each test as CSV in the exports folder.
 
 #### Example: Spectrograph, then a Y-T tone check

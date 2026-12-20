@@ -3,7 +3,7 @@ layout: post
 title: Audio Lab
 subtitle: "Scope, spectrum, AWG, and meters for USB line-in."
 description: >-
-  Desktop audio lab for USB line-in: Y-T and X-Y scopes, FFT, spectrograph, dual-channel AWG (waveforms, mod, sweep, burst), wow & flutter, and an AES17-style analyzer (THD, IMD, crosstalk, dynamic range). Optional Rigol SCPI parallel path. Windows, Linux, and macOS. Triggers, cursors, notch filtering, PNG/WebM export, file sources, and a local MCP server.
+  Desktop audio lab for USB line-in: Y-T and X-Y scopes, FFT, spectrograph, dual-channel AWG (waveforms, mod, sweep, burst), wow & flutter, and an AES17-style analyzer (THD, IMD, crosstalk, dynamic range, RIAA). Optional Rigol SCPI parallel path. Windows, Linux, and macOS. Triggers, cursors, notch filtering, PNG/WebM export, file sources, and a local MCP server.
 image: /assets/images/turntable-audio/scope-hero.jpg
 permalink: /projects/audio-lab/
 homepage: true
@@ -33,6 +33,7 @@ keywords:
   - CCIF
   - crosstalk
   - dynamic range
+  - RIAA
   - AES17
   - distortion
   - frequency response
@@ -65,7 +66,7 @@ card_wide: true
 
 ![Audio Lab FFT color grade on the Comb demo](/assets/images/turntable-audio/scope-hero.jpg){: .center-image }
 
-I use Audio Lab to check turntables, tape decks, and line-level gear from a USB line-in. It has Y-T and X-Y scopes, FFT, spectrograph, dual-channel AWG, wow & flutter, and an AES17-style analyzer (THD, IMD, crosstalk, dynamic range). Bandwidth runs up to half the ADC's open sample rate.
+I use Audio Lab to check turntables, tape decks, and line-level gear from a USB line-in. It has Y-T and X-Y scopes, FFT, spectrograph, dual-channel AWG, wow & flutter, and an analyzer for THD, IMD, crosstalk, dynamic range, and RIAA. Bandwidth runs up to half the ADC's open sample rate.
 
 There are built-in demos and a [web version](https://scope.s16n.com). Procedures are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
 
@@ -141,7 +142,7 @@ The scope opens free on Windows, Linux, and macOS Apple Silicon: live input and 
       <li><strong>FFT</strong> — spectrum</li>
       <li><strong>Spectrograph</strong> — waterfall (time across, frequency up)</li>
       <li><strong>W&amp;F</strong> — wow &amp; flutter and demodulated wobble</li>
-      <li><strong>Analyzer</strong> — THD / THD+N, IMD, crosstalk, dynamic range</li>
+      <li><strong>Analyzer</strong> — THD / THD+N, IMD, crosstalk, dynamic range, RIAA</li>
       <li><strong>AWG</strong> — dual-channel waveform generator with CRT preview</li>
     </ul>
     <h3>Input and export</h3>
@@ -211,12 +212,13 @@ The scope opens free on Windows, Linux, and macOS Apple Silicon: live input and 
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-analyzer" aria-labelledby="al-tab-analyzer" hidden>
     <h3>Analyzer</h3>
-    <p>AES17-style tests with a built-in stimulus generator and live spectrum. THD, THD+N, IMD, and Dynamic Range report channels A and B separately.</p>
+    <p>The analyzer generates the stimulus. THD, THD+N, IMD, and Dynamic Range report channels A and B separately. RIAA plots phono-stage error in dB.</p>
     <ul>
       <li>THD / THD+N — 1 kHz at −1 dBFS, unweighted or A-weighted</li>
       <li>IMD — <strong>SMPTE</strong> (60 Hz + 7 kHz, 4:1) or <strong>CCIF</strong> (19 + 20 kHz; needs ≥ 44.1 kHz)</li>
       <li>Crosstalk — 1 kHz on one channel, <strong>L→R</strong> or <strong>R→L</strong>, quiet vs driven in dB</li>
       <li>Dynamic Range — AES17 1 kHz at −60 dBFS, notched, unweighted or A-weighted, referenced to the measured tone (sine RMS)</li>
+      <li>RIAA — inverse RIAA stepped sine from 20 Hz to 20 kHz, plain RIAA or RIAA+IEC. The chart is error in dB, referenced to 1 kHz</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-analyzer-thd.png' | relative_url }}" alt="Audio Lab Analyzer THD / THD+N"></p>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-analyzer-xtalk.png' | relative_url }}" alt="Audio Lab Analyzer Crosstalk L→R"></p>
