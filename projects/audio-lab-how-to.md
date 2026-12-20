@@ -38,7 +38,7 @@ keywords:
   - function generator
 ---
 
-I use [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) with a USB ADC and a test tape or test record. Built-in demos and **FILE** playback work if you don't have those.
+I use [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) with a USB ADC and a test tape or test record. Built-in demos work if you don't have those. **FILE** playback needs Pro.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab.exe">Download for Windows</a>
@@ -281,7 +281,7 @@ Fixes 1-sample skew between ADC channels (shows as a fat X-Y ellipse on a mono t
 
 ### MCP
 
-MCP needs the license.
+MCP needs Pro.
 
 1. Enable **Tools → MCP → SERVER ON** (`http://127.0.0.1:18766/mcp`; override with `S16N_LAB_CONTROL_PORT`). For stdio-only hosts, run `s16n-audio-lab --mcp`.
 2. Tools: `lab_help`, `lab_get`, `lab_measure`, `lab_set`, `lab_source`, `lab_tone`, `lab_analyzer`, `lab_scpi`, `lab_capture`.

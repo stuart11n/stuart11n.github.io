@@ -71,7 +71,7 @@ There are built-in demos and a [web version](https://scope.s16n.com). Procedures
 
 Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic baseline, XLR, before recap (19 Dec 2026)]({{ '/assets/files/audio-lab/dacmagic-baseline-xlr-before-recap.pdf' | relative_url }}), DacMagic XLR into a Behringer UMC202HD through a 10 dB pad (THD, SMPTE IMD, frequency response, noise). The LLM generated the PDF. See the [example prompt]({{ '/projects/audio-lab/how-to/#example-mcp-driven-measurement-report' | relative_url }}).
 
-**$20** permanent license via PayPal (Windows, Linux, macOS Apple Silicon). Enter your purchase email and key in the app. Settings stay local.
+The scope opens free on Windows, Linux, and macOS Apple Silicon: live input and the demos, Y-T and X-Y, trigger, cursors, auto scale, and FFT up to 8k at rates up to 48 kHz. **Pro** is a **$49** permanent license via PayPal. It adds 96 kHz and 192 kHz, 16k and 32k FFT, spectrograph, wow and flutter, the analyzer, AWG, file playback, math, filters, Channel B trim, input level calibration, PNG and WebM export, Rigol SCPI, and MCP. Enter your purchase email and key in the app. Settings stay local.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab.exe">Download for Windows</a>
@@ -252,7 +252,7 @@ Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-mcp" aria-labelledby="al-tab-mcp" hidden>
     <h3>MCP server</h3>
-    <p>MCP needs the license. Enable via <strong>Tools → MCP → SERVER ON</strong>. Localhost only (<code>127.0.0.1:18766</code>, override with <code>S16N_LAB_CONTROL_PORT</code>).</p>
+    <p>MCP needs Pro. Enable via <strong>Tools → MCP → SERVER ON</strong>. Localhost only (<code>127.0.0.1:18766</code>, override with <code>S16N_LAB_CONTROL_PORT</code>).</p>
     <ul>
       <li>Streamable HTTP MCP at <code>/mcp</code>, REST under <code>/v1/*</code>, or stdio bridge via <code>s16n-audio-lab --mcp</code></li>
       <li>Read state, peak labels, Analyzer (A/B), and SCPI snapshots</li>
