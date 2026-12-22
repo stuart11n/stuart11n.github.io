@@ -179,7 +179,26 @@
       }
     }
 
-    function activate(index, focusTab, revealTile) {
+    function tabSlug(tab) {
+      var explicit = tab.getAttribute("data-tab");
+      if (explicit) return explicit.toLowerCase();
+      var id = tab.id || "";
+      var match = id.match(/-tab-(.+)$/);
+      return (match ? match[1] : id).toLowerCase();
+    }
+
+    function indexFromHash(raw) {
+      var key = (raw || "").replace(/^#/, "").trim().toLowerCase();
+      if (!key) return -1;
+      for (var i = 0; i < tabs.length; i++) {
+        if (tabSlug(tabs[i]) === key) return i;
+        if ((tabs[i].id || "").toLowerCase() === key) return i;
+        if (panels[i] && (panels[i].id || "").toLowerCase() === key) return i;
+      }
+      return -1;
+    }
+
+    function activate(index, focusTab, revealTile, updateHash) {
       tabs.forEach(function (tab, i) {
         var on = i === index;
         tab.setAttribute("aria-selected", on ? "true" : "false");
@@ -188,11 +207,19 @@
       });
       if (focusTab) tabs[index].focus();
       if (tiles && revealTile) scrollTileIntoView(tabs[index]);
+      if (updateHash && window.history && window.history.replaceState) {
+        var slug = tabSlug(tabs[index]);
+        if (slug) {
+          try {
+            window.history.replaceState(null, "", "#" + slug);
+          } catch (e) {}
+        }
+      }
     }
 
     tabs.forEach(function (tab, i) {
       tab.addEventListener("click", function () {
-        activate(i, false, true);
+        activate(i, false, true, true);
       });
       tab.addEventListener("keydown", function (event) {
         var next = i;
@@ -208,9 +235,18 @@
           return;
         }
         event.preventDefault();
-        activate(next, true, true);
+        activate(next, true, true, true);
       });
     });
+
+    function syncFromHash() {
+      var idx = indexFromHash(window.location.hash);
+      if (idx !== -1) {
+        activate(idx, false, true, false);
+      }
+    }
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
 
     if (tiles) {
       var dragging = false;
