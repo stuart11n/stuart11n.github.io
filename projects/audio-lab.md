@@ -37,6 +37,9 @@ keywords:
   - AES17
   - distortion
   - frequency response
+  - frequency sweep
+  - test record
+  - cartridge loading
   - signal analyzer
   - noise
   - measure audio
@@ -112,6 +115,14 @@ The scope opens free on Windows, Linux, and macOS Apple Silicon: live input and 
       <img src="{{ '/assets/images/turntable-audio/howto-analyzer-thd.png' | relative_url }}" alt="" draggable="false">
       <span>Analyzer</span>
     </button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-sweep" aria-controls="al-panel-sweep" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/howto-analyzer-sweep.png' | relative_url }}" alt="" draggable="false">
+      <span>Sweep</span>
+    </button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-diag" aria-controls="al-panel-diag" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/howto-diag-sweep.png' | relative_url }}" alt="" draggable="false">
+      <span>DIAG</span>
+    </button>
     <button type="button" class="tabs__tab" role="tab" id="al-tab-awg" aria-controls="al-panel-awg" aria-selected="false">
       <img src="{{ '/assets/images/turntable-audio/howto-awg-controls.png' | relative_url }}" alt="" draggable="false">
       <span>AWG</span>
@@ -142,7 +153,8 @@ The scope opens free on Windows, Linux, and macOS Apple Silicon: live input and 
       <li><strong>FFT</strong> — spectrum</li>
       <li><strong>Spectrograph</strong> — waterfall (time across, frequency up)</li>
       <li><strong>W&amp;F</strong> — wow &amp; flutter and demodulated wobble</li>
-      <li><strong>Analyzer</strong> — THD / THD+N, IMD, crosstalk, dynamic range, RIAA</li>
+      <li><strong>Analyzer</strong> — THD / THD+N, IMD, crosstalk, dynamic range, RIAA, test-record sweeps</li>
+      <li><strong>DIAG</strong> — records a test LP or CD, finds each band, and grades it</li>
       <li><strong>AWG</strong> — dual-channel waveform generator with CRT preview</li>
     </ul>
     <h3>Input and export</h3>
@@ -222,6 +234,34 @@ The scope opens free on Windows, Linux, and macOS Apple Silicon: live input and 
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-analyzer-thd.png' | relative_url }}" alt="Audio Lab Analyzer THD / THD+N"></p>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-analyzer-xtalk.png' | relative_url }}" alt="Audio Lab Analyzer Crosstalk L→R"></p>
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-sweep" aria-labelledby="al-tab-sweep" hidden>
+    <h3>Sweep</h3>
+    <p>Sweep is under Analyzer. It reads a test-record frequency sweep as it plays, so there's no generator. I drop the stylus and it plots each sweep against its own level at 1 kHz. A second or more without a tone starts a new track, and fixed tones are tracked but not plotted.</p>
+    <ul>
+      <li>Axes — Log or Lin frequency, dB or linear level</li>
+      <li>RIAA — As played for RIAA cuts, Remove for constant-velocity cuts</li>
+      <li>Readout — ±3 dB band edges, peak, and low for each channel. A channel more than 12 dB down at 1 kHz reads as not driven, with its crosstalk</li>
+      <li>Cursors — two frequency cursors set the band and read the L/R level</li>
+      <li>Tracks — show, hide, or pick each sweep, or follow the newest</li>
+    </ul>
+    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-analyzer-sweep.png' | relative_url }}" alt="Audio Lab Sweep on an Ortofon left-channel sweep with RIAA removed, right channel reading as not driven"></p>
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-diag" aria-labelledby="al-tab-diag" hidden>
+    <h3>DIAG</h3>
+    <p>DIAG records a test LP side or test CD to FLAC while a deck drawing follows along. Detect finds each band from the disc's track list, and Analyze measures them and fills in the summary tiles and a diagnosis. DIAG is free. The PDF report needs Pro.</p>
+    <ul>
+      <li>Test LPs — The Ultimate Analogue Test LP, Ortofon Test Record, and Realistic 50-1001 (HiFi/Stereo Review Model 211)</li>
+      <li>Test CDs — Sound Check (Alan Parsons and Stephen Court, Mobile Fidelity Sound Lab SPCD 15)</li>
+      <li>Gear — turntable, cartridge, and preamp for LP; CD player and DAC for CD, saved with each recording and report</li>
+      <li>Spectrum — log 20 Hz to 50 kHz under the deck while recording</li>
+      <li>Spectrograph — the strip spans the whole side and fills in as it plays</li>
+      <li>Tiles — speed, wow and flutter, THD, crosstalk, channel balance, tonearm and ultrasonic resonance, IMD (VTA), anti-skate, frequency response, azimuth, rumble</li>
+    </ul>
+    <p>Frequency response is graded to 20 kHz. Anything above that is listed beside it. RIAA cuts set the headline figure, and constant-velocity cuts are shown as non-RIAA.</p>
+    <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-awg" aria-labelledby="al-panel-awg" hidden>
