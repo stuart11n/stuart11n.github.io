@@ -177,11 +177,15 @@ Use a test record with **3.15 kHz**, **3 kHz**, or **1 kHz**.
 
 ### Check turntable frequency response
 
-![Audio Lab FFT on Pink EQ (demo defaults: Linear X, Average Low)](/assets/images/turntable-audio/howto-fft-pink.png){: .center-image }
+Analyzer needs Pro. Use a test-record frequency sweep (such as The Ultimate Analogue Test LP A6 or Ortofon Test Record A1–A4).
 
-1. Connect phono stage, open **FFT**, enable **A** and **B**.
-2. Set **Pink EQ** (+3 dB/oct), **Log** X, and **Average High**.
-3. Play a test-record pink-noise band and let it settle. Ideal response is flat and matched between channels.
+![Audio Lab Sweep on an Ortofon left-channel sweep with RIAA removed, right channel reading as not driven](/assets/images/turntable-audio/howto-analyzer-sweep.png){: .center-image }
+
+1. Connect the phono stage to the ADC, open **Analyzer**, and choose **Sweep**.
+2. Set the axes to **Log** frequency and **dB** level.
+3. Set **RIAA** to **As played** for an RIAA-cut sweep (like Ultimate A6), or **Remove** for a constant-velocity cut (like Ortofon A1–A4).
+4. Drop the stylus on the sweep band. Each sweep plots automatically against its own level at 1 kHz, and a pause of a second or more starts a new track.
+5. Read the ±3 dB band edges, peak, and low for each channel. On a single-channel sweep, the other channel reads as not driven with its crosstalk. Use the two frequency cursors to inspect specific points.
 
 ### Check phono-stage RIAA
 

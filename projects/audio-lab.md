@@ -71,7 +71,7 @@ card_wide: true
 
 Use Audio Lab to check turntables, tape decks, and line-level gear from a USB line-in. It has Y-T and X-Y scopes, FFT, spectrograph, dual-channel AWG, wow & flutter, and an analyzer for THD, IMD, crosstalk, dynamic range, and RIAA. Bandwidth runs up to half the ADC's open sample rate.
 
-Turntable and DAC diagnostics in DIAG are FREE, and so is the scope.
+Turntable and DAC diagnostics in [DIAG](#diag) are FREE, and so is the [scope](#yt).
 
 There are built-in demos. Procedures are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
 
@@ -155,7 +155,7 @@ The scope opens free on Windows, Linux, and macOS Apple Silicon: live input and 
       <li><strong>Spectrograph</strong> — waterfall (time across, frequency up)</li>
       <li><strong>W&amp;F</strong> — wow &amp; flutter and demodulated wobble</li>
       <li><strong>Analyzer</strong> — THD / THD+N, IMD, crosstalk, dynamic range, RIAA, test-record sweeps</li>
-      <li><strong>DIAG</strong> — records a test LP or CD, finds each band, and grades it</li>
+      <li><strong><a href="#diag">DIAG</a></strong> — records a test LP or CD, finds each band, and grades it</li>
       <li><strong>AWG</strong> — dual-channel waveform generator with CRT preview</li>
     </ul>
     <h3>Input and export</h3>
