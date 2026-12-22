@@ -265,6 +265,7 @@ The scope opens free on Windows, Linux, and macOS Apple Silicon: live input and 
       <li>Tiles — speed, wow and flutter, THD, crosstalk, channel balance, tonearm and ultrasonic resonance, IMD (VTA), anti-skate, frequency response, azimuth, rumble</li>
     </ul>
     <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
+    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-diag-results.png' | relative_url }}" alt="Audio Lab DIAG summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP"></p>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-awg" aria-labelledby="al-panel-awg" hidden>
