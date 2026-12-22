@@ -16,7 +16,7 @@ Connect the DAC or CD player's analog line-out to your USB ADC. If the DAC outpu
 
 ## Full CD checkup with DIAG
 
-Switch [DIAG]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) to **CD** mode to test a CD player and DAC from a test CD (such as *Sound Check* or the *s16n DIAG Reference CD*). DIAG records the disc to FLAC, detects every track, and reports frequency response, THD, IMD, crosstalk, channel balance, phase, W&F/clock accuracy, and noise floor.
+Switch [DIAG]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) to **CD** mode to test a CD player and DAC from a test CD (such as *Sound Check* or the [s16n DIAG Reference CD]({{ '/projects/audio-lab/guide/diag-cd/' | relative_url }})). DIAG records the disc to FLAC, detects every track, and reports frequency response, THD, IMD, crosstalk, channel balance, phase, W&F/clock accuracy, and noise floor.
 
 ## Bench tests with Analyzer
 

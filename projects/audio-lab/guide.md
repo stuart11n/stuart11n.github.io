@@ -40,7 +40,7 @@ Use [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) with a USB ADC and 
 - [Spectrograph]({{ '/projects/audio-lab/guide/spectrograph/' | relative_url }}) — waterfall, frequency scales, Sharp reassignment, scrub strip
 - [Wow & Flutter]({{ '/projects/audio-lab/guide/wf/' | relative_url }}) — DIN/JIS/NAB/CCIR/AES 2σ, carriers, eccentricity notch
 - [Analyzer]({{ '/projects/audio-lab/guide/analyzer/' | relative_url }}) — THD/THD+N, IMD, crosstalk, dynamic range, Sweep, RIAA
-- [DIAG]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) — full test-LP and test-CD recording, detection, analysis, and PDF report
+- [DIAG]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) — full test-LP and test-CD recording, detection, analysis, and PDF report ([s16n DIAG Reference CD]({{ '/projects/audio-lab/guide/diag-cd/' | relative_url }}))
 - [AWG]({{ '/projects/audio-lab/guide/awg/' | relative_url }}) — dual-channel waveform generator, modulation, sweep, burst
 - [SCPI and MCP]({{ '/projects/audio-lab/guide/scpi-mcp/' | relative_url }}) — Rigol DHO parallel capture and local MCP automation
 

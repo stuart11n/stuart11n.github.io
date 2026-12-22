@@ -28,7 +28,7 @@ DIAG is free (PDF export needs Pro). It turns a test LP or test CD into a repeat
 ## Built-in test discs
 
 - Test LPs — *The Ultimate Analogue Test LP*, *Ortofon Test Record*, and *Realistic 50-1001* (HiFi/Stereo Review Model 211).
-- Test CDs — *Sound Check* (Alan Parsons and Stephen Court, Mobile Fidelity Sound Lab SPCD 15) and *s16n DIAG Reference CD*.
+- Test CDs — *Sound Check* (Alan Parsons and Stephen Court, Mobile Fidelity Sound Lab SPCD 15) and [s16n DIAG Reference CD]({{ '/projects/audio-lab/guide/diag-cd/' | relative_url }}).
 
 ## What DIAG measures
 

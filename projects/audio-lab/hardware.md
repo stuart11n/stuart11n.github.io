@@ -19,7 +19,7 @@ Use a class-compliant stereo USB interface with **line** inputs. A laptop or pho
 - E1DA Cosmos ADC DM — XLR inputs up to 10 Vrms, or the 2.5 mm AUX input up to 43 Vrms. Plug in the power USB-C first. Windows 10 and later need no driver. Full scale follows the range switch. Keep DC within ±1 V.
 - MOTU M4 — use front inputs 1 and 2. For a line-level source, MOTU says to use a 1/4 inch plug. A +4 dBu XLR cable goes through the mic preamp. Line input max is +18 dBu. Rates go to 192 kHz. MOTU provides a Windows driver.
 - Behringer UMC202HD — set combo jacks to **LINE**. I recommend the XLR input. Use **PAD**. I recommend 10 to 15 dB attenuators because it runs out of headroom at 0 dBFS.
-- Behringer UCA202 / UCA222 — RCA line-in, no mic preamp. Okay for a basic setup. Critical measurement needs a better interface. Some units need **−1 sample** on **Channel B trim**. Verify with a split mono tone on **X-Y**. You want a straight line.
+- Behringer UCA202 / UCA222 — RCA line-in. Okay for a basic setup. Critical measurement needs a better interface. Some units need **−1 sample** on **Channel B trim**. Verify with a split mono tone on **X-Y**. You want a straight line.
 - Focusrite Scarlett 2i2 (or similar) — set inputs to **LINE**.
 - Sample rate — **48 kHz** covers most work. Max frequency is Nyquist (half the sample rate). Use 96 kHz for ultrasonic sweeps or clean 20 kHz rolloff. See [Sample rate (Windows exclusive)]({{ '/projects/audio-lab/guide/install/#sample-rate-windows-exclusive' | relative_url }}).
 - Phono stage — turntable cartridges still need a phono stage. The [Analyzer RIAA]({{ '/projects/audio-lab/guide/turntable/#check-phono-stage-riaa' | relative_url }}) test generates the inverse curve for that stage.
