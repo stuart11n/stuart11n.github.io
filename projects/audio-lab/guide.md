@@ -23,6 +23,7 @@ Use [Audio Lab]({{ '/projects/audio-lab/' | relative_url }}) with a USB ADC and 
 
 - [Install (Windows, Linux, macOS)]({{ '/projects/audio-lab/guide/install/' | relative_url }}) — downloads, Linux packages, macOS first launch, and Windows WASAPI exclusive sample rates
 - [Hardware and calibration]({{ '/projects/audio-lab/guide/hardware/' | relative_url }}) — recommended USB ADCs, cables, Max Input Level, 2 dBV calibration, and Channel B sample trim
+- [Free and Pro license]({{ '/projects/audio-lab/guide/pro/' | relative_url }}) — what's free and what the $49 permanent Pro license adds
 
 ## By device under test (DUT)
 

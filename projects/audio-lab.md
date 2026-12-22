@@ -69,21 +69,14 @@ card_wide: true
 
 ![Audio Lab FFT color grade on the Comb demo](/assets/images/turntable-audio/scope-hero.jpg){: .center-image }
 
-Use Audio Lab to check turntables, tape decks, and line-level gear from a USB line-in. It has Y-T and X-Y scopes, FFT, spectrograph, dual-channel AWG, wow & flutter, and an analyzer for THD, IMD, crosstalk, dynamic range, and RIAA. Bandwidth runs up to half the ADC's open sample rate.
+Measure turntables, tape decks, DACs, and amps from a USB line-in. Windows, Linux, and macOS Apple Silicon.
 
-Turntable and DAC diagnostics in [DIAG](#diag) are FREE, and so is the [scope](#yt).
-
-There are built-in demos. Procedures, hardware setup, and per-mode docs are in the [User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}).
-
-Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic baseline, XLR, before recap (19 Dec 2026)]({{ '/assets/files/audio-lab/dacmagic-baseline-xlr-before-recap.pdf' | relative_url }}), DacMagic XLR into a Behringer UMC202HD through a 10 dB pad (THD, SMPTE IMD, frequency response, noise). The LLM generated the PDF. See the [example prompt]({{ '/projects/audio-lab/guide/scpi-mcp/#example-mcp-driven-measurement-report' | relative_url }}).
-
-The scope opens free on Windows, Linux, and macOS Apple Silicon: live input and the demos, Y-T and X-Y, trigger, cursors, auto scale, and FFT up to 8k at rates up to 48 kHz. **Pro** is a **$49** permanent license via PayPal. It adds 96 kHz and 192 kHz, 16k and 32k FFT, spectrograph, wow and flutter, the analyzer, AWG, file playback, math, filters, Channel B trim, input level calibration, PNG and WebM export, Rigol SCPI, and MCP. Enter your purchase email and key in the app. Settings stay local.
+The [scope](#yt) and [DIAG](#diag) test-disc checkup are free. See [Pro License]({{ '/projects/audio-lab/guide/pro/' | relative_url }}) for the $49 upgrade.
 
 <div class="cta-row">
-  <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab.exe">Download for Windows</a>
-  <a class="btn btn--ghost" href="{{ '/projects/audio-lab/guide/install/#linux' | relative_url }}">Linux</a>
-  <a class="btn btn--ghost" href="{{ '/projects/audio-lab/guide/install/#macos' | relative_url }}">macOS ARM</a>
+  <a class="btn btn--primary" href="{{ '/projects/audio-lab/guide/install/' | relative_url }}">Download</a>
   <a class="btn btn--info" href="{{ '/projects/audio-lab/guide/' | relative_url }}">User Guide</a>
+  <a class="btn btn--ghost" href="{{ '/projects/audio-lab/guide/pro/' | relative_url }}">Pro License</a>
 </div>
 
 <div class="tabs tabs--tiles" data-tabs>
