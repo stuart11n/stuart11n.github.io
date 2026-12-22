@@ -69,7 +69,7 @@ card_wide: true
 
 ![Audio Lab FFT color grade on the Comb demo](/assets/images/turntable-audio/scope-hero.jpg){: .center-image }
 
-I use Audio Lab to check turntables, tape decks, and line-level gear from a USB line-in. It has Y-T and X-Y scopes, FFT, spectrograph, dual-channel AWG, wow & flutter, and an analyzer for THD, IMD, crosstalk, dynamic range, and RIAA. Bandwidth runs up to half the ADC's open sample rate.
+Use Audio Lab to check turntables, tape decks, and line-level gear from a USB line-in. It has Y-T and X-Y scopes, FFT, spectrograph, dual-channel AWG, wow & flutter, and an analyzer for THD, IMD, crosstalk, dynamic range, and RIAA. Bandwidth runs up to half the ADC's open sample rate.
 
 There are built-in demos and a [web version](https://scope.s16n.com). Procedures are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
 
