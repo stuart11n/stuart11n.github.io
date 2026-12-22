@@ -239,14 +239,22 @@
       });
     });
 
-    function syncFromHash() {
+    function syncFromHash(smooth) {
       var idx = indexFromHash(window.location.hash);
       if (idx !== -1) {
         activate(idx, false, true, false);
+        if (root.scrollIntoView) {
+          root.scrollIntoView({
+            behavior: smooth && !reduceMotion ? "smooth" : "auto",
+            block: "start"
+          });
+        }
       }
     }
-    syncFromHash();
-    window.addEventListener("hashchange", syncFromHash);
+    syncFromHash(false);
+    window.addEventListener("hashchange", function () {
+      syncFromHash(true);
+    });
 
     if (tiles) {
       var dragging = false;
