@@ -73,17 +73,17 @@ Use Audio Lab to check turntables, tape decks, and line-level gear from a USB li
 
 Turntable and DAC diagnostics in [DIAG](#diag) are FREE, and so is the [scope](#yt).
 
-There are built-in demos. Procedures are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
+There are built-in demos. Procedures, hardware setup, and per-mode docs are in the [User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}).
 
-Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic baseline, XLR, before recap (19 Dec 2026)]({{ '/assets/files/audio-lab/dacmagic-baseline-xlr-before-recap.pdf' | relative_url }}), DacMagic XLR into a Behringer UMC202HD through a 10 dB pad (THD, SMPTE IMD, frequency response, noise). The LLM generated the PDF. See the [example prompt]({{ '/projects/audio-lab/how-to/#example-mcp-driven-measurement-report' | relative_url }}).
+Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic baseline, XLR, before recap (19 Dec 2026)]({{ '/assets/files/audio-lab/dacmagic-baseline-xlr-before-recap.pdf' | relative_url }}), DacMagic XLR into a Behringer UMC202HD through a 10 dB pad (THD, SMPTE IMD, frequency response, noise). The LLM generated the PDF. See the [example prompt]({{ '/projects/audio-lab/guide/scpi-mcp/#example-mcp-driven-measurement-report' | relative_url }}).
 
 The scope opens free on Windows, Linux, and macOS Apple Silicon: live input and the demos, Y-T and X-Y, trigger, cursors, auto scale, and FFT up to 8k at rates up to 48 kHz. **Pro** is a **$49** permanent license via PayPal. It adds 96 kHz and 192 kHz, 16k and 32k FFT, spectrograph, wow and flutter, the analyzer, AWG, file playback, math, filters, Channel B trim, input level calibration, PNG and WebM export, Rigol SCPI, and MCP. Enter your purchase email and key in the app. Settings stay local.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab.exe">Download for Windows</a>
-  <a class="btn btn--ghost" href="#linux">Linux</a>
-  <a class="btn btn--ghost" href="#macos">macOS ARM</a>
-  <a class="btn btn--info" href="{{ '/projects/audio-lab/how-to/' | relative_url }}">How To</a>
+  <a class="btn btn--ghost" href="{{ '/projects/audio-lab/guide/install/#linux' | relative_url }}">Linux</a>
+  <a class="btn btn--ghost" href="{{ '/projects/audio-lab/guide/install/#macos' | relative_url }}">macOS ARM</a>
+  <a class="btn btn--info" href="{{ '/projects/audio-lab/guide/' | relative_url }}">User Guide</a>
 </div>
 
 <div class="tabs tabs--tiles" data-tabs>
@@ -324,33 +324,7 @@ The scope opens free on Windows, Linux, and macOS Apple Silicon: live input and 
   </div>
 </div>
 
-### Linux
-{: #linux}
-
-x86_64, **glibc 2.35+** (Ubuntu 22.04, Debian 12, Fedora 36+).
-
-```
-# Fedora
-sudo dnf install alsa-lib gtk3 libxkbcommon libxcb mesa-libGL libX11
-
-# Debian / Ubuntu
-sudo apt install libasound2 libgtk-3-0 libxkbcommon0 libxcb-shape0 libxcb-xfixes0 libgl1 libx11-6
-```
-
-<div class="cta-row">
-  <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab-linux">Download for Linux</a>
-</div>
-
-### macOS
-{: #macos}
-
-Apple Silicon `.dmg` (unsigned). Drag **s16n Audio Lab** to Applications. On first launch, either Control-click and choose **Open**, or allow it under **System Settings → Privacy &amp; Security → Open Anyway**.
-
-<div class="cta-row">
-  <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab-macos-arm.dmg">Download for macOS ARM</a>
-</div>
-
-*Minimum window width: 1280 px.*
+*Linux and macOS ARM downloads and install notes are in the [User Guide]({{ '/projects/audio-lab/guide/install/' | relative_url }}). Minimum window width: 1280 px.*
 
 ## Other audio projects
 
