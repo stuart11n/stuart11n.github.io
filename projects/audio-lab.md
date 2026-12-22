@@ -73,7 +73,7 @@ Use Audio Lab to check turntables, tape decks, and line-level gear from a USB li
 
 Turntable and DAC diagnostics in DIAG are FREE, and so is the scope.
 
-There are built-in demos and a [web version](https://scope.s16n.com). Procedures are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
+There are built-in demos. Procedures are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
 
 Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic baseline, XLR, before recap (19 Dec 2026)]({{ '/assets/files/audio-lab/dacmagic-baseline-xlr-before-recap.pdf' | relative_url }}), DacMagic XLR into a Behringer UMC202HD through a 10 dB pad (THD, SMPTE IMD, frequency response, noise). The LLM generated the PDF. See the [example prompt]({{ '/projects/audio-lab/how-to/#example-mcp-driven-measurement-report' | relative_url }}).
 
@@ -83,7 +83,6 @@ The scope opens free on Windows, Linux, and macOS Apple Silicon: live input and 
   <a class="btn btn--primary" href="https://github.com/stuart11n/s16n-releases/releases/download/audio-lab-latest/s16n-audio-lab.exe">Download for Windows</a>
   <a class="btn btn--ghost" href="#linux">Linux</a>
   <a class="btn btn--ghost" href="#macos">macOS ARM</a>
-  <a class="btn btn--ghost" href="https://scope.s16n.com">Free Web Version</a>
   <a class="btn btn--info" href="{{ '/projects/audio-lab/how-to/' | relative_url }}">How To</a>
 </div>
 
