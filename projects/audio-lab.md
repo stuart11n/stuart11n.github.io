@@ -71,6 +71,8 @@ card_wide: true
 
 Use Audio Lab to check turntables, tape decks, and line-level gear from a USB line-in. It has Y-T and X-Y scopes, FFT, spectrograph, dual-channel AWG, wow & flutter, and an analyzer for THD, IMD, crosstalk, dynamic range, and RIAA. Bandwidth runs up to half the ADC's open sample rate.
 
+Turntable and DAC diagnostics in DIAG are FREE, and so is the scope.
+
 There are built-in demos and a [web version](https://scope.s16n.com). Procedures are on the [How To]({{ '/projects/audio-lab/how-to/' | relative_url }}) page.
 
 Agents can drive Audio Lab over MCP and write up the results. Example: [DacMagic baseline, XLR, before recap (19 Dec 2026)]({{ '/assets/files/audio-lab/dacmagic-baseline-xlr-before-recap.pdf' | relative_url }}), DacMagic XLR into a Behringer UMC202HD through a 10 dB pad (THD, SMPTE IMD, frequency response, noise). The LLM generated the PDF. See the [example prompt]({{ '/projects/audio-lab/how-to/#example-mcp-driven-measurement-report' | relative_url }}).
