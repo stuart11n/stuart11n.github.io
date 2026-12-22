@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Audio Lab
-subtitle: "Scope, spectrum, AWG, and meters for USB line-in."
+subtitle: "Turn your PC into an audio analyzer for testing, measurement, diagnosis and repair."
 description: >-
   Desktop audio lab for USB line-in: Y-T and X-Y scopes, FFT, spectrograph, dual-channel AWG (waveforms, mod, sweep, burst), wow & flutter, and an AES17-style analyzer (THD, IMD, crosstalk, dynamic range, RIAA). Optional Rigol SCPI parallel path. Windows, Linux, and macOS. Triggers, cursors, notch filtering, PNG/WebM export, file sources, and a local MCP server.
 image: /assets/images/turntable-audio/scope-hero.jpg
@@ -69,7 +69,7 @@ card_wide: true
 
 ![Audio Lab FFT color grade on the Comb demo](/assets/images/turntable-audio/scope-hero.jpg){: .center-image }
 
-Measure turntables, tape decks, DACs, and amps from a USB line-in. Windows, Linux, and macOS Apple Silicon.
+Windows, Linux, and macOS Apple Silicon.
 
 The [scope](#yt) and [DIAG](#diag) test-disc checkup are free. See [Pro License]({{ '/projects/audio-lab/guide/pro/' | relative_url }}) for the $49 upgrade.
 
