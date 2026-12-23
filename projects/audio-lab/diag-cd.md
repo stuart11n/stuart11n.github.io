@@ -12,13 +12,13 @@ tags:
 
 [User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [DIAG]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · [DAC and CD player]({{ '/projects/audio-lab/guide/dac/' | relative_url }}) · **s16n DIAG Reference CD**
 
-The **s16n DIAG Reference CD** is a 14-track Red Book audio CD built specifically for Audio Lab's [DIAG]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) mode. General-purpose test CDs run an hour or more and spend most of that time on third-octave spot tones, pink noise, and music tracks that DIAG doesn't grade. This disc trims the run down to **3 minutes 30 seconds** while feeding every headline tile DIAG measures.
+The **s16n DIAG Reference CD** is a 14-track Red Book audio CD built specifically for Audio Lab's [DIAG]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) mode. General-purpose test CDs run an hour or more and spend most of that time on third-octave spot tones, pink noise, and music tracks that DIAG doesn't grade. This disc trims the run down to **3 minutes 56 seconds** while feeding every headline tile DIAG measures.
 
 *Download link (WAVs + CUE sheet) coming soon.*
 
 ## Track list
 
-Total runtime: **3 min 30 s** (210 s). Each non-silence track starts with a 0.5 s silent lead-in and uses 8 ms raised-cosine fades.
+Total runtime: **3 min 56 s** (236 s). Each signal track opens with 2 s of digital silence, so DIAG can see where one track ends and the next begins, and uses 8 ms raised-cosine fades. Times below are the signal length after that silence.
 
 | # | Signal | Level | Time | What DIAG reads |
 |---|---|---|---|---|
