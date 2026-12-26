@@ -22,12 +22,22 @@ Open **Report**. Pick **LP**, **CD**, or **Lab**. LP and CD checkup are free. PD
 4. **PDF** — the PDF chip on a History analysis writes the report (Pro). Audio Lab opens the file when it is ready.
 
 ## Lab
+{: #lab}
 
-Pick **Lab** next to **LP** and **CD**. Enter the DUT and any notes. **Start** plays the generator through multitone, THD and THD+N, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a 20 Hz–20 kHz sweep. The input is measured after each stimulus, then a PDF is written under `Documents/AudioLab/AWG/reports`. **PDF** opens the latest report in that folder. **Stop** ends a run early.
+Lab needs Pro. Open **Report** and pick **Lab**. Audio Lab plays the generator through the analyzer tests, measures the input, and writes the PDF itself.
 
-**RIAA** is off until you turn it on. With it on, the run also steps RIAA and RIAA+IEC. Wow and flutter stays on its own mode, because that reading needs a carrier from the deck or the record.
+1. Connect the generator output to the device under test, and the device output to the USB ADC. For a DAC, select that DAC as the **IO playback** device. For a power amp, use a dummy load and a divider. See [Amplifier and preamp]({{ '/projects/audio-lab/guide/amplifier/' | relative_url }}).
+2. Open **Report** and pick **Lab**.
+3. Enter **DUT** and any **Notes**. Both print on the report.
+4. Leave **RIAA** off for a line-level device. Turn it on for a phono stage. The run then also steps RIAA and RIAA+IEC. A phono input still needs the divider in [Check phono-stage RIAA]({{ '/projects/audio-lab/guide/turntable/#check-phono-stage-riaa' | relative_url }}).
+5. Click **Start**. The plot and the panel show each test as it finishes. **Stop** ends the run early.
+6. When the run finishes, Audio Lab writes the PDF under `Documents/AudioLab/AWG/reports` and **PDF** opens the latest file.
 
-Level, weighting, and the multitone clock come from the current Analyzer settings.
+The run covers THD+N multitone, THD and THD+N, channel balance, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a 20 Hz–20 kHz sweep. Level, weighting, and the multitone clock come from the current Analyzer settings. Wow and flutter stays on [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}), because that reading needs a carrier from the deck or the record.
+
+> The 1 kHz capture also reports hum at 50 Hz, 60 Hz, 100 Hz, and 120 Hz. The report then flags bass rolloff that fits dried coupling or bypass capacitors, a lifted bass or treble that fits a tone control left on, channel imbalance, crosstalk, high distortion, hum, and RIAA error. A flat, quiet run says none of those symptoms stood out.
+
+Example Lab report: [DACMagic, 25 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}), into a Behringer UMC202HD with a 10 dB pad.
 
 <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
 
@@ -48,3 +58,4 @@ Level, weighting, and the multitone clock come from the current Analyzer setting
 
 - [Turntable and phono stage]({{ '/projects/audio-lab/guide/turntable/' | relative_url }})
 - [DAC and CD player]({{ '/projects/audio-lab/guide/dac/' | relative_url }})
+- [Amplifier and preamp]({{ '/projects/audio-lab/guide/amplifier/' | relative_url }})

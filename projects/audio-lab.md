@@ -273,7 +273,11 @@ The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro Lice
       <li>LP tiles — speed, wow and flutter, THD, crosstalk, channel balance, tonearm and ultrasonic resonance, IMD (VTA), anti-skate, frequency response, azimuth, rumble</li>
       <li>CD tiles — clock accuracy (shown as Speed), THD, IMD, crosstalk, channel balance, frequency response, and noise floor on a digital-silence track</li>
     </ul>
-    <p>Lab writes a bench PDF. Enter the DUT and any notes, then click Start. The generator plays multitone, THD and THD+N, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a 20 Hz–20 kHz sweep. PDF opens the latest file under Documents/AudioLab/AWG/reports. Turn RIAA on to add RIAA and RIAA+IEC. Wow and flutter stays on W&amp;F, because that reading needs a carrier from the deck or the record.</p>
+    <p>Lab writes the report itself. Enter the DUT and any notes, then click Start. The generator plays multitone, THD and THD+N, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a 20 Hz–20 kHz sweep. PDF opens the latest file under Documents/AudioLab/AWG/reports. Turn RIAA on to add RIAA and RIAA+IEC. Wow and flutter stays on W&amp;F, because that reading needs a carrier from the deck or the record.</p>
+    <blockquote>
+      <p>The 1 kHz capture also reports hum at 50 Hz, 60 Hz, 100 Hz, and 120 Hz. The report then flags bass rolloff that fits dried coupling or bypass capacitors, a lifted bass or treble that fits a tone control left on, channel imbalance, crosstalk, high distortion, hum, and RIAA error. A flat, quiet run says none of those symptoms stood out.</p>
+    </blockquote>
+    <p>Example Lab report: <a href="{{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}">DACMagic, 25 Dec 2026</a>, into a Behringer UMC202HD with a 10 dB pad.</p>
     <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-diag-results.png' | relative_url }}" alt="Audio Lab Report summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP"></p>
   </div>

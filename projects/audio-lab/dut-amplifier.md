@@ -20,7 +20,7 @@ Never connect speaker terminals directly to a USB ADC's line inputs. Use an **8 
 
 Drive the preamp's line input from your interface's output and feed the preamp's output back into the ADC.
 
-- Distortion and noise — run [Analyzer]({{ '/projects/audio-lab/guide/analyzer/' | relative_url }}) for **THD / THD+N**, **IMD** (SMPTE and CCIF), **Crosstalk** (L→R and R→L), and **Dynamic Range**. **Lab** under [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) runs the same tests and writes a PDF.
+- Distortion and noise — run [Analyzer]({{ '/projects/audio-lab/guide/analyzer/' | relative_url }}) for **THD / THD+N**, **IMD** (SMPTE and CCIF), **Crosstalk** (L→R and R→L), and **Dynamic Range**. [Report → Lab]({{ '/projects/audio-lab/guide/diag/#lab' | relative_url }}) runs those tests and writes the PDF.
 - Frequency response and tone controls — drive a 20 Hz–20 kHz sweep from [AWG]({{ '/projects/audio-lab/guide/awg/' | relative_url }}) and watch it in [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) or [Analyzer → Sweep]({{ '/projects/audio-lab/guide/analyzer/#sweep' | relative_url }}) to verify flat bypass and tone-control curves.
 - Channel balance and volume-pot tracking — feed a 1 kHz tone from **AWG** and compare **A** and **B** RMS in [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) (Auto scale off) at several volume positions, especially low listening levels where pots drift most.
 

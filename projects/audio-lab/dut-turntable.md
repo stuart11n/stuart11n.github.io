@@ -95,7 +95,7 @@ For a phono input use a resistive divider. Put 4.7 kΩ in series and 10 Ω to gr
 3. Click **Start**. The generator plays an inverse RIAA stepped sine from 20 Hz to 20 kHz. It starts at 1 kHz, holds each step for about a second, and repeats. A full pass takes about half a minute.
 4. Wait until the 1 kHz step is stored, then let the other steps fill the chart. Error is in dB against that channel's own 1 kHz level, so a correct stage reads flat. **A** and **B** show the worst error on each channel. The chart also draws the A/B ratio. Guides sit at ±0.2 dB and ±1 dB.
 
-On [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}), **Lab** can add RIAA and RIAA+IEC to the bench PDF. Turn **RIAA** on before **Start**.
+On [Report → Lab]({{ '/projects/audio-lab/guide/diag/#lab' | relative_url }}), turn **RIAA** on before **Start** to add RIAA and RIAA+IEC to the bench PDF.
 
 ## Check rumble and hum
 {: #check-rumble-and-hum}

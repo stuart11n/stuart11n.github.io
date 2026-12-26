@@ -28,4 +28,4 @@ AWG needs Pro. It is a dual-channel generator (~0.1 Hz–20 kHz) on the **IO pla
 
 Set CH1 to **Sine**, **1000 Hz**, Amp **2.0 Vpp** (full scale) or lower, **OUT On**, and click **Start**. (Analyzer uses Source/IO **Level**: `0 / −10 / −20 dB`.)
 
-**Lab** under [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) uses this generator for a bench PDF. **Start** there plays the analyzer stimuli and writes the readings. **PDF** opens the file.
+[Report → Lab]({{ '/projects/audio-lab/guide/diag/#lab' | relative_url }}) uses this generator for a bench PDF. **Start** there plays the analyzer stimuli and writes the readings. **PDF** opens the file.
