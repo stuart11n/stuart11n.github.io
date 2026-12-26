@@ -31,12 +31,6 @@ Parallel acquire from a **Rigol DHO** on the LAN while USB capture keeps running
 2. Tools — `lab_help`, `lab_get`, `lab_measure`, `lab_set`, `lab_source`, `lab_tone`, `lab_analyzer`, `lab_scpi`, `lab_capture`.
 3. `lab_tone` accepts Hz strings (`"2000"`) or presets (`1k`, `3k`, `3150`, `10k`, `sweep`, `pink`) at `0`, `-10`, or `-20` (starting it stops AWG). Analyzer uses `lab_set` (`display_mode: "analyzer"`, `analyzer_test`: `thd|imd|xtalk|dr|riaa`, `analyzer_imd`: `smpte|ccif`, `analyzer_xtalk`: `ltor|rtol`, `analyzer_riaa`: `riaa|iec`) then `lab_analyzer` (`action: "run"`). See `lab_help` for unsupported UI controls.
 
-### Example: Lab report
-
-Audio Lab writes the bench report itself from [Report → Lab]({{ '/projects/audio-lab/guide/diag/#lab' | relative_url }}). Example: [DACMagic, 25 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}), into a Behringer UMC202HD with a 10 dB pad.
-
-> The 1 kHz capture also reports hum at 50 Hz, 60 Hz, 100 Hz, and 120 Hz. The report then flags bass rolloff that fits dried coupling or bypass capacitors, a lifted bass or treble that fits a tone control left on, channel imbalance, crosstalk, high distortion, hum, and RIAA error. A flat, quiet run says none of those symptoms stood out.
-
 ### Example: Spectrograph, then a Y-T tone check
 
 Something you can hand an agent:

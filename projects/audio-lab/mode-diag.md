@@ -19,7 +19,7 @@ Open **Report**. Pick **LP**, **CD**, or **Lab**. LP and CD checkup are free. PD
 1. **Record** — pick **LP** or **CD**, choose the test disc, enter your gear tags and any notes, and play the side or disc. Audio Lab captures it to FLAC with a live 20 Hz–50 kHz log spectrum and a side-length spectrograph.
 2. **Detect** — locate each band on the recording from the disc's track profile.
 3. **Analyze** — measure every band and fill in the summary tiles and plain-English diagnosis. You can combine multiple sides or discs into one analysis.
-4. **PDF** — the PDF chip on a History analysis writes the report (Pro). Audio Lab opens the file when it is ready.
+4. **PDF** — the PDF button on a History analysis writes the report (Pro). Audio Lab opens the file when it is ready.
 
 ## Lab
 {: #lab}
@@ -34,8 +34,6 @@ Lab needs Pro. Open **Report** and pick **Lab**. Audio Lab plays the generator t
 6. When the run finishes, Audio Lab writes the PDF under `Documents/AudioLab/AWG/reports` and **PDF** opens the latest file.
 
 The run covers THD+N multitone, THD and THD+N, channel balance, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a 20 Hz–20 kHz sweep. Level, weighting, and the multitone clock come from the current Analyzer settings. Wow and flutter stays on [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}), because that reading needs a carrier from the deck or the record.
-
-> The 1 kHz capture also reports hum at 50 Hz, 60 Hz, 100 Hz, and 120 Hz. The report then flags bass rolloff that fits dried coupling or bypass capacitors, a lifted bass or treble that fits a tone control left on, channel imbalance, crosstalk, high distortion, hum, and RIAA error. A flat, quiet run says none of those symptoms stood out.
 
 Example Lab report: [DACMagic, 25 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}), into a Behringer UMC202HD with a 10 dB pad.
 

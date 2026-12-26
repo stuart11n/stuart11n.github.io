@@ -22,8 +22,6 @@ Switch [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) to **CD*
 
 Follow [Report → Lab]({{ '/projects/audio-lab/guide/diag/#lab' | relative_url }}). **Start** plays multitone, THD and THD+N, both IMD standards, crosstalk, dynamic range, and a sweep into the DAC. The ADC reads the analog output, and Audio Lab writes the PDF. **PDF** opens it.
 
-> The 1 kHz capture also reports hum at 50 Hz, 60 Hz, 100 Hz, and 120 Hz. The report then flags bass rolloff that fits dried coupling or bypass capacitors, a lifted bass or treble that fits a tone control left on, channel imbalance, crosstalk, high distortion, hum, and RIAA error. A flat, quiet run says none of those symptoms stood out.
-
 Example: [DACMagic Lab report, 25 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}).
 
 ## Bench tests with Analyzer
