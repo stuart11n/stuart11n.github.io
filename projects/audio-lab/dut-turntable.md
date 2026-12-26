@@ -18,6 +18,10 @@ Connect the turntable through a phono stage into your USB ADC's line inputs. See
 
 If you have a supported test LP (The Ultimate Analogue Test LP, Ortofon Test Record, or Realistic 50-1001), [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) records the whole side to FLAC, finds every band, and grades speed, wow & flutter, THD, crosstalk, balance, resonance, IMD (VTA), anti-skate, frequency response, azimuth, and rumble in one pass.
 
+![Audio Lab Report LP with Ortofon Test Record side A ready to record](/assets/images/turntable-audio/howto-report-lp.png){: .center-image }
+
+![Audio Lab Report summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP](/assets/images/turntable-audio/howto-diag-results.png){: .center-image }
+
 ## Check turntable wow and flutter
 {: #check-turntable-wow-and-flutter}
 
@@ -50,7 +54,7 @@ Mode: [Analyzer → Crosstalk]({{ '/projects/audio-lab/guide/analyzer/' | relati
 
 ![Audio Lab Analyzer Crosstalk at −40.0 dB L→R on the Crosstalk demo](/assets/images/turntable-audio/howto-analyzer-xtalk.png){: .center-image }
 
-1. Connect phono stage (**Source → Live**); enable **A** and **B**.
+1. Connect phono stage (**IO → Live**); enable **A** and **B**.
 2. Open **Analyzer → Crosstalk**. The record supplies the tone, so leave the app's stimulus off the ADC.
 3. Play the **left-only** band with **Drive = L→R** and nudge azimuth for the most negative reading.
 4. Play the **right-only** band with **Drive = R→L** and balance both directions (vinyl typically bottoms out in the mid −20s to −30s dB). Recheck channel balance afterward.
@@ -79,6 +83,8 @@ The THD alternative uses a 1 kHz lateral band. Play that band and compare **THD*
 
 Modes: [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) or [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}).
 
+![Audio Lab Y-T of a 1 kHz tone on A and B with Auto off](/assets/images/turntable-audio/howto-yt-balance.png){: .center-image }
+
 1. Connect phono stage, enable **A** and **B**, and turn **Auto scale** off.
 2. Play a midband (1 kHz) lateral/L+R tone and compare **RMS / Vpp** or **FFT** peaks (or use Pink EQ FFT across the band).
 3. Within a few tenths of a dB is normal. ≥ 1 dB points to cartridge, wiring, or phono stage.
@@ -87,6 +93,8 @@ Modes: [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) or [FFT]({{ '
 {: #check-phono-stage-riaa}
 
 Mode: [Analyzer → RIAA]({{ '/projects/audio-lab/guide/analyzer/#riaa' | relative_url }}) (needs Pro).
+
+![Audio Lab Analyzer RIAA, waiting for the 1 kHz step](/assets/images/turntable-audio/howto-analyzer-riaa.png){: .center-image }
 
 For a phono input use a resistive divider. Put 4.7 kΩ in series and 10 Ω to ground, and drive it with 2.1 V. That puts about 4.5 mV at the preamp. Do this with care. Check the divider before you connect the phono input.
 
@@ -101,6 +109,8 @@ On [Report → Lab]({{ '/projects/audio-lab/guide/diag/#lab' | relative_url }}),
 {: #check-rumble-and-hum}
 
 Mode: [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) (or [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) on a silent groove).
+
+![Audio Lab FFT with Magnitude dB, Log X, Average Off, Max freq and dB range](/assets/images/turntable-audio/howto-controls-fft.png){: .center-image }
 
 1. Open **FFT** in **dB**, **Linear** X, **Max freq** at **100 Hz**, and **32k** or **64k** FFT size (Pro) so low-frequency bins are sharp.
 2. Compare three captures: **motor off (stylus up)** for electrical 50/60 Hz hum, **motor on (stylus up)** for motor/bearing noise, and **stylus down** on a silent groove for surface noise and sub-10 Hz arm resonance.

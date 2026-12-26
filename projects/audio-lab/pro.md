@@ -31,3 +31,5 @@ Pro is a **$49** permanent license via PayPal. Enter your purchase email and key
 - Report — PDF export for an LP or CD analysis, and the Lab bench PDF
 - Sources and conditioning — FILE playback (WAV, FLAC, MP3), math, filters, Channel B sample trim, and input level calibration
 - Export and automation — PNG and WebM export, Rigol SCPI scope, and local MCP server
+
+![Audio Lab Report Lab, one of the Pro modes, with the license badge in the header](/assets/images/turntable-audio/howto-report-lab.png){: .center-image }

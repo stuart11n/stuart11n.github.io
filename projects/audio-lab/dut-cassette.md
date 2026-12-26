@@ -54,6 +54,8 @@ Modes: [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) or [FFT]({{ '
 - Playback FR — play a multi-tone or sweep reference tape in [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) (Log X, dB) or [Analyzer → Sweep]({{ '/projects/audio-lab/guide/analyzer/#sweep' | relative_url }}) with **RIAA** set to **As played**.
 - Record/playback bias — on a 3-head deck, drive the deck's line-in from [AWG]({{ '/projects/audio-lab/guide/awg/' | relative_url }}) (pink noise or stepped tones at −20 dB below 0 VU) and watch the tape monitor in **FFT** (Pink EQ for pink noise) while trimming bias.
 
+![Audio Lab FFT Pink EQ on the pink-noise demo, Linear X](/assets/images/turntable-audio/howto-fft-pink.png){: .center-image }
+
 ---
 
 [User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [Turntable]({{ '/projects/audio-lab/guide/turntable/' | relative_url }}) · [DAC]({{ '/projects/audio-lab/guide/dac/' | relative_url }}) · [Amplifier]({{ '/projects/audio-lab/guide/amplifier/' | relative_url }})

@@ -125,12 +125,12 @@ The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro Lice
       <img src="{{ '/assets/images/turntable-audio/howto-controls-cursors.png' | relative_url }}" alt="" draggable="false">
       <span>Measure</span>
     </button>
-    <button type="button" class="tabs__tab tabs__tab--plain" role="tab" id="al-tab-scpi" aria-controls="al-panel-scpi" aria-selected="false">
-      <span class="tabs__tile-face" aria-hidden="true">SCPI</span>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-scpi" aria-controls="al-panel-scpi" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/howto-tools-scpi.png' | relative_url }}" alt="" draggable="false">
       <span>SCPI</span>
     </button>
-    <button type="button" class="tabs__tab tabs__tab--plain" role="tab" id="al-tab-mcp" aria-controls="al-panel-mcp" aria-selected="false">
-      <span class="tabs__tile-face" aria-hidden="true">MCP</span>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-mcp" aria-controls="al-panel-mcp" aria-selected="false">
+      <img src="{{ '/assets/images/turntable-audio/howto-tools-mcp.png' | relative_url }}" alt="" draggable="false">
       <span>MCP</span>
     </button>
     <button type="button" class="tabs__tab" role="tab" id="al-tab-examples" aria-controls="al-panel-examples" aria-selected="false">
@@ -153,7 +153,7 @@ The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro Lice
     </ul>
     <h3>Input and export</h3>
     <ul>
-      <li>Source — Live, Example, or looped <strong>FILE</strong> (WAV, FLAC, MP3); per-device <strong>Max Input Level</strong> (dBV at 0 dBFS); <strong>Channel B trim</strong> (−10 to +10 samples)</li>
+      <li>IO — Live, AWG, or looped <strong>FILE</strong> (WAV, FLAC, MP3); per-device <strong>Max Input Level</strong> (dBV at 0 dBFS); <strong>Channel B trim</strong> (−10 to +10 samples)</li>
       <li>Dual channel — independent A/B enable, color, and lockable Y scale (X-Y maps X = A, Y = B)</li>
       <li>IO / Tools — playback device, Analyzer/MCP tone <strong>Level</strong>, monitor <strong>Audio</strong>, optional Rigol <strong>SCPI scope</strong></li>
       <li>Signal conditioning — AC/DC coupling; band-stop / band-pass notch (freq, Q)</li>
@@ -273,8 +273,9 @@ The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro Lice
       <li>LP tiles — speed, wow and flutter, THD, crosstalk, channel balance, tonearm and ultrasonic resonance, IMD (VTA), anti-skate, frequency response, azimuth, rumble</li>
       <li>CD tiles — clock accuracy (shown as Speed), THD, IMD, crosstalk, channel balance, frequency response, and noise floor on a digital-silence track</li>
     </ul>
-    <p>Lab writes the report itself. Enter the DUT and any notes, then click Start. The input switches to DC coupling. The generator plays multitone, THD and THD+N, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a sweep from 20 Hz to just under half the sample rate. The report includes DC offset and a Components section. PDF opens the latest file under Documents/AudioLab/AWG/reports. Turn RIAA on to add RIAA and RIAA+IEC. Wow and flutter stays on W&amp;F, because that reading needs a carrier from the deck or the record.</p>
+    <p>Lab writes the report itself. Enter the DUT and any notes, then click Start. The input switches to DC coupling. The generator plays multitone, THD and THD+N, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a sweep from 20 Hz to just under half the sample rate. The report includes DC offset and a Components section. PDF opens the latest file under Documents/AudioLab/Lab/reports. Turn RIAA on to add RIAA and RIAA+IEC. Wow and flutter stays on W&amp;F, because that reading needs a carrier from the deck or the record.</p>
     <p>Example Lab report: <a href="{{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}">DACMagic, 25 Dec 2026</a>, into a Behringer UMC202HD with a 10 dB pad.</p>
+    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-report-lab.png' | relative_url }}" alt="Audio Lab Report Lab with DUT, notes, RIAA, Start, Stop, and PDF"></p>
     <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-diag-results.png' | relative_url }}" alt="Audio Lab Report summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP"></p>
   </div>
@@ -292,11 +293,13 @@ The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro Lice
   <div class="tabs__panel" role="tabpanel" id="al-panel-scpi" aria-labelledby="al-tab-scpi" hidden>
     <h3>SCPI scope</h3>
     <p>Optional LAN path to a <strong>Rigol DHO</strong> via <strong>Tools → SCPI scope</strong> (hidden when IP is blank). Adds a <strong>Start</strong> button to Analyzer, FFT, and Measure to pull dual-channel RAW WORD alongside live USB capture, plot CH1/CH2 spectra beside A/B, read the scope’s <code>:MEASure:ITEM?</code> engine on tabs <strong>1 / 2</strong>, and save/copy the Rigol display. Dynamic Range uses 100k memory.</p>
+    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-tools-scpi.png' | relative_url }}" alt="Audio Lab Tools panel with MCP on and the SCPI scope IP, port, and channel mapping"></p>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-mcp" aria-labelledby="al-tab-mcp" hidden>
     <h3>MCP server</h3>
     <p>MCP needs Pro. Enable via <strong>Tools → MCP → SERVER ON</strong>. Localhost only (<code>127.0.0.1:18766</code>, override with <code>S16N_LAB_CONTROL_PORT</code>).</p>
+    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-tools-mcp.png' | relative_url }}" alt="Audio Lab Tools panel with the MCP server on and listening on 127.0.0.1:18766"></p>
     <ul>
       <li>Streamable HTTP MCP at <code>/mcp</code>, REST under <code>/v1/*</code>, or stdio bridge via <code>s16n-audio-lab --mcp</code></li>
       <li>Read state, peak labels, Analyzer (A/B), and SCPI snapshots</li>

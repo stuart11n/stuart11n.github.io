@@ -26,6 +26,8 @@ AWG needs Pro. It is a dual-channel generator (~0.1 Hz–20 kHz) on the **IO pla
 
 ## Quick loopback
 
-Set CH1 to **Sine**, **1000 Hz**, Amp **2.0 Vpp** (full scale) or lower, **OUT On**, and click **Start**. (Analyzer uses Source/IO **Level**: `0 / −10 / −20 dB`.)
+![Audio Lab AWG with the generator panel and AWG on the right of the Mode row](/assets/images/turntable-audio/howto-awg-mode.png){: .center-image }
+
+Set CH1 to **Sine**, **1000 Hz**, Amp **2.0 Vpp** (full scale) or lower, **OUT On**, and click **Start**. (Analyzer uses IO **Level**: `0 / −10 / −20 dB`.)
 
 [Report → Lab]({{ '/projects/audio-lab/guide/diag/#lab' | relative_url }}) uses this generator for a bench PDF. **Start** there plays the analyzer stimuli and writes the readings. **PDF** opens the file.

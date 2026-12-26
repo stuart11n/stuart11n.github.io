@@ -26,9 +26,11 @@ Download the single executable and run it. No installer is needed, and settings 
 ### Sample rate (Windows exclusive)
 {: #sample-rate-windows-exclusive}
 
-On Windows, Audio Lab opens capture and playback in **WASAPI exclusive** mode and sets the device clock from **Source** (preferred rate). You don't need to match Playback/Recording formats in Windows Sound Control Panel.
+On Windows, Audio Lab opens capture and playback in **WASAPI exclusive** mode and sets the device clock from **IO** (preferred rate). You don't need to match Playback/Recording formats in Windows Sound Control Panel.
 
-1. On **Source**, select the interface and preferred rate (**48 kHz** for most work; 96 or 192 kHz if needed).
+![Audio Lab IO panel with preferred rate set to 48 kHz](/assets/images/turntable-audio/howto-io.png){: .center-image }
+
+1. On **IO**, select the interface and preferred rate (**48 kHz** for most work; 96 or 192 kHz if needed).
 2. Click **Live** to reopen (status shows `live · exclusive · …`).
 3. Start AWG or Analyzer; output opens exclusive at the same rate.
 

@@ -18,6 +18,8 @@ The **s16n DIAG Reference CD** is a 14-track Red Book audio CD built for Audio L
 
 ## Track list
 
+![Audio Lab Report CD with the s16n DIAG Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
+
 Total runtime: **3 min 56 s** (236 s). Each signal track opens with 2 s of digital silence, so Report can see where one track ends and the next begins, and uses 8 ms raised-cosine fades. Times below are the signal length after that silence.
 
 | # | Signal | Level | Time | What Report reads |

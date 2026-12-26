@@ -19,6 +19,8 @@ Both SCPI and MCP need Pro.
 
 Parallel acquire from a **Rigol DHO** on the LAN while USB capture keeps running.
 
+![Audio Lab Tools panel with MCP on and the SCPI scope IP, port, and channel mapping](/assets/images/turntable-audio/howto-tools-scpi.png){: .center-image }
+
 1. Under **Tools → SCPI scope**, set IP, port, and A/B channel mapping (leave IP blank to hide).
 2. Click **Start** in **Analyzer**, **FFT**, or **Measure** to capture RAW WORD on both channels (100k memory for Dynamic Range).
 3. Spectra plot beside Live; Measure tabs **1 / 2** show the Rigol `:MEASure` readings; **SCPI Save / Copy** grabs the scope display.
@@ -26,6 +28,8 @@ Parallel acquire from a **Rigol DHO** on the LAN while USB capture keeps running
 
 ## MCP server
 {: #mcp}
+
+![Audio Lab Tools panel with the MCP server on and listening on 127.0.0.1:18766](/assets/images/turntable-audio/howto-tools-mcp.png){: .center-image }
 
 1. Enable **Tools → MCP → SERVER ON** (`http://127.0.0.1:18766/mcp`; override with `S16N_LAB_CONTROL_PORT`). For stdio-only hosts, run `s16n-audio-lab --mcp`.
 2. Tools — `lab_help`, `lab_get`, `lab_measure`, `lab_set`, `lab_source`, `lab_tone`, `lab_analyzer`, `lab_scpi`, `lab_capture`.

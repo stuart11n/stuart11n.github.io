@@ -21,36 +21,44 @@ Open **Report**. Pick **LP**, **CD**, or **Lab**. LP and CD checkup are free. PD
 3. **Analyze** — measure every band and fill in the summary tiles and plain-English diagnosis. You can combine multiple sides or discs into one analysis. The same pass checks DC offset, bass at 40 Hz, level at 15 kHz, hum on a 1 kHz tone, channel balance, crosstalk, THD, and IMD.
 4. **PDF** — the PDF button on a History analysis writes the report (Pro). Audio Lab opens the file when it is ready. The report has a Components section for those checks.
 
+![Audio Lab Report LP with Ortofon Test Record side A ready to record](/assets/images/turntable-audio/howto-report-lp.png){: .center-image }
+
+![Audio Lab Report CD with the s16n DIAG Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
+
+<video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
+
 ## Lab
 {: #lab}
 
 Lab needs Pro. Open **Report** and pick **Lab**. Audio Lab switches the input to DC coupling, plays the generator through the analyzer tests, measures the input, and writes the PDF itself.
 
+![Audio Lab Report Lab with DUT, notes, RIAA, Start, Stop, and PDF](/assets/images/turntable-audio/howto-report-lab.png){: .center-image }
+
 1. Connect the generator output to the device under test, and the device output to the USB ADC. For a DAC, select that DAC as the **IO playback** device. For a power amp, use a dummy load and a divider. See [Amplifier and preamp]({{ '/projects/audio-lab/guide/amplifier/' | relative_url }}).
 2. Open **Report** and pick **Lab**.
 3. Enter **DUT** and any **Notes**. Both print on the report.
 4. Leave **RIAA** off for a line-level device. Turn it on for a phono stage. The run then also steps RIAA and RIAA+IEC. A phono input still needs the divider in [Check phono-stage RIAA]({{ '/projects/audio-lab/guide/turntable/#check-phono-stage-riaa' | relative_url }}).
-5. Click **Start**. The plot and the panel show each test as it finishes. **Stop** ends the run early.
-6. When the run finishes, Audio Lab writes the PDF under `Documents/AudioLab/AWG/reports` and **PDF** opens the latest file.
+5. Click **Start**. The plot shows each test as it finishes. **Stop** ends the run early.
+6. When the run finishes, Audio Lab writes the PDF under `Documents/AudioLab/Lab/reports` and **PDF** opens the latest file.
 
 The run covers THD+N multitone, THD and THD+N, channel balance, DC offset, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a sweep from 20 Hz to just under half the sample rate. Level, weighting, and the multitone clock come from the current Analyzer settings. The Components section flags bass rolloff, DC offset, hum, imbalance, crosstalk, distortion, and RIAA error when a reading crosses the limit. Wow and flutter stays on [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}), because that reading needs a carrier from the deck or the record.
 
 Example Lab report: [DACMagic, 25 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}), into a Behringer UMC202HD with a 10 dB pad.
-
-<video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
-
-![Audio Lab Report summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP](/assets/images/turntable-audio/howto-diag-results.png){: .center-image }
 
 ## Built-in test discs
 
 - Test LPs — *The Ultimate Analogue Test LP*, *Ortofon Test Record*, and *Realistic 50-1001* (HiFi/Stereo Review Model 211).
 - Test CDs — *Sound Check* (Alan Parsons and Stephen Court, Mobile Fidelity Sound Lab SPCD 15) and [s16n DIAG Reference CD]({{ '/projects/audio-lab/guide/diag-cd/' | relative_url }}).
 
+![Audio Lab Report CD with the s16n DIAG Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
+
 ## What an LP or CD checkup measures
+
+![Audio Lab Report summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP](/assets/images/turntable-audio/howto-diag-results.png){: .center-image }
 
 - LP tiles — speed, wow &amp; flutter, THD, crosstalk, channel balance, tonearm and ultrasonic resonance, IMD (VTA), anti-skate, frequency response (graded to 20 kHz, ultrasonic reported separately), azimuth / HF channel matching, and rumble.
 - CD tiles — clock accuracy (shown as Speed), THD, IMD, crosstalk, channel balance, frequency response, and noise floor on a digital-silence track.
-- Files — recordings, analyses, and PDF reports are saved under `Documents/AudioLab/LP/` and `Documents/AudioLab/CD/`. Lab reports go under `Documents/AudioLab/AWG/reports`.
+- Files — recordings, analyses, and PDF reports are saved under `Documents/AudioLab/LP/` and `Documents/AudioLab/CD/`. Lab reports go under `Documents/AudioLab/Lab/reports`.
 
 ## Used for
 

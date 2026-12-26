@@ -43,6 +43,8 @@ Sweep reads a test-record or external frequency sweep as it plays, with no gener
 
 Plays an inverse RIAA stepped sine from 20 Hz to 20 kHz (**RIAA** or **RIAA+IEC**) and plots phono-stage error in dB referenced to 1 kHz, with A, B, the A/B ratio, ±0.2 dB guides, and interactive A/B frequency cursors. See [Check phono-stage RIAA]({{ '/projects/audio-lab/guide/turntable/#check-phono-stage-riaa' | relative_url }}) for the required input divider.
 
+![Audio Lab Analyzer RIAA, waiting for the 1 kHz step](/assets/images/turntable-audio/howto-analyzer-riaa.png){: .center-image }
+
 ## Used for
 
 - [DAC and CD player bench tests]({{ '/projects/audio-lab/guide/dac/' | relative_url }})
