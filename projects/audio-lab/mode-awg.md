@@ -10,7 +10,7 @@ tags:
   - software
 ---
 
-[User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) · [X-Y]({{ '/projects/audio-lab/guide/xy/' | relative_url }}) · [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) · [Spectrograph]({{ '/projects/audio-lab/guide/spectrograph/' | relative_url }}) · [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}) · [Analyzer]({{ '/projects/audio-lab/guide/analyzer/' | relative_url }}) · [DIAG]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · **AWG** · [SCPI &amp; MCP]({{ '/projects/audio-lab/guide/scpi-mcp/' | relative_url }})
+[User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) · [X-Y]({{ '/projects/audio-lab/guide/xy/' | relative_url }}) · [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) · [Spectrograph]({{ '/projects/audio-lab/guide/spectrograph/' | relative_url }}) · [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}) · [Analyzer]({{ '/projects/audio-lab/guide/analyzer/' | relative_url }}) · **AWG** · [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · [SCPI &amp; MCP]({{ '/projects/audio-lab/guide/scpi-mcp/' | relative_url }})
 
 AWG needs Pro. It is a dual-channel generator (~0.1 Hz–20 kHz) on the **IO playback** device with a Y-T or X-Y CRT preview. It keeps running when you switch to other display modes; starting **Analyzer**, **MCP `lab_tone`**, or **Monitor** takes over the DAC.
 
@@ -21,8 +21,11 @@ AWG needs Pro. It is a dual-channel generator (~0.1 Hz–20 kHz) on the **IO pla
 - Waves — sine, square, triangle, ramp up/down, pulse, noise, pink, DC, sinc, exp rise/fall, Gaussian, ECG.
 - Modes — Continuous, Modulation (AM / FM / PM / PWM / FSK), Sweep (lin / log), Burst (N-cycle / infinite).
 - Per channel — amplitude (Vpp), offset, phase, duty/symmetry, invert, **OUT On**.
+- Freq presets — **20**, **100**, **1k**, **3.15k**, **10k**, **20k**.
 - Shared — freq/amp coupling (½× / 1× / 2×), L / R / CH1 / CH2 / Mix routing, master level, **Align phase**, **Copy CH2**.
 
 ## Quick loopback
 
 Set CH1 to **Sine**, **1000 Hz**, Amp **2.0 Vpp** (full scale) or lower, **OUT On**, and click **Start**. (Analyzer uses Source/IO **Level**: `0 / −10 / −20 dB`.)
+
+**Lab** under [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) uses this generator for a bench PDF. **Start** there plays the analyzer stimuli and writes the readings. **PDF** opens the file.

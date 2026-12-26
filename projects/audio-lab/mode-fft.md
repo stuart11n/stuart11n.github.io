@@ -10,7 +10,7 @@ tags:
   - software
 ---
 
-[User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) · [X-Y]({{ '/projects/audio-lab/guide/xy/' | relative_url }}) · **FFT** · [Spectrograph]({{ '/projects/audio-lab/guide/spectrograph/' | relative_url }}) · [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}) · [Analyzer]({{ '/projects/audio-lab/guide/analyzer/' | relative_url }}) · [DIAG]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · [AWG]({{ '/projects/audio-lab/guide/awg/' | relative_url }}) · [SCPI &amp; MCP]({{ '/projects/audio-lab/guide/scpi-mcp/' | relative_url }})
+[User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) · [X-Y]({{ '/projects/audio-lab/guide/xy/' | relative_url }}) · **FFT** · [Spectrograph]({{ '/projects/audio-lab/guide/spectrograph/' | relative_url }}) · [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}) · [Analyzer]({{ '/projects/audio-lab/guide/analyzer/' | relative_url }}) · [AWG]({{ '/projects/audio-lab/guide/awg/' | relative_url }}) · [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · [SCPI &amp; MCP]({{ '/projects/audio-lab/guide/scpi-mcp/' | relative_url }})
 
 FFT shows the live frequency spectrum of channels A and B, up to half the open sample rate.
 
@@ -25,7 +25,7 @@ FFT shows the live frequency spectrum of channels A and B, up to half the open s
 - Average — Off, Low, High.
 - Interpolation — Off, Sin(x)/x, Oversample.
 - Color grade — DPX-style density fill (hides the live stroke; separate from Persist).
-- Peak labels — **Off, A, B**, plus peak-frequency readout.
+- Peak labels — **Off, A, B**. Each label shows the peak frequency and its dB level.
 - Zoom and cursors — scroll to zoom, drag a box to zoom (when cursors are off), double-click or **Reset** for full span. Draggable frequency cursors read out in **Measure**.
 
 ## Used for

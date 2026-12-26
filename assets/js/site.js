@@ -187,11 +187,22 @@
       return (match ? match[1] : id).toLowerCase();
     }
 
+    function tabKeys(tab) {
+      var keys = [tabSlug(tab)];
+      var alias = tab.getAttribute("data-tab-alias");
+      if (alias) {
+        alias.split(/\s+/).forEach(function (item) {
+          if (item) keys.push(item.toLowerCase());
+        });
+      }
+      return keys;
+    }
+
     function indexFromHash(raw) {
       var key = (raw || "").replace(/^#/, "").trim().toLowerCase();
       if (!key) return -1;
       for (var i = 0; i < tabs.length; i++) {
-        if (tabSlug(tabs[i]) === key) return i;
+        if (tabKeys(tabs[i]).indexOf(key) !== -1) return i;
         if ((tabs[i].id || "").toLowerCase() === key) return i;
         if (panels[i] && (panels[i].id || "").toLowerCase() === key) return i;
       }

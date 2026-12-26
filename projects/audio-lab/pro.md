@@ -14,12 +14,12 @@ tags:
 
 ## Free
 
-The scope and test-disc diagnostics open free on Windows, Linux, and macOS Apple Silicon:
+The scope and the Report LP and CD checkup are free on Windows, Linux, and macOS Apple Silicon:
 
 - Live USB input and built-in demos
 - Y-T and X-Y scopes with trigger, cursors, and auto scale
 - FFT up to 8k at sample rates up to 48 kHz
-- DIAG test-LP and test-CD checkup (recording, band detection, and on-screen analysis)
+- Report LP and CD checkup (recording, band detection, and on-screen analysis)
 
 ## Pro ($49 permanent license)
 
@@ -28,6 +28,6 @@ Pro is a **$49** permanent license via PayPal. Enter your purchase email and key
 - Sample rates — 96 kHz and 192 kHz
 - FFT — 16k, 32k, and 64k sizes
 - Modes — Spectrograph, Wow &amp; Flutter, Analyzer (THD, IMD, crosstalk, dynamic range, Sweep, RIAA), and dual-channel AWG
-- DIAG — PDF report export
+- Report — PDF export for an LP or CD analysis, and the Lab bench PDF
 - Sources and conditioning — FILE playback (WAV, FLAC, MP3), math, filters, Channel B sample trim, and input level calibration
 - Export and automation — PNG and WebM export, Rigol SCPI scope, and local MCP server

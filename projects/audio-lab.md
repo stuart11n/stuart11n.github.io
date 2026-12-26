@@ -71,7 +71,7 @@ card_wide: true
 
 Windows, Linux, and macOS Apple Silicon.
 
-The [scope](#yt) and [DIAG](#diag) test-disc checkup are free. See [Pro License]({{ '/projects/audio-lab/guide/pro/' | relative_url }}) for the $49 upgrade.
+The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro License]({{ '/projects/audio-lab/guide/pro/' | relative_url }}) for the $49 upgrade.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="{{ '/projects/audio-lab/guide/install/' | relative_url }}">Download</a>
@@ -113,13 +113,13 @@ The [scope](#yt) and [DIAG](#diag) test-disc checkup are free. See [Pro License]
       <img src="{{ '/assets/images/turntable-audio/howto-analyzer-sweep.png' | relative_url }}" alt="" draggable="false">
       <span>Sweep</span>
     </button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-diag" aria-controls="al-panel-diag" aria-selected="false">
-      <img src="{{ '/assets/images/turntable-audio/howto-diag-sweep.png' | relative_url }}" alt="" draggable="false">
-      <span>DIAG</span>
-    </button>
     <button type="button" class="tabs__tab" role="tab" id="al-tab-awg" aria-controls="al-panel-awg" aria-selected="false">
       <img src="{{ '/assets/images/turntable-audio/howto-awg-controls.png' | relative_url }}" alt="" draggable="false">
       <span>AWG</span>
+    </button>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-diag" aria-controls="al-panel-diag" aria-selected="false" data-tab="report" data-tab-alias="diag">
+      <img src="{{ '/assets/images/turntable-audio/howto-diag-sweep.png' | relative_url }}" alt="" draggable="false">
+      <span>Report</span>
     </button>
     <button type="button" class="tabs__tab" role="tab" id="al-tab-measure" aria-controls="al-panel-measure" aria-selected="false">
       <img src="{{ '/assets/images/turntable-audio/howto-controls-cursors.png' | relative_url }}" alt="" draggable="false">
@@ -148,8 +148,8 @@ The [scope](#yt) and [DIAG](#diag) test-disc checkup are free. See [Pro License]
       <li><strong>Spectrograph</strong> — waterfall (time across, frequency up)</li>
       <li><strong>W&amp;F</strong> — wow &amp; flutter and demodulated wobble</li>
       <li><strong>Analyzer</strong> — THD / THD+N, IMD, crosstalk, dynamic range, RIAA, test-record sweeps</li>
-      <li><strong><a href="#diag">DIAG</a></strong> — records a test LP or CD, finds each band, and grades it</li>
       <li><strong>AWG</strong> — dual-channel waveform generator with CRT preview</li>
+      <li><strong><a href="#report">Report</a></strong> — records a test LP or CD and grades it, or runs Lab through the analyzer tests and writes a PDF</li>
     </ul>
     <h3>Input and export</h3>
     <ul>
@@ -187,8 +187,8 @@ The [scope](#yt) and [DIAG](#diag) test-disc checkup are free. See [Pro License]
       <li>Magnitude — <strong>Linear</strong>, <strong>dB</strong>, or <strong>Pink</strong> (+3 dB/oct); X axis — <strong>Linear</strong> or <strong>Log</strong></li>
       <li>Averaging — Off, Low, High; interpolation — Off, Sin(x)/x, Oversample</li>
       <li>Color grade — DPX-style density fill (hides the live stroke; separate from Persist)</li>
-      <li>Peak labels — <strong>Off, A, B</strong>; peak-frequency readout</li>
-      <li>Size (shared with Spectrograph) — <strong>2k, 8k, 16k, 32k</strong> (default 2k)</li>
+      <li>Peak labels — <strong>Off, A, B</strong>; each label shows frequency and dB</li>
+      <li>Size (shared with Spectrograph) — <strong>2k, 8k</strong> free; <strong>16k, 32k, 64k</strong> Pro (default 2k)</li>
       <li>Scroll to zoom, drag a box to zoom (cursors off), double-click or Reset for full span</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-controls-fft.png' | relative_url }}" alt="Audio Lab FFT with Magnitude dB, Log X, and Average Off"></p>
@@ -243,25 +243,6 @@ The [scope](#yt) and [DIAG](#diag) test-disc checkup are free. See [Pro License]
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-analyzer-sweep.png' | relative_url }}" alt="Audio Lab Sweep on an Ortofon left-channel sweep with RIAA removed, right channel reading as not driven"></p>
   </div>
 
-  <div class="tabs__panel" role="tabpanel" id="al-panel-diag" aria-labelledby="al-tab-diag" hidden>
-    <h3>DIAG</h3>
-    <p>Use DIAG to generate a test-disc-driven report of your gear's performance, so you can identify and correct any issues and understand how it measures instead of relying on subjective opinions. DIAG is free; PDF export needs Pro.</p>
-    <ol>
-      <li>Record — play a test LP side or test CD and capture it to FLAC, with a live 20 Hz–50 kHz log spectrum and a side-length spectrograph</li>
-      <li>Detect — locate each band on the recording from the disc's track list</li>
-      <li>Analyze — measure every band and fill in the summary tiles and diagnosis</li>
-      <li>Report — export a PDF report with gear tags, summary tiles, and per-band results (Pro)</li>
-    </ol>
-    <ul>
-      <li>Test LPs — The Ultimate Analogue Test LP, Ortofon Test Record, and Realistic 50-1001 (HiFi/Stereo Review Model 211)</li>
-      <li>Test CDs — Sound Check (Alan Parsons and Stephen Court, Mobile Fidelity Sound Lab SPCD 15)</li>
-      <li>Gear — turntable, cartridge, and preamp for LP; CD player and DAC for CD, saved with each recording and report</li>
-      <li>Tiles — speed, wow and flutter, THD, crosstalk, channel balance, tonearm and ultrasonic resonance, IMD (VTA), anti-skate, frequency response, azimuth, rumble</li>
-    </ul>
-    <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
-    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-diag-results.png' | relative_url }}" alt="Audio Lab DIAG summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP"></p>
-  </div>
-
   <div class="tabs__panel" role="tabpanel" id="al-panel-awg" aria-labelledby="al-panel-awg" hidden>
     <h3>AWG</h3>
     <p>Dual-channel generator (~<strong>0.1 Hz–20 kHz</strong>) on the IO playback device, with Y-T or X-Y CRT preview.</p>
@@ -269,10 +250,32 @@ The [scope](#yt) and [DIAG](#diag) test-disc checkup are free. See [Pro License]
       <li>Waves — sine, square, triangle, ramp up/down, pulse, noise, pink, DC, sinc, exp rise/fall, Gaussian, ECG</li>
       <li>Modes — Continuous, Modulation (AM/FM/PM/PWM/FSK), Sweep (lin/log), Burst (N-cycle/infinite)</li>
       <li>Per channel — amplitude (Vpp), offset, phase, duty/symmetry, invert, OUT On</li>
+      <li>Freq presets — 20, 100, 1k, 3.15k, 10k, 20k</li>
       <li>Routing — freq/amp couple (½×/1×/2×), L/R/CH1/CH2/Mix, master level, Align phase, Copy CH2</li>
       <li>Keeps running across display modes; Analyzer, MCP tone, or Monitor takes over the DAC when started</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-awg-controls.png' | relative_url }}" alt="Audio Lab AWG controls with CH1 at 500 Hz and CH2 at 250 Hz, Amp couple 1:2, master 85%"></p>
+  </div>
+
+  <div class="tabs__panel" role="tabpanel" id="al-panel-diag" aria-labelledby="al-tab-diag" hidden>
+    <h3>Report</h3>
+    <p>Open <strong>Report</strong>. Pick <strong>LP</strong>, <strong>CD</strong>, or <strong>Lab</strong>. LP and CD checkup are free. PDF export and Lab need Pro.</p>
+    <ol>
+      <li>Record — play a test LP side or test CD and capture it to FLAC, with a live 20 Hz–50 kHz log spectrum and a side-length spectrograph</li>
+      <li>Detect — locate each band on the recording from the disc's track list</li>
+      <li>Analyze — measure every band and fill in the summary tiles and diagnosis</li>
+      <li>PDF — the History PDF chip writes the report (Pro). Audio Lab opens the file when it is ready</li>
+    </ol>
+    <ul>
+      <li>Test LPs — The Ultimate Analogue Test LP, Ortofon Test Record, and Realistic 50-1001 (HiFi/Stereo Review Model 211)</li>
+      <li>Test CDs — Sound Check (Alan Parsons and Stephen Court, Mobile Fidelity Sound Lab SPCD 15) and the <a href="{{ '/projects/audio-lab/guide/diag-cd/' | relative_url }}">s16n DIAG Reference CD</a></li>
+      <li>Gear — turntable, cartridge, and preamp for LP; CD player and DAC for CD; notes on either, saved with each recording and report</li>
+      <li>LP tiles — speed, wow and flutter, THD, crosstalk, channel balance, tonearm and ultrasonic resonance, IMD (VTA), anti-skate, frequency response, azimuth, rumble</li>
+      <li>CD tiles — clock accuracy (shown as Speed), THD, IMD, crosstalk, channel balance, frequency response, and noise floor on a digital-silence track</li>
+    </ul>
+    <p>Lab writes a bench PDF. Enter the DUT and any notes, then click Start. The generator plays multitone, THD and THD+N, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a 20 Hz–20 kHz sweep. PDF opens the latest file under Documents/AudioLab/AWG/reports. Turn RIAA on to add RIAA and RIAA+IEC. Wow and flutter stays on W&amp;F, because that reading needs a carrier from the deck or the record.</p>
+    <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
+    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-diag-results.png' | relative_url }}" alt="Audio Lab Report summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP"></p>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-measure" aria-labelledby="al-tab-measure" hidden>

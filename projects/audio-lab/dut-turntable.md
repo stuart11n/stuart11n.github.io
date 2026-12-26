@@ -2,7 +2,7 @@
 layout: post
 title: "Audio Lab Guide: Turntable and Phono Stage"
 description: >-
-  Measuring turntables and phono stages in s16n Audio Lab: DIAG checkup, wow and flutter, frequency response, cartridge azimuth, anti-skate, channel balance, RIAA, and rumble.
+  Measuring turntables and phono stages in s16n Audio Lab: Report checkup, wow and flutter, frequency response, cartridge azimuth, anti-skate, channel balance, RIAA, and rumble.
 image: /assets/images/turntable-audio/howto-wf-turntable.png
 permalink: /projects/audio-lab/guide/turntable/
 tags:
@@ -14,9 +14,9 @@ tags:
 
 Connect the turntable through a phono stage into your USB ADC's line inputs. See [Hardware and calibration]({{ '/projects/audio-lab/guide/hardware/' | relative_url }}) for cables and gain staging.
 
-## Full checkup with DIAG
+## Full checkup with Report
 
-If you have a supported test LP (The Ultimate Analogue Test LP, Ortofon Test Record, or Realistic 50-1001), [DIAG]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) records the whole side to FLAC, finds every band, and grades speed, wow & flutter, THD, crosstalk, balance, resonance, IMD (VTA), anti-skate, frequency response, azimuth, and rumble in one pass.
+If you have a supported test LP (The Ultimate Analogue Test LP, Ortofon Test Record, or Realistic 50-1001), [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) records the whole side to FLAC, finds every band, and grades speed, wow & flutter, THD, crosstalk, balance, resonance, IMD (VTA), anti-skate, frequency response, azimuth, and rumble in one pass.
 
 ## Check turntable wow and flutter
 {: #check-turntable-wow-and-flutter}
@@ -95,10 +95,12 @@ For a phono input use a resistive divider. Put 4.7 kΩ in series and 10 Ω to gr
 3. Click **Start**. The generator plays an inverse RIAA stepped sine from 20 Hz to 20 kHz. It starts at 1 kHz, holds each step for about a second, and repeats. A full pass takes about half a minute.
 4. Wait until the 1 kHz step is stored, then let the other steps fill the chart. Error is in dB against that channel's own 1 kHz level, so a correct stage reads flat. **A** and **B** show the worst error on each channel. The chart also draws the A/B ratio. Guides sit at ±0.2 dB and ±1 dB.
 
+On [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}), **Lab** can add RIAA and RIAA+IEC to the bench PDF. Turn **RIAA** on before **Start**.
+
 ## Check rumble and hum
 {: #check-rumble-and-hum}
 
-Mode: [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) (or [DIAG]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) on a silent groove).
+Mode: [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) (or [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) on a silent groove).
 
 1. Open **FFT** in **dB**, **Linear** X, **Max freq** at **100 Hz**, and **32k** or **64k** FFT size (Pro) so low-frequency bins are sharp.
 2. Compare three captures: **motor off (stylus up)** for electrical 50/60 Hz hum, **motor on (stylus up)** for motor/bearing noise, and **stylus down** on a silent groove for surface noise and sub-10 Hz arm resonance.

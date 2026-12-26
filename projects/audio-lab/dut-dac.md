@@ -2,7 +2,7 @@
 layout: post
 title: "Audio Lab Guide: DAC and CD Player"
 description: >-
-  Measuring DACs and CD players in s16n Audio Lab: DIAG CD checkup, THD, IMD, crosstalk, dynamic range, and MCP bench reports.
+  Measuring DACs and CD players in s16n Audio Lab: Report CD checkup, Lab bench PDF, THD, IMD, crosstalk, dynamic range, and MCP bench reports.
 image: /assets/images/turntable-audio/howto-analyzer-thd.png
 permalink: /projects/audio-lab/guide/dac/
 tags:
@@ -14,9 +14,13 @@ tags:
 
 Connect the DAC or CD player's analog line-out to your USB ADC. If the DAC outputs +4 dBu or high-voltage XLR (4 Vrms+), use a pad or range switch so the ADC stays clear of 0 dBFS. See [Hardware and calibration]({{ '/projects/audio-lab/guide/hardware/' | relative_url }}).
 
-## Full CD checkup with DIAG
+## Full CD checkup with Report
 
-Switch [DIAG]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) to **CD** mode to test a CD player and DAC from a test CD (such as *Sound Check* or the [s16n DIAG Reference CD]({{ '/projects/audio-lab/guide/diag-cd/' | relative_url }})). DIAG records the disc to FLAC and follows along track by track. It skips a track it doesn't hear and moves on to the next one. The report has tiles for clock accuracy (shown as Speed), THD, IMD, broadband RMS crosstalk, channel balance and frequency response, and a polarity check in the diagnosis. The noise floor tile needs the digital silence track on the s16n DIAG Reference CD.
+Switch [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) to **CD** to test a CD player and DAC from a test CD (such as *Sound Check* or the [s16n DIAG Reference CD]({{ '/projects/audio-lab/guide/diag-cd/' | relative_url }})). Report records the disc to FLAC and follows along track by track. It skips a track it doesn't hear and moves on to the next one. The report has tiles for clock accuracy (shown as Speed), THD, IMD, broadband RMS crosstalk, channel balance and frequency response, and a polarity check in the diagnosis. The noise floor tile needs the digital silence track on the s16n DIAG Reference CD.
+
+## Bench PDF from Lab
+
+On [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}), pick **Lab**. **Start** plays multitone, THD and THD+N, both IMD standards, crosstalk, dynamic range, and a sweep into the DAC. The ADC reads the analog output, and the run writes a PDF. **PDF** opens it.
 
 ## Bench tests with Analyzer
 
