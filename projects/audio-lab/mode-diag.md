@@ -2,7 +2,7 @@
 layout: post
 title: "Audio Lab Guide: Report"
 description: >-
-  Report mode in s16n Audio Lab: recording test LPs and CDs to FLAC, detecting bands, analyzing results, and a Lab run that writes a PDF of the analyzer tests.
+  Report mode in s16n Audio Lab. Lab keeps a History of runs and writes a PDF of the analyzer tests. CD and LP record a test disc to FLAC, detect the bands, and analyze the results.
 image: /assets/images/turntable-audio/howto-diag-results.png
 permalink: /projects/audio-lab/guide/diag/
 tags:
@@ -12,7 +12,27 @@ tags:
 
 [User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) · [X-Y]({{ '/projects/audio-lab/guide/xy/' | relative_url }}) · [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) · [Spectrograph]({{ '/projects/audio-lab/guide/spectrograph/' | relative_url }}) · [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}) · [Analyzer]({{ '/projects/audio-lab/guide/analyzer/' | relative_url }}) · [AWG]({{ '/projects/audio-lab/guide/awg/' | relative_url }}) · **Report** · [SCPI &amp; MCP]({{ '/projects/audio-lab/guide/scpi-mcp/' | relative_url }})
 
-Open **Report**. Pick **LP**, **CD**, or **Lab**. LP and CD checkup are free. PDF export and Lab need Pro, same as the generator.
+Open **Report**. Pick **Lab**, **CD**, or **LP**. LP and CD checkup are free. PDF export and Lab need Pro, same as the generator.
+
+## Lab
+{: #lab}
+
+Lab needs Pro. Open **Report** and pick **Lab**. Audio Lab switches the input to DC coupling, plays the generator through the analyzer tests, measures the input, and writes the PDF itself.
+
+![Audio Lab Report Lab with DUT, notes, RIAA, Start, Stop, and PDF](/assets/images/turntable-audio/howto-report-lab.png){: .center-image }
+
+1. Connect the generator output to the device under test, and the device output to the USB ADC. For a DAC, select that DAC as the **IO playback** device. For a power amp, use a dummy load and a divider. See [Amplifier and preamp]({{ '/projects/audio-lab/guide/amplifier/' | relative_url }}).
+2. Open **Report** and pick **Lab**.
+3. Enter **DUT** and any **Notes**. Both print on the report.
+4. Leave **RIAA** off for a line-level device. Turn it on for a phono stage. The run then also steps RIAA and RIAA+IEC. A phono input still needs the divider in [Check phono-stage RIAA]({{ '/projects/audio-lab/guide/turntable/#check-phono-stage-riaa' | relative_url }}).
+5. Click **Start**. The plot shows each test as it finishes. **Stop** ends the run early.
+6. When the run finishes, Audio Lab saves the readings and charts, writes the PDF, and lists the run in History. **PDF** opens the latest file.
+
+The run covers THD+N multitone, THD and THD+N, channel balance, DC offset, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a sweep from 20 Hz to just under half the sample rate. Level, weighting, and the multitone clock come from the current Analyzer settings. The Components section flags bass rolloff, DC offset, hum, imbalance, crosstalk, distortion, and RIAA error when a reading crosses the limit. Wow and flutter stays on [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}), because that reading needs a carrier from the deck or the record.
+
+History lists saved runs, newest first. Click a run to put its tiles, diagnosis, components, and charts back on the plot. The PDF button on that row opens the file. Delete asks twice, then removes the saved readings and the PDF. The copy button copies the open run. DUT buttons above the list filter it. A run that only has a PDF is marked PDF only. Clicking it opens the PDF.
+
+Example Lab report: [DACMagic, 25 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}), into a Behringer UMC202HD with a 10 dB pad.
 
 ## LP and CD
 
@@ -27,24 +47,6 @@ Open **Report**. Pick **LP**, **CD**, or **Lab**. LP and CD checkup are free. PD
 
 <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
 
-## Lab
-{: #lab}
-
-Lab needs Pro. Open **Report** and pick **Lab**. Audio Lab switches the input to DC coupling, plays the generator through the analyzer tests, measures the input, and writes the PDF itself.
-
-![Audio Lab Report Lab with DUT, notes, RIAA, Start, Stop, and PDF](/assets/images/turntable-audio/howto-report-lab.png){: .center-image }
-
-1. Connect the generator output to the device under test, and the device output to the USB ADC. For a DAC, select that DAC as the **IO playback** device. For a power amp, use a dummy load and a divider. See [Amplifier and preamp]({{ '/projects/audio-lab/guide/amplifier/' | relative_url }}).
-2. Open **Report** and pick **Lab**.
-3. Enter **DUT** and any **Notes**. Both print on the report.
-4. Leave **RIAA** off for a line-level device. Turn it on for a phono stage. The run then also steps RIAA and RIAA+IEC. A phono input still needs the divider in [Check phono-stage RIAA]({{ '/projects/audio-lab/guide/turntable/#check-phono-stage-riaa' | relative_url }}).
-5. Click **Start**. The plot shows each test as it finishes. **Stop** ends the run early.
-6. When the run finishes, Audio Lab writes the PDF under `Documents/AudioLab/Lab/reports` and **PDF** opens the latest file.
-
-The run covers THD+N multitone, THD and THD+N, channel balance, DC offset, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a sweep from 20 Hz to just under half the sample rate. Level, weighting, and the multitone clock come from the current Analyzer settings. The Components section flags bass rolloff, DC offset, hum, imbalance, crosstalk, distortion, and RIAA error when a reading crosses the limit. Wow and flutter stays on [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}), because that reading needs a carrier from the deck or the record.
-
-Example Lab report: [DACMagic, 25 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}), into a Behringer UMC202HD with a 10 dB pad.
-
 ## Built-in test discs
 
 - Test LPs — *The Ultimate Analogue Test LP*, *Ortofon Test Record*, and *Realistic 50-1001* (HiFi/Stereo Review Model 211).
@@ -58,7 +60,7 @@ Example Lab report: [DACMagic, 25 Dec 2026]({{ '/assets/files/audio-lab/dacmagic
 
 - LP tiles — speed, wow &amp; flutter, THD, crosstalk, channel balance, tonearm and ultrasonic resonance, IMD (VTA), anti-skate, frequency response (graded to 20 kHz, ultrasonic reported separately), azimuth / HF channel matching, and rumble.
 - CD tiles — clock accuracy (shown as Speed), THD, IMD, crosstalk, channel balance, frequency response, and noise floor on a digital-silence track.
-- Files — recordings, analyses, and PDF reports are saved under `Documents/AudioLab/LP/` and `Documents/AudioLab/CD/`. Lab reports go under `Documents/AudioLab/Lab/reports`.
+- Files — recordings, analyses, and PDF reports are saved under `Documents/AudioLab/LP/` and `Documents/AudioLab/CD/`. Lab readings go under `Documents/AudioLab/Lab/analyses`. Lab PDFs go under `Documents/AudioLab/Lab/reports`.
 
 ## Used for
 

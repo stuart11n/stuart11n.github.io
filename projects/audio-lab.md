@@ -259,7 +259,10 @@ The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro Lice
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-diag" aria-labelledby="al-tab-diag" hidden>
     <h3>Report</h3>
-    <p>Open <strong>Report</strong>. Pick <strong>LP</strong>, <strong>CD</strong>, or <strong>Lab</strong>. LP and CD checkup are free. PDF export and Lab need Pro.</p>
+    <p>Open <strong>Report</strong>. Pick <strong>Lab</strong>, <strong>CD</strong>, or <strong>LP</strong>. LP and CD checkup are free. PDF export and Lab need Pro.</p>
+    <p>Lab writes the report itself. Enter the DUT and any notes, then click Start. The input switches to DC coupling. The generator plays multitone, THD and THD+N, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a sweep from 20 Hz to just under half the sample rate. The report includes DC offset and a Components section. The finished run is saved in History. Click it to reopen the readings. PDF opens that file. Turn RIAA on to add RIAA and RIAA+IEC. Wow and flutter stays on W&amp;F, because that reading needs a carrier from the deck or the record.</p>
+    <p>Example Lab report: <a href="{{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}">DACMagic, 25 Dec 2026</a>, into a Behringer UMC202HD with a 10 dB pad.</p>
+    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-report-lab.png' | relative_url }}" alt="Audio Lab Report Lab with DUT, notes, RIAA, Start, Stop, and PDF"></p>
     <ol>
       <li>Record — play a test LP side or test CD and capture it to FLAC with DC coupling, a live 20 Hz–50 kHz log spectrum, and a side-length spectrograph</li>
       <li>Detect — locate each band on the recording from the disc's track list</li>
@@ -273,9 +276,6 @@ The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro Lice
       <li>LP tiles — speed, wow and flutter, THD, crosstalk, channel balance, tonearm and ultrasonic resonance, IMD (VTA), anti-skate, frequency response, azimuth, rumble</li>
       <li>CD tiles — clock accuracy (shown as Speed), THD, IMD, crosstalk, channel balance, frequency response, and noise floor on a digital-silence track</li>
     </ul>
-    <p>Lab writes the report itself. Enter the DUT and any notes, then click Start. The input switches to DC coupling. The generator plays multitone, THD and THD+N, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a sweep from 20 Hz to just under half the sample rate. The report includes DC offset and a Components section. PDF opens the latest file under Documents/AudioLab/Lab/reports. Turn RIAA on to add RIAA and RIAA+IEC. Wow and flutter stays on W&amp;F, because that reading needs a carrier from the deck or the record.</p>
-    <p>Example Lab report: <a href="{{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}">DACMagic, 25 Dec 2026</a>, into a Behringer UMC202HD with a 10 dB pad.</p>
-    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-report-lab.png' | relative_url }}" alt="Audio Lab Report Lab with DUT, notes, RIAA, Start, Stop, and PDF"></p>
     <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-diag-results.png' | relative_url }}" alt="Audio Lab Report summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP"></p>
   </div>

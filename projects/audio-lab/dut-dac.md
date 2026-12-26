@@ -22,7 +22,7 @@ Switch [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) to **CD*
 
 ## Bench PDF from Lab
 
-Follow [Report → Lab]({{ '/projects/audio-lab/guide/diag/#lab' | relative_url }}). **Start** switches the input to DC coupling, then plays multitone, THD and THD+N, both IMD standards, crosstalk, dynamic range, and a sweep into the DAC. The ADC reads the analog output, and Audio Lab writes the PDF, including DC offset. **PDF** opens it.
+Follow [Report → Lab]({{ '/projects/audio-lab/guide/diag/#lab' | relative_url }}). **Start** switches the input to DC coupling, then plays multitone, THD and THD+N, both IMD standards, crosstalk, dynamic range, and a sweep into the DAC. The ADC reads the analog output, and Audio Lab writes the PDF, including DC offset. The run is saved in History. **PDF** opens it.
 
 ![Audio Lab Report Lab ready to start a DACMagic run](/assets/images/turntable-audio/howto-report-lab.png){: .center-image }
 
