@@ -16,9 +16,9 @@ Connect the DAC or CD player's analog line-out to your USB ADC. If the DAC outpu
 
 ## Full CD checkup with TEST
 
-Switch [TEST]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) to **CD** to test a CD player and DAC from a test CD (such as *Sound Check* or the [s16n DIAG Reference CD]({{ '/projects/audio-lab/guide/diag-cd/' | relative_url }})). TEST records the disc to FLAC and follows along track by track. It skips a track it doesn't hear and moves on to the next one. The report has tiles for clock accuracy (shown as Speed), THD, IMD, broadband RMS crosstalk, channel balance and frequency response, and a polarity check in the diagnosis. The noise floor tile needs the digital silence track on the s16n DIAG Reference CD.
+Switch [TEST]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) to **CD** to test a CD player and DAC from a test CD (such as *Sound Check* or the [s16n Reference CD]({{ '/projects/audio-lab/guide/diag-cd/' | relative_url }})). TEST records the disc to FLAC and follows along track by track. It skips a track it doesn't hear and moves on to the next one. The report has tiles for clock accuracy (shown as Speed), THD, IMD, broadband RMS crosstalk, channel balance and frequency response, and a polarity check in the diagnosis. The noise floor tile needs the digital silence track on the s16n Reference CD.
 
-![Audio Lab TEST CD with the s16n DIAG Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
+![Audio Lab TEST CD with the s16n Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
 
 ## Bench PDF from Gen
 

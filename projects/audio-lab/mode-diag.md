@@ -49,16 +49,16 @@ Example report: [DACMagic, 25 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-lab
 
 ![Audio Lab TEST LP with Ortofon Test Record side A ready to record](/assets/images/turntable-audio/howto-report-lp.png){: .center-image }
 
-![Audio Lab TEST CD with the s16n DIAG Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
+![Audio Lab TEST CD with the s16n Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
 
 <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
 
-## Built-in test discs
+## Supported test discs
 
 - Test LPs — *The Ultimate Analogue Test LP*, *Ortofon Test Record*, and *Realistic 50-1001* (HiFi/Stereo Review Model 211).
-- Test CDs — *Sound Check* (Alan Parsons and Stephen Court, Mobile Fidelity Sound Lab SPCD 15) and [s16n DIAG Reference CD]({{ '/projects/audio-lab/guide/diag-cd/' | relative_url }}).
+- Test CDs — *Sound Check* (Alan Parsons and Stephen Court, Mobile Fidelity Sound Lab SPCD 15) and [s16n Reference CD]({{ '/projects/audio-lab/guide/diag-cd/' | relative_url }}).
 
-![Audio Lab TEST CD with the s16n DIAG Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
+![Audio Lab TEST CD with the s16n Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
 
 ## What an LP or CD checkup measures
 

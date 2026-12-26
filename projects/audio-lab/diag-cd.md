@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "s16n DIAG Reference CD"
+title: "s16n Reference CD"
 description: >-
   Custom 14-track Red Book reference CD for s16n Audio Lab TEST mode. Track list, signal specs, and burning notes.
 image: /assets/images/turntable-audio/howto-diag-results.png
@@ -10,15 +10,15 @@ tags:
   - software
 ---
 
-[User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [TEST]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · [DAC and CD player]({{ '/projects/audio-lab/guide/dac/' | relative_url }}) · **s16n DIAG Reference CD**
+[User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [TEST]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · [DAC and CD player]({{ '/projects/audio-lab/guide/dac/' | relative_url }}) · **s16n Reference CD**
 
-The **s16n DIAG Reference CD** is a 14-track Red Book audio CD built for Audio Lab's [TEST]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) CD checkup. General-purpose test CDs run an hour or more and spend most of that time on third-octave spot tones, pink noise, and music tracks that TEST doesn't grade. This disc trims the run down to **3 minutes 56 seconds** while feeding every headline tile TEST measures.
+The **s16n Reference CD** is a 14-track Red Book audio CD built for Audio Lab's [TEST]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) CD checkup. General-purpose test CDs run an hour or more and spend most of that time on third-octave spot tones, pink noise, and music tracks that TEST doesn't grade. This disc trims the run down to **3 minutes 56 seconds** while feeding every headline tile TEST measures.
 
 *Download link (WAVs + CUE sheet) coming soon.*
 
 ## Track list
 
-![Audio Lab TEST CD with the s16n DIAG Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
+![Audio Lab TEST CD with the s16n Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
 
 Total runtime: **3 min 56 s** (236 s). Each signal track opens with 2 s of digital silence, so TEST can see where one track ends and the next begins, and uses 8 ms raised-cosine fades. Times below are the signal length after that silence.
 

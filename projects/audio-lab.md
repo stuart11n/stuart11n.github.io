@@ -260,7 +260,7 @@ The [scope](#yt) and [TEST](#test) LP and CD checkup are free. See [Pro License]
   <div class="tabs__panel" role="tabpanel" id="al-panel-diag" aria-labelledby="al-tab-diag" hidden>
     <h3>TEST</h3>
     <p>Open <strong>TEST</strong>. Pick <strong>Gen</strong>, <strong>CD</strong>, or <strong>LP</strong>. LP and CD checkup are free. PDF export and Gen need Pro.</p>
-    <p>Gen writes the report itself. Enter the DUT and any notes, then click Start. The input switches to DC coupling. The generator plays multitone, THD and THD+N, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a sweep from 20 Hz to just under half the sample rate. It also goes silent for a few seconds to measure mains hum. The report includes DC offset, a multitone distortion graph, and a Components section. The finished run is saved in History. Click it to reopen the readings. PDF opens that file. Turn RIAA on to add RIAA and RIAA+IEC. Wow and flutter stays on W&amp;F, because that reading needs a carrier from the deck or the record.</p>
+    <p>Enter the DUT and any notes, then click Start. The input switches to DC coupling. The generator plays multitone, THD and THD+N, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a sweep from 20 Hz to just under half the sample rate. It also goes silent for a few seconds to measure mains hum. The report includes DC offset, a multitone distortion graph, and a Components section. The finished run is saved in History. Click it to reopen the readings. PDF opens that file. Turn RIAA on to add RIAA and RIAA+IEC. Wow and flutter stays on W&amp;F, because that reading needs a carrier from the deck or the record.</p>
     <p>Example report: <a href="{{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}">DACMagic, 25 Dec 2026</a>, into a Behringer UMC202HD with a 10 dB pad.</p>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-test-gen.png' | relative_url }}" alt="Audio Lab TEST Gen results with summary tiles, the multitone distortion graph, and the sweep"></p>
     <ol>
@@ -271,7 +271,7 @@ The [scope](#yt) and [TEST](#test) LP and CD checkup are free. See [Pro License]
     </ol>
     <ul>
       <li>Test LPs — The Ultimate Analogue Test LP, Ortofon Test Record, and Realistic 50-1001 (HiFi/Stereo Review Model 211)</li>
-      <li>Test CDs — Sound Check (Alan Parsons and Stephen Court, Mobile Fidelity Sound Lab SPCD 15) and the <a href="{{ '/projects/audio-lab/guide/diag-cd/' | relative_url }}">s16n DIAG Reference CD</a></li>
+      <li>Test CDs — Sound Check (Alan Parsons and Stephen Court, Mobile Fidelity Sound Lab SPCD 15) and the <a href="{{ '/projects/audio-lab/guide/diag-cd/' | relative_url }}">s16n Reference CD</a></li>
       <li>Gear — turntable, cartridge, and preamp for LP; CD player and DAC for CD; notes on either, saved with each recording and report</li>
       <li>LP tiles — speed, wow and flutter, THD, crosstalk, channel balance, tonearm and ultrasonic resonance, IMD (VTA), anti-skate, frequency response, azimuth, rumble</li>
       <li>CD tiles — clock accuracy (shown as Speed), THD, IMD, crosstalk, channel balance, frequency response, and noise floor on a digital-silence track</li>
