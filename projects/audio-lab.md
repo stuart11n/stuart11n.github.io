@@ -71,7 +71,7 @@ card_wide: true
 
 Windows, Linux, and macOS Apple Silicon.
 
-The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro License]({{ '/projects/audio-lab/guide/pro/' | relative_url }}) for the $49 upgrade.
+The [scope](#yt) and [TEST](#test) LP and CD checkup are free. See [Pro License]({{ '/projects/audio-lab/guide/pro/' | relative_url }}) for the $49 upgrade.
 
 <div class="cta-row">
   <a class="btn btn--primary" href="{{ '/projects/audio-lab/guide/install/' | relative_url }}">Download</a>
@@ -117,9 +117,9 @@ The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro Lice
       <img src="{{ '/assets/images/turntable-audio/howto-awg-controls.png' | relative_url }}" alt="" draggable="false">
       <span>AWG</span>
     </button>
-    <button type="button" class="tabs__tab" role="tab" id="al-tab-diag" aria-controls="al-panel-diag" aria-selected="false" data-tab="report" data-tab-alias="diag">
-      <img src="{{ '/assets/images/turntable-audio/howto-diag-sweep.png' | relative_url }}" alt="" draggable="false">
-      <span>Report</span>
+    <button type="button" class="tabs__tab" role="tab" id="al-tab-diag" aria-controls="al-panel-diag" aria-selected="false" data-tab="test" data-tab-alias="report diag">
+      <img src="{{ '/assets/images/turntable-audio/howto-test-gen.png' | relative_url }}" alt="" draggable="false">
+      <span>TEST</span>
     </button>
     <button type="button" class="tabs__tab" role="tab" id="al-tab-measure" aria-controls="al-panel-measure" aria-selected="false">
       <img src="{{ '/assets/images/turntable-audio/howto-controls-cursors.png' | relative_url }}" alt="" draggable="false">
@@ -149,7 +149,7 @@ The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro Lice
       <li><strong>W&amp;F</strong> — wow &amp; flutter and demodulated wobble</li>
       <li><strong>Analyzer</strong> — THD / THD+N, IMD, crosstalk, dynamic range, RIAA, test-record sweeps</li>
       <li><strong>AWG</strong> — dual-channel waveform generator with CRT preview</li>
-      <li><strong><a href="#report">Report</a></strong> — records a test LP or CD and grades it, or runs Lab through the analyzer tests and writes a PDF</li>
+      <li><strong><a href="#test">TEST</a></strong> — records a test LP or CD and grades it, or plays the generator through the analyzer tests and writes a PDF</li>
     </ul>
     <h3>Input and export</h3>
     <ul>
@@ -188,7 +188,7 @@ The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro Lice
       <li>Averaging — Off, Low, High; interpolation — Off, Sin(x)/x, Oversample</li>
       <li>Color grade — DPX-style density fill (hides the live stroke; separate from Persist)</li>
       <li>Peak labels — <strong>Off, A, B</strong>; each label shows frequency and dB</li>
-      <li>Size (shared with Spectrograph) — <strong>2k, 8k</strong> free; <strong>16k, 32k, 64k</strong> Pro (default 2k)</li>
+      <li>Size (shared with Spectrograph) — <strong>2k, 8k</strong> free; <strong>16k, 32k, 64k, 128k, 256k, 512k, 1M</strong> Pro (default 2k)</li>
       <li>Scroll to zoom, drag a box to zoom (cursors off), double-click or Reset for full span</li>
     </ul>
     <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-controls-fft.png' | relative_url }}" alt="Audio Lab FFT with Magnitude dB, Log X, and Average Off"></p>
@@ -258,11 +258,11 @@ The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro Lice
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-diag" aria-labelledby="al-tab-diag" hidden>
-    <h3>Report</h3>
-    <p>Open <strong>Report</strong>. Pick <strong>Lab</strong>, <strong>CD</strong>, or <strong>LP</strong>. LP and CD checkup are free. PDF export and Lab need Pro.</p>
-    <p>Lab writes the report itself. Enter the DUT and any notes, then click Start. The input switches to DC coupling. The generator plays multitone, THD and THD+N, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a sweep from 20 Hz to just under half the sample rate. The report includes DC offset and a Components section. The finished run is saved in History. Click it to reopen the readings. PDF opens that file. Turn RIAA on to add RIAA and RIAA+IEC. Wow and flutter stays on W&amp;F, because that reading needs a carrier from the deck or the record.</p>
-    <p>Example Lab report: <a href="{{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}">DACMagic, 25 Dec 2026</a>, into a Behringer UMC202HD with a 10 dB pad.</p>
-    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-report-lab.png' | relative_url }}" alt="Audio Lab Report Lab with DUT, notes, RIAA, Start, Stop, and PDF"></p>
+    <h3>TEST</h3>
+    <p>Open <strong>TEST</strong>. Pick <strong>Gen</strong>, <strong>CD</strong>, or <strong>LP</strong>. LP and CD checkup are free. PDF export and Gen need Pro.</p>
+    <p>Gen writes the report itself. Enter the DUT and any notes, then click Start. The input switches to DC coupling. The generator plays multitone, THD and THD+N, SMPTE and CCIF IMD, crosstalk both ways, dynamic range, and a sweep from 20 Hz to just under half the sample rate. It also goes silent for a few seconds to measure mains hum. The report includes DC offset, a multitone distortion graph, and a Components section. The finished run is saved in History. Click it to reopen the readings. PDF opens that file. Turn RIAA on to add RIAA and RIAA+IEC. Wow and flutter stays on W&amp;F, because that reading needs a carrier from the deck or the record.</p>
+    <p>Example report: <a href="{{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}">DACMagic, 25 Dec 2026</a>, into a Behringer UMC202HD with a 10 dB pad.</p>
+    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-test-gen.png' | relative_url }}" alt="Audio Lab TEST Gen results with summary tiles, the multitone distortion graph, and the sweep"></p>
     <ol>
       <li>Record — play a test LP side or test CD and capture it to FLAC with DC coupling, a live 20 Hz–50 kHz log spectrum, and a side-length spectrograph</li>
       <li>Detect — locate each band on the recording from the disc's track list</li>
@@ -277,7 +277,7 @@ The [scope](#yt) and [Report](#report) LP and CD checkup are free. See [Pro Lice
       <li>CD tiles — clock accuracy (shown as Speed), THD, IMD, crosstalk, channel balance, frequency response, and noise floor on a digital-silence track</li>
     </ul>
     <video class="center-image" autoplay muted loop playsinline preload="auto" src="{{ '/assets/images/turntable-audio/scope-diag-sweep.webm' | relative_url }}"></video>
-    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-diag-results.png' | relative_url }}" alt="Audio Lab Report summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP"></p>
+    <p><img class="center-image" src="{{ '/assets/images/turntable-audio/howto-diag-results.png' | relative_url }}" alt="Audio Lab TEST summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP"></p>
   </div>
 
   <div class="tabs__panel" role="tabpanel" id="al-panel-measure" aria-labelledby="al-tab-measure" hidden>

@@ -10,7 +10,7 @@ tags:
   - software
 ---
 
-[User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) · [X-Y]({{ '/projects/audio-lab/guide/xy/' | relative_url }}) · [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) · [Spectrograph]({{ '/projects/audio-lab/guide/spectrograph/' | relative_url }}) · [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}) · **Analyzer** · [AWG]({{ '/projects/audio-lab/guide/awg/' | relative_url }}) · [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · [SCPI &amp; MCP]({{ '/projects/audio-lab/guide/scpi-mcp/' | relative_url }})
+[User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) · [X-Y]({{ '/projects/audio-lab/guide/xy/' | relative_url }}) · [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) · [Spectrograph]({{ '/projects/audio-lab/guide/spectrograph/' | relative_url }}) · [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}) · **Analyzer** · [AWG]({{ '/projects/audio-lab/guide/awg/' | relative_url }}) · [TEST]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · [SCPI &amp; MCP]({{ '/projects/audio-lab/guide/scpi-mcp/' | relative_url }})
 
 Analyzer needs Pro. It generates the matching stimulus on your **IO playback** device and reads back channels A and B separately. Loop the output into your ADC or through the device under test. (For test-record tones, leave **Stimulus** stopped.)
 
@@ -19,6 +19,7 @@ Analyzer needs Pro. It generates the matching stimulus on your **IO playback** d
 ## Tests
 
 - THD / THD+N — 1 kHz at −1 dBFS, unweighted or A-weighted (A and B).
+- THD+N Multitone — 31 tones from 20 Hz to 20 kHz at once. On a live input, what's left after the tones are removed is plotted below them (A and B).
 - IMD — **SMPTE** (60 Hz + 7 kHz, 4:1) or **CCIF** (19 + 20 kHz, needs ≥ 44.1 kHz) (A and B).
 - Crosstalk — 1 kHz on one channel, **L→R** or **R→L** (quiet vs. driven, dB).
 - Dynamic Range — AES17 1 kHz at −60 dBFS, notched, unweighted or A-weighted, referenced to the measured tone (A and B).

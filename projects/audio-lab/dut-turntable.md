@@ -2,7 +2,7 @@
 layout: post
 title: "Audio Lab Guide: Turntable and Phono Stage"
 description: >-
-  Measuring turntables and phono stages in s16n Audio Lab: Report checkup, wow and flutter, frequency response, cartridge azimuth, anti-skate, channel balance, RIAA, and rumble.
+  Measuring turntables and phono stages in s16n Audio Lab: TEST checkup, wow and flutter, frequency response, cartridge azimuth, anti-skate, channel balance, RIAA, and rumble.
 image: /assets/images/turntable-audio/howto-wf-turntable.png
 permalink: /projects/audio-lab/guide/turntable/
 tags:
@@ -14,13 +14,13 @@ tags:
 
 Connect the turntable through a phono stage into your USB ADC's line inputs. See [Hardware and calibration]({{ '/projects/audio-lab/guide/hardware/' | relative_url }}) for cables and gain staging.
 
-## Full checkup with Report
+## Full checkup with TEST
 
-If you have a supported test LP (The Ultimate Analogue Test LP, Ortofon Test Record, or Realistic 50-1001), [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) records the whole side to FLAC, finds every band, and grades speed, wow & flutter, THD, crosstalk, balance, resonance, IMD (VTA), anti-skate, frequency response, azimuth, and rumble in one pass.
+If you have a supported test LP (The Ultimate Analogue Test LP, Ortofon Test Record, or Realistic 50-1001), [TEST]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) records the whole side to FLAC, finds every band, and grades speed, wow & flutter, THD, crosstalk, balance, resonance, IMD (VTA), anti-skate, frequency response, azimuth, and rumble in one pass.
 
-![Audio Lab Report LP with Ortofon Test Record side A ready to record](/assets/images/turntable-audio/howto-report-lp.png){: .center-image }
+![Audio Lab TEST LP with Ortofon Test Record side A ready to record](/assets/images/turntable-audio/howto-report-lp.png){: .center-image }
 
-![Audio Lab Report summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP](/assets/images/turntable-audio/howto-diag-results.png){: .center-image }
+![Audio Lab TEST summary tiles and diagnosis combining Ortofon Test Record and The Ultimate Analogue Test LP](/assets/images/turntable-audio/howto-diag-results.png){: .center-image }
 
 ## Check turntable wow and flutter
 {: #check-turntable-wow-and-flutter}
@@ -103,12 +103,12 @@ For a phono input use a resistive divider. Put 4.7 kΩ in series and 10 Ω to gr
 3. Click **Start**. The generator plays an inverse RIAA stepped sine from 20 Hz to 20 kHz. It starts at 1 kHz, holds each step for about a second, and repeats. A full pass takes about half a minute.
 4. Wait until the 1 kHz step is stored, then let the other steps fill the chart. Error is in dB against that channel's own 1 kHz level, so a correct stage reads flat. **A** and **B** show the worst error on each channel. The chart also draws the A/B ratio. Guides sit at ±0.2 dB and ±1 dB.
 
-On [Report → Lab]({{ '/projects/audio-lab/guide/diag/#lab' | relative_url }}), turn **RIAA** on before **Start** to add RIAA and RIAA+IEC to the bench PDF.
+On [TEST → Gen]({{ '/projects/audio-lab/guide/diag/#gen' | relative_url }}), turn **RIAA** on before **Start** to add RIAA and RIAA+IEC to the bench PDF.
 
 ## Check rumble and hum
 {: #check-rumble-and-hum}
 
-Mode: [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) (or [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) on a silent groove).
+Mode: [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) (or [TEST]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) on a silent groove).
 
 ![Audio Lab FFT with Magnitude dB, Log X, Average Off, Max freq and dB range](/assets/images/turntable-audio/howto-controls-fft.png){: .center-image }
 

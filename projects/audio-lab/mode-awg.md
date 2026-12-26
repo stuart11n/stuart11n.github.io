@@ -10,7 +10,7 @@ tags:
   - software
 ---
 
-[User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) · [X-Y]({{ '/projects/audio-lab/guide/xy/' | relative_url }}) · [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) · [Spectrograph]({{ '/projects/audio-lab/guide/spectrograph/' | relative_url }}) · [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}) · [Analyzer]({{ '/projects/audio-lab/guide/analyzer/' | relative_url }}) · **AWG** · [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · [SCPI &amp; MCP]({{ '/projects/audio-lab/guide/scpi-mcp/' | relative_url }})
+[User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) · [X-Y]({{ '/projects/audio-lab/guide/xy/' | relative_url }}) · [FFT]({{ '/projects/audio-lab/guide/fft/' | relative_url }}) · [Spectrograph]({{ '/projects/audio-lab/guide/spectrograph/' | relative_url }}) · [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}) · [Analyzer]({{ '/projects/audio-lab/guide/analyzer/' | relative_url }}) · **AWG** · [TEST]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · [SCPI &amp; MCP]({{ '/projects/audio-lab/guide/scpi-mcp/' | relative_url }})
 
 AWG needs Pro. It is a dual-channel generator (~0.1 Hz–20 kHz) on the **IO playback** device with a Y-T or X-Y CRT preview. It keeps running when you switch to other display modes; starting **Analyzer**, **MCP `lab_tone`**, or **Monitor** takes over the DAC.
 
@@ -30,4 +30,4 @@ AWG needs Pro. It is a dual-channel generator (~0.1 Hz–20 kHz) on the **IO pla
 
 Set CH1 to **Sine**, **1000 Hz**, Amp **2.0 Vpp** (full scale) or lower, **OUT On**, and click **Start**. (Analyzer uses IO **Level**: `0 / −10 / −20 dB`.)
 
-[Report → Lab]({{ '/projects/audio-lab/guide/diag/#lab' | relative_url }}) uses this generator for a bench PDF. **Start** there plays the analyzer stimuli and writes the readings. The run is saved in History. **PDF** opens the file.
+[TEST → Gen]({{ '/projects/audio-lab/guide/diag/#gen' | relative_url }}) uses this generator for a bench PDF. **Start** there plays the analyzer stimuli and writes the readings. The run is saved in History. **PDF** opens the file.

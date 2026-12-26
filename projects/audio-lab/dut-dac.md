@@ -2,7 +2,7 @@
 layout: post
 title: "Audio Lab Guide: DAC and CD Player"
 description: >-
-  Measuring DACs and CD players in s16n Audio Lab: Report CD checkup, Lab bench PDF, THD, IMD, crosstalk, and dynamic range.
+  Measuring DACs and CD players in s16n Audio Lab: TEST CD checkup, Gen bench PDF, THD, IMD, crosstalk, and dynamic range.
 image: /assets/images/turntable-audio/howto-analyzer-thd.png
 permalink: /projects/audio-lab/guide/dac/
 tags:
@@ -14,19 +14,19 @@ tags:
 
 Connect the DAC or CD player's analog line-out to your USB ADC. If the DAC outputs +4 dBu or high-voltage XLR (4 Vrms+), use a pad or range switch so the ADC stays clear of 0 dBFS. See [Hardware and calibration]({{ '/projects/audio-lab/guide/hardware/' | relative_url }}).
 
-## Full CD checkup with Report
+## Full CD checkup with TEST
 
-Switch [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) to **CD** to test a CD player and DAC from a test CD (such as *Sound Check* or the [s16n DIAG Reference CD]({{ '/projects/audio-lab/guide/diag-cd/' | relative_url }})). Report records the disc to FLAC and follows along track by track. It skips a track it doesn't hear and moves on to the next one. The report has tiles for clock accuracy (shown as Speed), THD, IMD, broadband RMS crosstalk, channel balance and frequency response, and a polarity check in the diagnosis. The noise floor tile needs the digital silence track on the s16n DIAG Reference CD.
+Switch [TEST]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) to **CD** to test a CD player and DAC from a test CD (such as *Sound Check* or the [s16n DIAG Reference CD]({{ '/projects/audio-lab/guide/diag-cd/' | relative_url }})). TEST records the disc to FLAC and follows along track by track. It skips a track it doesn't hear and moves on to the next one. The report has tiles for clock accuracy (shown as Speed), THD, IMD, broadband RMS crosstalk, channel balance and frequency response, and a polarity check in the diagnosis. The noise floor tile needs the digital silence track on the s16n DIAG Reference CD.
 
-![Audio Lab Report CD with the s16n DIAG Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
+![Audio Lab TEST CD with the s16n DIAG Reference CD selected](/assets/images/turntable-audio/howto-report-cd.png){: .center-image }
 
-## Bench PDF from Lab
+## Bench PDF from Gen
 
-Follow [Report → Lab]({{ '/projects/audio-lab/guide/diag/#lab' | relative_url }}). **Start** switches the input to DC coupling, then plays multitone, THD and THD+N, both IMD standards, crosstalk, dynamic range, and a sweep into the DAC. The ADC reads the analog output, and Audio Lab writes the PDF, including DC offset. The run is saved in History. **PDF** opens it.
+Follow [TEST → Gen]({{ '/projects/audio-lab/guide/diag/#gen' | relative_url }}). **Start** switches the input to DC coupling, then plays multitone, THD and THD+N, both IMD standards, crosstalk, dynamic range, and a sweep into the DAC, with a few seconds of silence to measure hum. The ADC reads the analog output, and Audio Lab writes the PDF, including DC offset. The run is saved in History. **PDF** opens it.
 
-![Audio Lab Report Lab ready to start a DACMagic run](/assets/images/turntable-audio/howto-report-lab.png){: .center-image }
+![Audio Lab TEST Gen results for a DACMagic, with summary tiles, the multitone distortion graph, and the sweep](/assets/images/turntable-audio/howto-test-gen.png){: .center-image }
 
-Example: [DACMagic Lab report, 25 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}).
+Example: [DACMagic report, 25 Dec 2026]({{ '/assets/files/audio-lab/dacmagic-lab-20261225.pdf' | relative_url }}).
 
 ## Bench tests with Analyzer
 

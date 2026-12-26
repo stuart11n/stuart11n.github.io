@@ -10,7 +10,7 @@ tags:
   - software
 ---
 
-[User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) · [X-Y]({{ '/projects/audio-lab/guide/xy/' | relative_url }}) · **FFT** · [Spectrograph]({{ '/projects/audio-lab/guide/spectrograph/' | relative_url }}) · [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}) · [Analyzer]({{ '/projects/audio-lab/guide/analyzer/' | relative_url }}) · [AWG]({{ '/projects/audio-lab/guide/awg/' | relative_url }}) · [Report]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · [SCPI &amp; MCP]({{ '/projects/audio-lab/guide/scpi-mcp/' | relative_url }})
+[User Guide]({{ '/projects/audio-lab/guide/' | relative_url }}) · [Y-T]({{ '/projects/audio-lab/guide/yt/' | relative_url }}) · [X-Y]({{ '/projects/audio-lab/guide/xy/' | relative_url }}) · **FFT** · [Spectrograph]({{ '/projects/audio-lab/guide/spectrograph/' | relative_url }}) · [W&amp;F]({{ '/projects/audio-lab/guide/wf/' | relative_url }}) · [Analyzer]({{ '/projects/audio-lab/guide/analyzer/' | relative_url }}) · [AWG]({{ '/projects/audio-lab/guide/awg/' | relative_url }}) · [TEST]({{ '/projects/audio-lab/guide/diag/' | relative_url }}) · [SCPI &amp; MCP]({{ '/projects/audio-lab/guide/scpi-mcp/' | relative_url }})
 
 FFT shows the live frequency spectrum of channels A and B, up to half the open sample rate.
 
@@ -21,7 +21,7 @@ FFT shows the live frequency spectrum of channels A and B, up to half the open s
 - Magnitude — **Linear**, **dB**, or **Pink EQ** (+3 dB/oct so pink noise reads flat).
 - X axis — **Log** (20 Hz–max) or **Linear** (0–max).
 - Knobs — **Max freq** (down to 100 Hz for rumble/hum work) and **dB range** (40–120 dB) or linear scale.
-- FFT size — **2k, 8k** (free), **16k, 32k, 64k** (Pro). Shared with Spectrograph.
+- FFT size — **2k, 8k** (free), **16k, 32k, 64k, 128k, 256k, 512k, 1M** (Pro). Shared with Spectrograph.
 - Average — Off, Low, High.
 - Interpolation — Off, Sin(x)/x, Oversample.
 - Color grade — DPX-style density fill (hides the live stroke; separate from Persist).
